@@ -1,6 +1,5 @@
 {
-  "version": "1.0.16",
+  "version": "1.0.11",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "47fb2da9256534dc3a19d86b517937399704cc12af43760beb9adaad8b86ff21",
-  "notes": "إظهار زر تشغيل كاميرتين معًا فقط؛ دون تغيير الإعدادات أو وظائف الكاميرات أو الصوت أو OBS."
+  "sha256": "06d0fe10b46508bf0d5b73667dda67cc81a6ae84141a37e35ad3bd5a2e85d778"
 }
