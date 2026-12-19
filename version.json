@@ -1,6 +1,7 @@
 {
-  "version": "1.0.22",
-  "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "ef478575e2c89251ed537a8b1ab617348dc3564c7830cd696ae16ac6f3538562",
-  "notes": "إظهار قسم YouTube وضبط تخطيط المؤثرات والصوت كتحديث HTML فقط، مع الحفاظ على OBS."
+  "version": "1.0.24",
+  "file": "index.html",
+  "sha256": "814e75c969a6f8521f67bf2fb6cba3aa4045fe5c5e845f6d3a2d6313108a7a55",
+  "update": "universal-responsive-layout",
+  "notes": "تصميم متجاوب للشاشات الكبيرة واللابتوب والتابلت والموبايل مع الحفاظ على وظائف الميكسر."
 }
