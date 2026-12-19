@@ -1,5 +1,6 @@
 {
-  "version": "1.0.14",
-  "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "31bbbfc94ba5ed8ca28ab64abf0b6854a888c797f605d026d95471fae709ccff"
+  "version": "1.0.29",
+  "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESO-LIVE-MIXER-UPDATES-/main/index.html",
+  "sha256": "e7d177a55ff91951a3faec8f00014a9c0607b3d9c8f4afe04dd428c4789b9612",
+  "notes": "Fix mixer unlock syntax and OUT window document syntax; preserve existing six-camera, chroma, effects, dual-camera controls, saved logo/ticker, OBS, audio recording and YouTube panel. YouTube direct streaming still requires the matching Electron EXE preload bridge."
 }
