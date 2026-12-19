@@ -1,8 +1,8 @@
 {
-  "version": "1.0.25",
+  "version": "1.0.26",
   "file": "index.html",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "993f610756fb2581952ee81adad087c21342d5b9afebbd6156e3349d3e3903ba",
-  "update": "effects-audio-dual-camera-layout-fix",
-  "notes": "تنسيق لوحة المؤثرات وتشغيل كاميرتين ولوحة الصوت ومنع تداخلها مع صف الكاميرات."
+  "sha256": "4ef6d0ffa080a0e410db2ca4f8ba5f218df9babbc2bd162cc8e0543edc5aa122",
+  "update": "unlock-button-async-fix",
+  "notes": "إصلاح زر فتح الميكسر: جعل دالة unlockMixer غير متزامنة لدعم إنشاء وتأكيد كلمة المرور. يتضمن تنسيق المؤثرات والصوت السابق."
 }

@@ -1089,7 +1089,7 @@ function mixerPrompt(message, defaultValue){
 // كلمة مرور فتح الميكسر مستقلة تماماً عن كلمة مرور قسم OBS وكلمة مرور OBS WebSocket.
 // 1234 هي كلمة المرور الافتراضية لأول تشغيل فقط؛ بعد تغييرها لا يتم قبول كلمة فارغة أو 1234 تلقائياً.
 function getMixerPass(){try{return localStorage.getItem('mixerPass')||'';}catch(e){return '';}}
-async function unlockMixer(){var field=document.getElementById('mixerPassInput');var v=field?field.value:'';var saved=getMixerPass();
+async async function unlockMixer(){var field=document.getElementById('mixerPassInput');var v=field?field.value:'';var saved=getMixerPass();
  // لا توجد كلمة مرور افتراضية أو دخول بكلمة فارغة: أول تشغيل يفرض إنشاء كلمة مرور خاصة.
  if(!saved){var first=await mixerPasswordPrompt('🔐 أول تشغيل: أنشئ كلمة مرور خاصة لفتح الميكسر (3 أحرف أو أرقام على الأقل)');if(first===null)return;if(first.trim().length<3){alert('كلمة المرور يجب ألا تقل عن 3 أحرف أو أرقام.');return;}var again=await mixerPasswordPrompt('🔒 أعد كتابة كلمة المرور للتأكيد');if(again===null)return;if(again!==first){alert('كلمتا المرور غير متطابقتين. لم يتم إنشاء كلمة المرور.');return;}try{localStorage.setItem('mixerPass',first);saved=first;v=first;}catch(e){alert('تعذر حفظ كلمة المرور. لن يتم فتح الميكسر.');if(field){field.value='';field.focus();}return;}}
  if(v===saved){document.getElementById('lockOverlay').style.display='none';document.getElementById('passError').style.display='none';if(field)field.value='';}else{document.getElementById('passError').style.display='block';if(field){field.value='';field.focus();}}
