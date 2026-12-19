@@ -1,6 +1,8 @@
 {
-  "version": "1.0.22",
+  "version": "1.0.27",
+  "file": "index.html",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "ef478575e2c89251ed537a8b1ab617348dc3564c7830cd696ae16ac6f3538562",
-  "notes": "إظهار قسم YouTube وضبط تخطيط المؤثرات والصوت كتحديث HTML فقط، مع الحفاظ على OBS."
+  "sha256": "dba839b5f455c7ba9c5a1cb03cae764d29df8477a744074fe498bbf9efac2792",
+  "update": "responsive-clean-hide-youtube",
+  "notes": "إزالة تذييل تعليمات الكاميرا وإخفاء لوحة YouTube وضبط تخطيط متجاوب لمقاسات الشاشات المختلفة مع الحفاظ على بقية أقسام الميكسر."
 }
