@@ -1,8 +1,6 @@
 {
-  "version": "1.0.26",
-  "file": "index.html",
+  "version": "1.0.22",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "4ef6d0ffa080a0e410db2ca4f8ba5f218df9babbc2bd162cc8e0543edc5aa122",
-  "update": "unlock-button-async-fix",
-  "notes": "إصلاح زر فتح الميكسر: جعل دالة unlockMixer غير متزامنة لدعم إنشاء وتأكيد كلمة المرور. يتضمن تنسيق المؤثرات والصوت السابق."
+  "sha256": "ef478575e2c89251ed537a8b1ab617348dc3564c7830cd696ae16ac6f3538562",
+  "notes": "إظهار قسم YouTube وضبط تخطيط المؤثرات والصوت كتحديث HTML فقط، مع الحفاظ على OBS."
 }
