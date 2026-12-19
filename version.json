@@ -1,6 +1,5 @@
 {
-  "version": "1.0.28",
+  "version": "1.0.15",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "9bdeb7937d6f241f2570c064c492355ab631f75b47565ec46a3a6295d280fb90",
-  "notes": "YouTube section password gate; responsive control layout; hide legacy footer; preserve OBS, camera, chroma, audio and transition logic."
+  "sha256": "ea860d0383f6783d8ae2042c157a48cec3f4d0a8ab3b1b03feed421e8e8ced40"
 }
