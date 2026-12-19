@@ -914,6 +914,102 @@ button, input, select, textarea { max-width:100%; }
 .audio-step-controls button{flex:1!important;min-height:27px!important;padding:2px!important;background:#1d4ed8!important;color:#fff!important;border:1px solid #60a5fa!important;font-size:18px!important;line-height:1!important;}
 </style>
 
+<style>
+
+/* MESHO 1.0.22 layout visibility corrections */
+@media (min-width: 901px) {
+  .main-stage { row-gap: 22px !important; }
+  .audio-effects-layout .audio-left,
+  .audio-left {
+    min-height: 300px !important;
+    height: auto !important;
+    align-self: start !important;
+    overflow: visible !important;
+  }
+  .audio-meter { height: 135px !important; }
+  .audio-effects-layout .effect-side,
+  .effect-side {
+    min-height: 300px !important;
+    height: auto !important;
+    align-self: start !important;
+    overflow: visible !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    gap: 4px !important;
+  }
+  .effect-side button { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .effect-side .speedBox { margin-top: 2px !important; }
+}
+.youtube-direct-panel {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 30 !important;
+  border: 2px solid #ef4444 !important;
+  background: linear-gradient(145deg,#111827,#26151d) !important;
+  margin: 0 0 10px !important;
+}
+.youtube-direct-panel h3 { color:#fecaca !important; }
+.youtube-direct-panel input,
+.youtube-direct-panel button { visibility:visible !important; }
+
+</style>
+
+<style id="mesho-youtube-layout-hotfix-20261219">
+/* YouTube panel was present in the source but the three-column layout pushed it
+   out of the visible control row. Keep all four existing panels visible. */
+@media (min-width: 1100px) {
+  .bottomControls {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 8px 6px !important;
+  }
+  .bottomControls > .youtube-direct-panel,
+  .bottomControls > .obs-protected,
+  .bottomControls > .box {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+  }
+}
+@media (min-width: 650px) and (max-width: 1099px) {
+  .bottomControls { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .bottomControls > * { min-width:0 !important; }
+}
+@media (max-width: 649px) {
+  .bottomControls { grid-template-columns: minmax(0,1fr) !important; }
+}
+/* Compact the effects/audio controls so their full boxes fit without clipping. */
+.audio-effects-layout {
+  align-items: stretch !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.audio-effects-layout .effect-side,
+.audio-effects-layout .audio-left,
+.effect-side,
+.audio-left {
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.audio-left { gap: 5px !important; padding: 7px !important; }
+.audio-meter { height: 112px !important; max-height: 112px !important; }
+.audio-effects-layout .effect-side { gap: 4px !important; padding: 7px !important; }
+.audio-effects-layout .effect-side button { padding-top: 5px !important; padding-bottom: 5px !important; }
+</style>
+
 </head><body>
 <div class="lockOverlay" id="lockOverlay"><div class="lockBox"><div style="font-size:32px">🔒</div><h2 style="margin-top:6px">MESHO LIVE MIXER</h2><p style="color:#aaa;font-size:11px;margin-top:5px">أدخل كلمة المرور لفتح الميكسر. أول تشغيل يتطلب إنشاء كلمة مرور خاصة.</p><input type="password" id="mixerPassInput" placeholder="••••" onkeydown="if(event.key==='Enter') unlockMixer()"><button onclick="unlockMixer()" style="width:100%;padding:10px;margin-top:8px;border:none;border-radius:8px;background:#e11d48;color:#fff;font-weight:900;cursor:pointer;font-size:14px">🔓 افتح الميكسر</button><p id="passError" style="color:#e11d48;font-size:11px;margin-top:5px;display:none">❌ كلمة السر غلط</p></div></div>
 <div class="pro-header"><div class="right"><h1>ميكسر البث المباشر</h1><p>6 كاميرات - زر واحد بلمبة - 1080p</p><p id="performanceStatus" style="font-size:9px;color:#86efac;margin-top:3px">جارٍ تحديد وضع الأداء...</p></div><div class="center">Professional Live Broadcasting Solution</div><div class="left"><div><b>MESHO</b><div>LIVE MIXER</div></div><span id="trialCountdown" title="المدة المتبقية من التجربة المجانية" style="display:none;position:static;background:rgba(6,30,24,.82);color:#a7f3d0;border:1px solid rgba(22,101,52,.65);border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700;white-space:nowrap;pointer-events:none">التجربة: --</span><button id="activateProgramBtn" type="button" style="display:none;background:#7c3aed;color:white;border:1px solid #c4b5fd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:900;cursor:pointer">تفعيل البرنامج</button><div class="top-tools"><label style="font-size:10px;color:#bfdbfe;font-weight:900;white-space:nowrap">⚙️ الأداء <select id="performanceMode" onchange="setPerformanceMode(this.value)" style="background:#020617;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:5px;font-size:10px"><option value="auto">تلقائي</option><option value="economy">اقتصادي</option><option value="balanced">متوازن</option><option value="pro">احترافي</option></select></label><button id="outDisplayTopBtn" type="button" onclick="openOutWindow()" title="إخراج الصورة النهائية إلى شاشة أخرى أو موزع شاشات" style="background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">🖥️ OUT لموزع الشاشات</button><button id="manualUpdateBtn" onclick="window.open('mesho-update://check','_blank')" style="background:#0f766e;color:#fff;border:1px solid #5eead4;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap">🔄 تحديث البرنامج</button><button onclick="changeMixerPass()">🔑 تغير السر</button><button class="lock" onclick="lockMixer()">🔒 قفل</button></div></div></div>
@@ -943,6 +1039,17 @@ button, input, select, textarea { max-width:100%; }
 <div class="audio-effects-layout"><div class="effect-side" id="effectBtns"><div class="speedBox"><label><span>⚡ سرعة الافكت</span><span id="speedVal">0.7s</span></label><input type="range" min="10" max="200" value="70" id="speedSlider" oninput="updateSpeed(this.value)"></div><button data-effect="cut" class="on" onclick="chooseEffect('cut',this)">✂️ قص</button><button data-effect="mix" onclick="chooseEffect('mix',this)">🔀 MIX</button><button data-effect="wipe" onclick="chooseEffect('wipe',this)">🧹 WIPE</button><button data-effect="fade" onclick="chooseEffect('fade',this)">🌫️ تلاشي</button><button data-effect="zoom" onclick="chooseEffect('zoom',this)">🔍 زوم</button><button data-effect="curtain" onclick="chooseEffect('curtain',this)">🎭 ستارة</button><button data-effect="slide" onclick="chooseEffect('slide',this)">➡️ سلايد</button><button data-effect="flash" onclick="chooseEffect('flash',this)">⚡ فلاش</button><div class="dual-camera-controls"><b>🎥 كاميرتان معًا</b><div class="dual-camera-selects"><select id="dualCamASelect" aria-label="الكاميرا الأولى"><option value="2">كاميرا 2</option><option value="3">كاميرا 3</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select><select id="dualCamBSelect" aria-label="الكاميرا الثانية"><option value="3">كاميرا 3</option><option value="2">كاميرا 2</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select></div><button type="button" id="dualCameraBtn" onclick="toggleDualCamera()">▶ تشغيل كاميرتين</button></div><div style="font-size:7px;color:#22c55e;text-align:center;line-height:1.3">✅ صورة واحدة<br>افكت مرة واحدة</div></div><div class="audio-left"><h4 class="audio-heading-compact">INPUT</h4><div class="audio-meter"><div id="audioFill"></div></div><div class="pct"><span id="audioDb">-60</span> <span style="font-size:9px">مستوى الصوت</span></div><div class="audio-fader-box"><label for="audioGainSlider"><span>مستوى الإدخال</span><b id="audioGainValue">100%</b></label><div class="audio-step-controls"><button type="button" onclick="adjustAudioGain(-5)" aria-label="خفض الصوت">−</button><button type="button" onclick="adjustAudioGain(5)" aria-label="رفع الصوت">+</button></div><input id="audioGainSlider" type="range" min="0" max="200" step="5" value="100" oninput="setAudioGain(this.value)" title="رفع وخفض الصوت الداخل إلى الميكسر"><button type="button" onclick="setAudioGain(0)">MUTE</button></div><div style="font-size:9px;color:#94a3b8;font-weight:900">مدخل واحد مباشر</div><select id="audioSource"><option value="">الافتراضي - أي مدخل متاح</option></select><button type="button" id="micBtn" onclick="toggleMic()" aria-label="تشغيل أو إيقاف مدخل الصوت" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:34px;padding:8px 5px;border:2px solid #22c55e;border-radius:7px;background:#14532d;color:#fff;font-weight:900;font-size:11px;cursor:pointer">▶ تشغيل الصوت</button><button type="button" onclick="loadAudioInputs()" style="width:100%;padding:5px;border:1px solid #64748b;border-radius:7px;background:#1e3a8a;color:#fff;font-weight:900;cursor:pointer;font-size:9px">↻ تحديث المداخل</button></div></div>
 </div>
 <div class="bottomControls">
+<div class="box youtube-direct-panel" id="youtubeDirectPanel" style="border-color:#ef4444">
+<h3 style="color:#fca5a5">▶️ بث مباشر إلى YouTube (بديل مستقل عن OBS)</h3>
+<p style="font-size:10px;color:#cbd5e1;line-height:1.6;margin:4px 0">يرسل صورة PROGRAM والصوت مباشرةً إلى YouTube عبر RTMPS. لا يحتاج إلى OBS. يظل خيار OBS بالأعلى كما هو.</p>
+<div style="display:flex;gap:5px;align-items:center">
+<input id="youtubeStreamKey" type="password" autocomplete="off" placeholder="ألصق مفتاح بث YouTube هنا" style="flex:1;min-width:0;background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:8px">
+<button type="button" onclick="saveYouTubeStreamKey()" style="padding:8px 10px;border:1px solid #f87171;background:#7f1d1d;color:#fff;border-radius:6px;font-weight:900;white-space:nowrap">💾 حفظ</button>
+</div>
+<div id="youtubeKeyStatus" style="font-size:10px;color:#fbbf24;margin-top:5px">● لم يتم التحقق من مفتاح البث المحفوظ</div>
+<button class="btn btn-red" id="youtubeLiveBtn" type="button" onclick="toggleYouTubeLive()" style="margin-top:7px">🔴 بدء البث المباشر إلى YouTube</button>
+<div id="youtubeLiveStatus" style="font-size:10px;color:#fca5a5;margin-top:5px">● بث YouTube متوقف</div>
+</div>
 <div class="box obs-protected" style="border-color:#e11d48"><h3>📡 إعدادات البث - OBS <button class="obs-lock-head" type="button" onclick="lockObsSection()">🔒 قفل القسم</button></h3>
 <div class="obs-section-lock" id="obsSectionLock"><div class="obs-section-lock-inner"><div style="font-size:34px">🔐</div><b style="font-size:14px;color:#fecdd3">قسم ربط OBS محمي بكلمة مرور</b><p style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.7">أدخل كلمة مرور القسم لعرض إعدادات الاتصال والتحكم في OBS. أول مرة يمكنك إنشاء كلمة مرور جديدة.</p><input id="obsSectionPassInput" type="password" placeholder="كلمة مرور قسم OBS" onkeydown="if(event.key==='Enter')unlockObsSection()"><button type="button" onclick="unlockObsSection()">🔓 فتح قسم OBS</button><p id="obsSectionPassError" style="display:none;color:#fb7185;font-size:10px;margin-top:6px">كلمة المرور غير صحيحة</p></div></div>
 <div style="background:#111827;border:1px solid #3b82f6;border-radius:7px;padding:7px;margin:6px 0">
@@ -1272,7 +1379,7 @@ async function goToCamWithEffect(camId,effect){
   transitionRequestPending=false;
  }
 }
-async function toggleKey(){var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;liveCam=c.id;keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();}
+async function toggleKey(){var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;if(isChromaCam(liveCam)){var chromaBgCam=camData.find(x=>x.id===previewCam&&!isChromaCam(x.id))||camData.find(x=>!isChromaCam(x.id));if(chromaBgCam)liveCam=chromaBgCam.id;}keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();}
 var chromaRenderToken=0;
 async function applyChromaLayer(){
  var c=camData.find(x=>x.id===activeChromaCamId);
@@ -1368,23 +1475,7 @@ async function unlockObsSection(){
 function openOutWindow(){
  var outWin=window.open('','MESHO_LIVE_MIXER_OUT','width=1280,height=720,resizable=yes');
  if(!outWin){alert('المتصفح منع فتح نافذة OUT. اسمح بالنوافذ المنبثقة لهذا الملف ثم حاول مرة أخرى.');return;}
- var outHtml='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}#outFeed{display:block;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style>
-<style id="mesho-1016-dual-camera-button-visibility">
-/* Visibility-only fix: keep the existing dual-camera controls above the effect list.
-   No settings, handlers, values, or camera logic are changed. */
-@media (min-width: 1100px) {
-  .audio-effects-layout > .effect-side { overflow: visible !important; }
-  .audio-effects-layout > .effect-side > .speedBox { order: -2 !important; flex: 0 0 auto !important; }
-  .audio-effects-layout > .effect-side > .dual-camera-controls { order: -1 !important; flex: 0 0 auto !important; display: flex !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 30 !important; }
-  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: block !important; visibility: visible !important; opacity: 1 !important; min-height: 28px !important; }
-}
-@media (max-width: 1099px) {
-  .audio-effects-layout > .effect-side > .dual-camera-controls,
-  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: flex !important; visibility: visible !important; opacity: 1 !important; }
-  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: block !important; }
-}
-</style>
-</head><body><iframe id="outFeed" src="http://127.0.0.1:17861/obs" title="MESHO LIVE OUTPUT" allow="autoplay"></iframe><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">مصدر الصورة المحلي المستمر - MESHO LIVE MIXER</span></div><script>(function(){var choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];async function loadScreens(){if(!window.getScreenDetails){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";return;}try{var details=await window.getScreenDetails();screens=Array.from(details.screens||[]);choice.innerHTML="";screens.forEach(function(sc,i){var op=document.createElement("option");op.value=String(i);op.textContent="الشاشة "+(i+1)+(sc.isPrimary?" (الرئيسية)":"")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});hint.textContent="تم التعرف على "+screens.length+" شاشة.";}catch(e){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){if(!window.getScreenDetails){await loadScreens();return;}try{if(!screens.length)await loadScreens();var sc=screens[Number(choice.value)];if(!sc){hint.textContent="اختر شاشة من القائمة أولاً.";return;}window.moveTo(sc.availLeft,sc.availTop);window.resizeTo(sc.availWidth,sc.availHeight);}catch(e){hint.textContent="اسحب النافذة يدوياً إلى الشاشة المطلوبة.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script></body></html>';
+ var outHtml='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}#outFeed{display:block;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style></head><body><iframe id="outFeed" src="http://127.0.0.1:17861/obs" title="MESHO LIVE OUTPUT" allow="autoplay"></iframe><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">مصدر الصورة المحلي المستمر - MESHO LIVE MIXER</span></div><script>(function(){var choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];async function loadScreens(){if(!window.getScreenDetails){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";return;}try{var details=await window.getScreenDetails();screens=Array.from(details.screens||[]);choice.innerHTML="";screens.forEach(function(sc,i){var op=document.createElement("option");op.value=String(i);op.textContent="الشاشة "+(i+1)+(sc.isPrimary?" (الرئيسية)":"")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});hint.textContent="تم التعرف على "+screens.length+" شاشة.";}catch(e){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){if(!window.getScreenDetails){await loadScreens();return;}try{if(!screens.length)await loadScreens();var sc=screens[Number(choice.value)];if(!sc){hint.textContent="اختر شاشة من القائمة أولاً.";return;}window.moveTo(sc.availLeft,sc.availTop);window.resizeTo(sc.availWidth,sc.availHeight);}catch(e){hint.textContent="اسحب النافذة يدوياً إلى الشاشة المطلوبة.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script></body></html>';
  outWin.document.open();outWin.document.write(outHtml);outWin.document.close();outWin.focus();
 }
 function toggleObsPassword(){var e=document.getElementById('obsPassword');e.type=e.type==='password'?'text':'password';}
@@ -1459,11 +1550,89 @@ function connectOBS(){return new Promise((resolve,reject)=>{
 async function toggleLive(){try{if(!obsIdentified)await connectOBS();if(!isLive){await obsRequest('StartStream');isLive=true;document.getElementById('liveStatus').style.display='block';document.getElementById('liveBadge').innerText='● ON AIR - OBS';obsStatus('تم إرسال أمر بدء البث إلى OBS',true);}else{await obsRequest('StopStream');isLive=false;document.getElementById('liveStatus').style.display='none';document.getElementById('liveBadge').innerText='● LIVE';obsStatus('تم إيقاف البث من OBS',true);}updateLamps();}catch(e){alert('تعذر التحكم في بث OBS: '+(e.message||e)+'\n\nتأكد أن OBS مفتوح وأن WebSocket مفعّل والمنفذ 4455 وكلمة المرور صحيحة.');}}
 
 var isRec=false,recSec=0,recTimer=null,recRecorder=null,recChunks=[],lastRecBlob=null,lastRecMime='video/webm';
+
+var isYouTubeLive=false, youtubeRecorder=null, youtubeStream=null, youtubeUploadQueue=Promise.resolve(), youtubeLiveStarting=false;
+async function saveYouTubeStreamKey(){
+ var input=document.getElementById('youtubeStreamKey'), status=document.getElementById('youtubeKeyStatus');
+ if(!window.meshoYouTube){alert('ميزة البث المباشر تحتاج إلى تحديث برنامج EXE.');return;}
+ var result=await window.meshoYouTube.saveKey(input.value);
+ status.textContent=result.ok?'● تم حفظ مفتاح البث مشفراً على هذا الجهاز':'● '+(result.message||'تعذر حفظ المفتاح');
+ status.style.color=result.ok?'#86efac':'#fca5a5';
+ if(result.ok)input.value='';
+}
+async function toggleYouTubeLive(){
+ if(youtubeLiveStarting)return;
+ if(isYouTubeLive){
+   isYouTubeLive=false;
+   var btn=document.getElementById('youtubeLiveBtn');
+   btn.disabled=true;btn.textContent='جارٍ إيقاف البث...';
+   try{if(youtubeRecorder&&youtubeRecorder.state!=='inactive')youtubeRecorder.stop();else{await youtubeUploadQueue;await window.meshoYouTube.stop();finishYouTubeLiveUI();}}
+   catch(e){finishYouTubeLiveUI();alert('تعذر إيقاف بث YouTube: '+(e.message||e));}
+   return;
+ }
+ youtubeLiveStarting=true;
+ var btn=document.getElementById('youtubeLiveBtn'),status=document.getElementById('youtubeLiveStatus');
+ try{
+   if(!window.meshoYouTube)throw new Error('ميزة البث المباشر غير موجودة في نسخة EXE الحالية.');
+   var keyInput=document.getElementById('youtubeStreamKey');
+   if(keyInput.value.trim()){
+     var saved=await window.meshoYouTube.saveKey(keyInput.value);
+     if(!saved.ok)throw new Error(saved.message||'تعذر حفظ مفتاح البث');
+     keyInput.value='';
+   }
+   if(!(await window.meshoYouTube.hasKey()))throw new Error('أدخل مفتاح بث YouTube واضغط حفظ أولاً.');
+   youtubeStream=getRecordStream();
+   if(!youtubeStream.getVideoTracks().length)throw new Error('لا توجد صورة PROGRAM جاهزة للبث.');
+   if(!youtubeStream.getAudioTracks().length)throw new Error('لا يوجد مسار صوت. شغّل زر «تشغيل الصوت» واختر مدخل الصوت قبل بدء البث.');
+   var started=await window.meshoYouTube.start();
+   if(!started.ok)throw new Error(started.message||'تعذر تشغيل محرك البث');
+   var mime='video/webm;codecs=vp8,opus';
+   if(!MediaRecorder.isTypeSupported(mime)){
+     mime='video/webm;codecs=vp9,opus';
+     if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+   }
+   youtubeUploadQueue=Promise.resolve();
+   youtubeRecorder=new MediaRecorder(youtubeStream,{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000});
+   youtubeRecorder.ondataavailable=function(ev){
+     if(!ev.data||!ev.data.size)return;
+     var part=ev.data;
+     youtubeUploadQueue=youtubeUploadQueue.then(async function(){
+       var response=await fetch('http://127.0.0.1:17862/live-chunk',{method:'POST',mode:'cors',headers:{'Content-Type':'application/octet-stream'},body:part,cache:'no-store'});
+       if(!response.ok)throw new Error('تعذر إرسال جزء من البث ('+response.status+')');
+     }).catch(function(err){console.error('[MESHO YOUTUBE UPLOAD]',err);var s=document.getElementById('youtubeLiveStatus');if(s)s.textContent='● مشكلة في إرسال البث: '+(err.message||err);});
+   };
+   youtubeRecorder.onerror=function(ev){console.error('[MESHO YOUTUBE RECORDER]',ev);};
+   youtubeRecorder.onstop=async function(){
+     try{await youtubeUploadQueue;}catch(_){}
+     try{await window.meshoYouTube.stop();}catch(_){}
+     if(youtubeStream)youtubeStream.getTracks().forEach(function(t){try{t.stop();}catch(_){}});
+     youtubeStream=null;youtubeRecorder=null;finishYouTubeLiveUI();
+   };
+   youtubeRecorder.start(500);
+   isYouTubeLive=true;
+   btn.textContent='⏹️ إيقاف بث YouTube';btn.style.background='#7f1d1d';btn.disabled=false;
+   status.textContent='● جارٍ إرسال الصورة والصوت إلى YouTube عبر RTMPS';status.style.color='#86efac';
+ }catch(err){
+   try{await window.meshoYouTube.stop();}catch(_){}
+   if(youtubeStream)youtubeStream.getTracks().forEach(function(t){try{t.stop();}catch(_){}});
+   youtubeStream=null;isYouTubeLive=false;
+   status.textContent='● '+(err.message||err);status.style.color='#fca5a5';
+   alert('تعذر بدء بث YouTube:\\n'+(err.message||err));
+   btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;
+ }finally{youtubeLiveStarting=false;}
+}
+function finishYouTubeLiveUI(){
+ isYouTubeLive=false;
+ var btn=document.getElementById('youtubeLiveBtn'),status=document.getElementById('youtubeLiveStatus');
+ if(btn){btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;btn.style.background='';}
+ if(status){status.textContent='● بث YouTube متوقف';status.style.color='#fca5a5';}
+}
+
 async function toggleRec(){if(!isRec){if(!recHandle&&!confirm('ماخترتش مكان الحفظ - هتحفظ في Downloads؟')){chooseRecSave();return;}try{var stream=getRecordStream();recChunks=[];var bitrate=parseInt(document.getElementById('recQuality').value||String((performanceProfile&&performanceProfile.bitrate)||12000000));var want=document.getElementById('recFormat').value||'mp4';var mime=pickMime(want);lastRecMime=mime;currentRecExt=getExtFromMime(mime);recFileName='mixer-'+(getOutputCanvas().width+'x'+getOutputCanvas().height)+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+currentRecExt;recRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate});recRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};recRecorder.onstop=async()=>{lastRecBlob=new Blob(recChunks,{type:mime});if(recHandle){try{var w=await recHandle.createWritable();await w.write(lastRecBlob);await w.close();alert('✅ التسجيل اتحفظ');}catch(e){}}else{var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();alert('✅ التسجيل نزل');}};recRecorder.start(250);}catch(e){alert('مش قادر أسجل: '+e.message);return;}isRec=true;document.getElementById('recBtn').innerText='⏹️ إيقاف التسجيل';document.getElementById('recStatus').style.display='block';document.getElementById('recPathShow').innerText=recHandle?recHandle.name:recFileName;recSec=0;recTimer=setInterval(()=>{recSec++;var m=String(Math.floor(recSec/60)).padStart(2,'0');var s=String(recSec%60).padStart(2,'0');document.getElementById('recTime').innerText=m+':'+s;var tt=document.getElementById('sideRecTime');if(tt)tt.innerText=m+':'+s;},1000);updateLamps();}else{isRec=false;clearInterval(recTimer);if(recRecorder&&recRecorder.state!=='inactive')recRecorder.stop();document.getElementById('recBtn').innerText='⏺️ بدء التسجيل';document.getElementById('recStatus').style.display='none';updateLamps();}}
 function downloadRec(){if(!lastRecBlob){alert('مفيش تسجيل لسه');return;}var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();}
 try{var savedAudioGain=localStorage.getItem('meshoAudioGainPercent');if(savedAudioGain!==null)setAudioGain(savedAudioGain);}catch(e){}
 try{var savedObsHost=localStorage.getItem('meshoObsHost');if(savedObsHost&&!/^file:/i.test(savedObsHost))document.getElementById('obsHost').value=savedObsHost;else document.getElementById('obsHost').value='ws://127.0.0.1:4455';var savedObsPassword=localStorage.getItem('meshoObsWebSocketPassword');if(savedObsPassword)document.getElementById('obsPassword').value=savedObsPassword;document.getElementById('obsHost').addEventListener('change',function(){localStorage.setItem('meshoObsHost',this.value.trim());});}catch(e){}
-try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
+try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} (async function(){try{if(window.meshoYouTube&&await window.meshoYouTube.hasKey()){var ys=document.getElementById('youtubeKeyStatus');if(ys){ys.textContent='● يوجد مفتاح بث محفوظ ومشفّر على هذا الجهاز';ys.style.color='#86efac';}}}catch(e){}})(); var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
 document.addEventListener('keydown',e=>{if(e.repeat)return;var tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;var key=e.key;var code=e.code||'';var digit=(key>='0'&&key<='9')?key:(/^Numpad[0-9]$/.test(code)?code.slice(-1):'');var keyMap={'1':{cam:2,effect:'fade'},'2':{cam:3,effect:'cut'},'3':{cam:4,effect:'curtain'},'4':{cam:5,effect:'flash'}};if(keyMap[digit]){e.preventDefault();var action=keyMap[digit];goToCamWithEffect(action.cam,action.effect);return;}if(digit==='6'){e.preventDefault();previewCam=6;renderCams();updatePreview();takeToLiveNoEffect();return;}if(key==='Enter'){tbarAuto();return;}if(key==='k'||key==='K'){toggleKey();return;}if(key==='ArrowRight'){pptNext(null,previewCam);return;}if(key==='ArrowLeft'){pptPrev(null,previewCam);return;}});
 </script>
 <input type="file" id="imgInputPerCam" class="hiddenFile" accept="image/*" onchange="perCamImg(event)">
