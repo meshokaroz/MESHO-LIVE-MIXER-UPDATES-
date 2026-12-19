@@ -1,5 +1,6 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.17",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "cdc72454331dc9125c6adf614e399f24d92435fddaac5f58c32c57c5b120cd4a"
+  "sha256": "30a5a8ce701cdfb10297f55ed9c2c9140b444ac02d062bb2cae034ed7b5e6e9f",
+  "notes": "تحسين موضع لوحة الكاميرتين، إضافة رفع/خفض الصوت، تبديل شرائح الكروما دون شاشة خضراء مؤقتة، وإكمال مرور الشريط للنص بالكامل؛ مع الحفاظ على الإعدادات والوظائف السابقة."
 }
