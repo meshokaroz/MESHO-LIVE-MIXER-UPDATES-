@@ -110,7 +110,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 .box{background:#0a1a3a;border:2px solid #1e40af;border-radius:10px;padding:8px}.box h3{font-size:11px;margin-bottom:6px;color:#facc15}
 .btn{width:100%;padding:8px;border:none;border-radius:7px;font-weight:900;cursor:pointer;font-size:12px;margin-top:4px}.btn-red{background:#e11d48;color:#fff}.btn-green{background:#22c55e;color:#000}.btn-orange{background:#f97316;color:#fff}
 input[type=text],input[type=password],select{width:100%;background:#020617;border:1px solid #444;color:#fff;padding:8px;border-radius:7px;margin-top:4px;font-size:12px;outline:none}
-.hiddenFile{display:none}.lockOverlay{position:fixed;inset:0;background:#020617;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px}.lockBox{background:#0a1a3a;border:2px solid #e11d48;border-radius:14px;padding:18px;width:100%;max-width:340px;text-align:center}.lockBox input{width:100%;background:#020617;border:1px solid #444;color:#fff;padding:10px;border-radius:8px;margin-top:10px;font-size:18px;text-align:center;letter-spacing:6px}
+.hiddenFile{display:none}
 .lampBig{display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:8px;background:#020617;border:1px solid #333;margin-top:5px}.lampBig .dot{width:16px;height:16px;border-radius:50%;background:#555}.lampBig.on-live{border-color:#e11d48;background:#2a0a12}.lampBig.on-live .dot{background:#ff2d55;box-shadow:0 0 12px #ff2d55;animation:lampBlink .7s infinite}.lampBig.on-rec{border-color:#f97316;background:#2a1605}.lampBig.on-rec .dot{background:#f97316;box-shadow:0 0 12px #f97316;animation:lampBlink .7s infinite}@keyframes lampBlink{50%{opacity:.35}}
 .controlBox{background:#020617;border:1px solid #333;border-radius:7px;padding:5px}.controlBox label{display:flex;justify-content:space-between;font-size:9px;font-weight:900}.controlBox input[type=range]{width:100%;accent-color:#facc15}
 .tickerControls{background:#0a1a3a;border:2px solid #facc15;border-radius:10px;padding:8px;margin:0 6px 6px}.tickerControls h3{font-size:11px;color:#facc15;margin-bottom:6px}
@@ -318,18 +318,6 @@ input[type=text],input[type=password],select{width:100%;background:#020617;borde
 .camera-control-layout .camera-utility{margin:0 !important; padding-top:0 !important; justify-content:flex-start !important;}
 .camera-utility .tbar-box{margin-top:0 !important; top:0 !important;}
 
-/* مربع سرعة الأفكتات في مكان العنوان القديم */
-.audio-effects-layout .effect-side > .speedBox{
-  margin:0 0 7px !important;
-  min-height:42px !important;
-  display:block !important;
-}
-.audio-effects-layout .effect-side > .speedBox label{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  font-weight:900 !important;
-}
 /* تحريك وحدة سرعة الأفكتات لأسفل قليلًا داخل نفس صندوق الأفكتات */
 .speedBox{
   position:relative !important;
@@ -343,6 +331,11 @@ input[type=text],input[type=password],select{width:100%;background:#020617;borde
   width:100% !important;
   box-sizing:border-box !important;
 }
+
+.audio-fader-box{width:100%;background:#071426;border:1px solid #3b6386;border-radius:8px;padding:6px 5px;text-align:center;margin-top:6px}
+.audio-fader-box label{display:flex;justify-content:space-between;gap:3px;font-size:9px;color:#dff8ff;font-weight:900}
+.audio-fader-box input{width:100%;margin:5px 0;accent-color:#22d3ee}
+.audio-fader-box button{width:100%;background:#7f1d1d!important;color:#fff!important;border:1px solid #ef4444!important}
 </style>
 <style>
 /* MESHO Broadcast Studio Pro — visual skin only; no controls, IDs or JS behavior changed */
@@ -893,9 +886,287 @@ button, input, select, textarea { max-width:100%; }
 .dual-live-cell{position:relative;min-width:0;min-height:0;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
 .dual-live-cell video,.dual-live-cell img{width:100%;height:100%;object-fit:contain;background:#000}
 .dual-live-cell span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:5px;background:#000b;color:#fff;font:bold 14px Tahoma;white-space:nowrap}
-</style></head><body>
-<div class="lockOverlay" id="lockOverlay"><div class="lockBox"><div style="font-size:32px">🔒</div><h2 style="margin-top:6px">MESHO LIVE MIXER</h2><p style="color:#aaa;font-size:11px;margin-top:5px">أدخل كلمة المرور لفتح الميكسر. أول تشغيل يتطلب إنشاء كلمة مرور خاصة.</p><input type="password" id="mixerPassInput" placeholder="••••" onkeydown="if(event.key==='Enter') unlockMixer()"><button onclick="unlockMixer()" style="width:100%;padding:10px;margin-top:8px;border:none;border-radius:8px;background:#e11d48;color:#fff;font-weight:900;cursor:pointer;font-size:14px">🔓 افتح الميكسر</button><p id="passError" style="color:#e11d48;font-size:11px;margin-top:5px;display:none">❌ كلمة السر غلط</p></div></div>
-<div class="pro-header"><div class="right"><h1>ميكسر البث المباشر</h1><p>6 كاميرات - زر واحد بلمبة - 1080p</p><p id="performanceStatus" style="font-size:9px;color:#86efac;margin-top:3px">جارٍ تحديد وضع الأداء...</p></div><div class="center">Professional Live Broadcasting Solution</div><div class="left"><div><b>MESHO</b><div>LIVE MIXER</div></div><span id="trialCountdown" title="المدة المتبقية من التجربة المجانية" style="display:none;position:static;background:rgba(6,30,24,.82);color:#a7f3d0;border:1px solid rgba(22,101,52,.65);border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700;white-space:nowrap;pointer-events:none">التجربة: --</span><button id="activateProgramBtn" type="button" style="display:none;background:#7c3aed;color:white;border:1px solid #c4b5fd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:900;cursor:pointer">تفعيل البرنامج</button><div class="top-tools"><label style="font-size:10px;color:#bfdbfe;font-weight:900;white-space:nowrap">⚙️ الأداء <select id="performanceMode" onchange="setPerformanceMode(this.value)" style="background:#020617;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:5px;font-size:10px"><option value="auto">تلقائي</option><option value="economy">اقتصادي</option><option value="balanced">متوازن</option><option value="pro">احترافي</option></select></label><button id="outDisplayTopBtn" type="button" onclick="openOutWindow()" title="إخراج الصورة النهائية إلى شاشة أخرى أو موزع شاشات" style="background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">🖥️ OUT لموزع الشاشات</button><button id="manualUpdateBtn" onclick="window.open('mesho-update://check','_blank')" style="background:#0f766e;color:#fff;border:1px solid #5eead4;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap">🔄 تحديث البرنامج</button><button onclick="changeMixerPass()">🔑 تغير السر</button><button class="lock" onclick="lockMixer()">🔒 قفل</button></div></div></div>
+</style>
+<style id="mesho-1016-dual-camera-button-visibility">
+/* Visibility-only fix: keep the existing dual-camera controls above the effect list.
+   No settings, handlers, values, or camera logic are changed. */
+@media (min-width: 1100px) {
+  .audio-effects-layout > .effect-side { overflow: visible !important; }
+  .audio-effects-layout > .effect-side > .speedBox { order: -2 !important; flex: 0 0 auto !important; }
+  .audio-effects-layout > .effect-side > .dual-camera-controls { order: -1 !important; flex: 0 0 auto !important; display: flex !important; visibility: visible !important; opacity: 1 !important; position: relative !important; z-index: 30 !important; }
+  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: block !important; visibility: visible !important; opacity: 1 !important; min-height: 28px !important; }
+}
+@media (max-width: 1099px) {
+  .audio-effects-layout > .effect-side > .dual-camera-controls,
+  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: flex !important; visibility: visible !important; opacity: 1 !important; }
+  .audio-effects-layout > .effect-side > .dual-camera-controls #dualCameraBtn { display: block !important; }
+}
+</style>
+
+<style id="mesho-1017-layout-fixes">
+/* Keep the full dual-camera panel visible above the camera tiles. */
+.audio-effects-layout .effect-side .dual-camera-controls{position:relative!important;top:-16px!important;z-index:35!important;}
+.audio-effects-layout .effect-side .dual-camera-controls #dualCameraBtn{position:relative!important;z-index:36!important;}
+/* Compact INPUT heading and add clear volume up/down controls. */
+.audio-left .audio-heading-compact{font-size:10px!important;line-height:1!important;margin:0 0 1px!important;padding:0!important;}
+.audio-left{gap:3px!important;}
+.audio-step-controls{display:flex;gap:5px;width:100%;margin:2px 0;}
+.audio-step-controls button{flex:1!important;min-height:27px!important;padding:2px!important;background:#1d4ed8!important;color:#fff!important;border:1px solid #60a5fa!important;font-size:18px!important;line-height:1!important;}
+</style>
+
+<style>
+
+/* MESHO 1.0.22 layout visibility corrections */
+@media (min-width: 901px) {
+  .main-stage { row-gap: 22px !important; }
+  .audio-effects-layout .audio-left,
+  .audio-left {
+    min-height: 300px !important;
+    height: auto !important;
+    align-self: start !important;
+    overflow: visible !important;
+  }
+  .audio-meter { height: 135px !important; }
+  .audio-effects-layout .effect-side,
+  .effect-side {
+    min-height: 300px !important;
+    height: auto !important;
+    align-self: start !important;
+    overflow: visible !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    gap: 4px !important;
+  }
+  .effect-side button { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .effect-side .speedBox { margin-top: 2px !important; }
+}
+.youtube-direct-panel {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 30 !important;
+  border: 2px solid #ef4444 !important;
+  background: linear-gradient(145deg,#111827,#26151d) !important;
+  margin: 0 0 10px !important;
+}
+.youtube-direct-panel h3 { color:#fecaca !important; }
+.youtube-direct-panel input,
+.youtube-direct-panel button { visibility:visible !important; }
+
+</style>
+
+<style id="mesho-youtube-layout-hotfix-20261219">
+/* YouTube panel was present in the source but the three-column layout pushed it
+   out of the visible control row. Keep all four existing panels visible. */
+@media (min-width: 1100px) {
+  .bottomControls {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 8px 6px !important;
+  }
+  .bottomControls > .youtube-direct-panel,
+  .bottomControls > .obs-protected,
+  .bottomControls > .box {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+  }
+}
+@media (min-width: 650px) and (max-width: 1099px) {
+  .bottomControls { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .bottomControls > * { min-width:0 !important; }
+}
+@media (max-width: 649px) {
+  .bottomControls { grid-template-columns: minmax(0,1fr) !important; }
+}
+/* Compact the effects/audio controls so their full boxes fit without clipping. */
+.audio-effects-layout {
+  align-items: stretch !important;
+  min-height: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.audio-effects-layout .effect-side,
+.audio-effects-layout .audio-left,
+.effect-side,
+.audio-left {
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.audio-left { gap: 5px !important; padding: 7px !important; }
+.audio-meter { height: 112px !important; max-height: 112px !important; }
+.audio-effects-layout .effect-side { gap: 4px !important; padding: 7px !important; }
+.audio-effects-layout .effect-side button { padding-top: 5px !important; padding-bottom: 5px !important; }
+</style>
+
+<style id="mesho-youtube-section-password">
+#youtubeDirectPanel { position:relative !important; }
+.youtube-section-lock {
+  position:absolute; inset:0; z-index:80;
+  background:rgba(2,6,23,.97);
+  border:2px solid #e11d48; border-radius:9px;
+  display:flex; align-items:center; justify-content:center;
+  padding:12px; box-sizing:border-box;
+}
+.youtube-section-lock-inner {
+  width:min(340px,100%); text-align:center;
+  display:flex; flex-direction:column; align-items:stretch; gap:6px;
+}
+.youtube-section-lock-inner input {
+  width:100%; box-sizing:border-box; padding:9px;
+  border:1px solid #64748b; border-radius:7px;
+  background:#111827; color:#fff; text-align:center;
+}
+.youtube-section-lock-inner button {
+  width:100%; padding:9px; border:0; border-radius:7px;
+  background:#be123c; color:#fff; font-weight:900; cursor:pointer;
+}
+.youtube-lock-head {
+  margin-inline-start:6px; padding:4px 7px;
+  border:1px solid #f87171; border-radius:6px;
+  background:#7f1d1d; color:#fff; font-size:9px;
+  font-weight:900; cursor:pointer;
+}
+</style>
+
+
+<style id="mesho-cumulative-layout-1-0-28">
+/* Hide the old browser-permission footer; it is not part of the mixer controls. */
+.footer { display:none !important; }
+
+/* Keep effects, dual-camera controls and audio in their own responsive control strip. */
+.audio-effects-layout {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+.audio-effects-layout .effect-side {
+  flex:0 1 132px !important;
+  width:132px !important;
+  min-width:112px !important;
+  max-width:100% !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+.audio-effects-layout .effect-side > *,
+.audio-effects-layout .speedBox,
+.audio-effects-layout .dual-camera-controls {
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.audio-effects-layout .speedBox { width:100% !important; }
+.audio-effects-layout .speedBox input[type="range"] { width:100% !important; min-width:0 !important; }
+.audio-effects-layout .dual-camera-controls {
+  width:100% !important;
+  padding:5px !important;
+  gap:5px !important;
+}
+.audio-effects-layout .dual-camera-selects {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  gap:4px !important;
+  width:100% !important;
+}
+.audio-effects-layout .dual-camera-selects select {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.audio-effects-layout .dual-camera-controls button {
+  width:100% !important;
+  min-width:0 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+}
+.audio-effects-layout .audio-left {
+  flex:0 1 150px !important;
+  width:150px !important;
+  min-width:125px !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+}
+
+/* The audio strip stays outside the camera tiles; CAM6/chroma layout is not reparented. */
+#camsWrap { min-width:0 !important; }
+.camera-control-layout, .main-stage, .bottomControls, .tickerControls {
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+html, body { max-width:100% !important; overflow-x:hidden !important; }
+body { overflow-y:auto !important; }
+
+/* Responsive sizing for desktops, laptops, tablets and phones. */
+@media (min-width:1100px) {
+  .audio-effects-layout { flex-wrap:nowrap !important; }
+  .audio-effects-layout .effect-side { flex:0 0 132px !important; }
+  .audio-effects-layout .audio-left { flex:0 0 150px !important; }
+}
+@media (max-width:1099px) {
+  .audio-effects-layout { flex-wrap:wrap !important; }
+  .audio-effects-layout .effect-side,
+  .audio-effects-layout .audio-left { flex:1 1 145px !important; }
+}
+@media (max-width:680px) {
+  .audio-effects-layout { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+  .audio-effects-layout .effect-side,
+  .audio-effects-layout .audio-left { width:100% !important; min-width:0 !important; }
+  .audio-effects-layout .effect-side { grid-column:1 / -1 !important; }
+  .audio-effects-layout .dual-camera-selects { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+  .bottomControls, .tickerControls { width:calc(100% - 12px) !important; margin-inline:6px !important; }
+}
+@media (max-width:380px) {
+  .audio-effects-layout { grid-template-columns:minmax(0,1fr) !important; }
+  .audio-effects-layout .effect-side { grid-column:1 !important; }
+  .audio-effects-layout .dual-camera-selects { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (max-height:560px) {
+  body { overflow-y:auto !important; }
+  .stage-box .holder { max-height:46vh !important; min-height:110px !important; }
+}
+</style>
+
+
+<style id="mesho-youtube-conceal-1-0-28">
+#youtubeDirectPanel:not(.youtube-unlocked) > :not(#youtubeSectionLock) {
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+#youtubeDirectPanel:not(.youtube-unlocked) {
+  min-height:145px !important;
+}
+#youtubeSectionLock { display:flex; }
+#youtubeDirectPanel.youtube-unlocked > :not(#youtubeSectionLock) {
+  visibility:visible !important;
+  pointer-events:auto !important;
+}
+#youtubeDirectPanel.youtube-unlocked #youtubeSectionLock { display:none !important; }
+</style>
+
+</head><body>
+<div class="pro-header"><div class="right"><h1>ميكسر البث المباشر</h1><p>6 كاميرات - زر واحد بلمبة - 1080p</p><p id="performanceStatus" style="font-size:9px;color:#86efac;margin-top:3px">جارٍ تحديد وضع الأداء...</p></div><div class="center">Professional Live Broadcasting Solution</div><div class="left"><div><b>MESHO</b><div>LIVE MIXER</div></div><span id="trialCountdown" title="المدة المتبقية من التجربة المجانية" style="display:none;position:static;background:rgba(6,30,24,.82);color:#a7f3d0;border:1px solid rgba(22,101,52,.65);border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700;white-space:nowrap;pointer-events:none">التجربة: --</span><button id="activateProgramBtn" type="button" style="display:none;background:#7c3aed;color:white;border:1px solid #c4b5fd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:900;cursor:pointer">تفعيل البرنامج</button><div class="top-tools"><label style="font-size:10px;color:#bfdbfe;font-weight:900;white-space:nowrap">⚙️ الأداء <select id="performanceMode" onchange="setPerformanceMode(this.value)" style="background:#020617;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:5px;font-size:10px"><option value="auto">تلقائي</option><option value="economy">اقتصادي</option><option value="balanced">متوازن</option><option value="pro">احترافي</option></select></label><button id="outDisplayTopBtn" type="button" onclick="openOutWindow()" title="إخراج الصورة النهائية إلى شاشة أخرى أو موزع شاشات" style="background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">🖥️ OUT لموزع الشاشات</button><button id="manualUpdateBtn" onclick="window.open('mesho-update://check','_blank')" style="background:#0f766e;color:#fff;border:1px solid #5eead4;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap">🔄 تحديث البرنامج</button></div></div></div>
 <div class="main-stage">
 <div class="side-live-rec">
 <div class="pic-box live-box"><div class="pic-label">📡 بث<br>مباشر</div><div class="sep"></div><div class="pic-single"><button id="liveOneBtn" class="pic-btn-one is-off" onclick="toggleLive()"><span class="power-icon"></span></button><b id="liveOneLabel">OFF - مطفي</b><small>دوس تشغيل / إيقاف</small></div></div>
@@ -919,9 +1190,29 @@ button, input, select, textarea { max-width:100%; }
 <div class="camera-control-layout">
 <div class="camera-utility"><div class="tbar-box"><b>🎛️ T-BAR</b><div class="tbar-track" id="tbarTrack"><div class="tbar-progress" id="tbarProgress" style="height:0%"></div><div class="tbar-handle" id="tbarHandle"><span></span><span></span><span></span><span></span></div></div><div class="tbar-pct" id="tbarPct">0%</div><div id="tbarEffectLabel" class="tbar-effect-label">✂️ قص<small>صورة واحدة</small></div><div class="tbar-hint">اسحب لتحت<br>أو تلقائي</div><button onclick="tbarAuto()" style="width:100%;padding:5px;border:none;border-radius:5px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;font-size:9px">▶️ تلقائي</button></div><div class="key-utility"><div class="key-lamp" id="keyLamp"></div><button id="keyBtn" onclick="toggleKey()" class="key-small">KEY<br>كروما</button></div></div>
 <div class="cams" id="camsWrap"></div></div></div>
-<div class="audio-effects-layout"><div class="effect-side" id="effectBtns"><div class="speedBox"><label><span>⚡ سرعة</span><span id="speedVal">0.7s</span></label><input type="range" min="10" max="200" value="70" id="speedSlider" oninput="updateSpeed(this.value)"></div><button data-effect="cut" class="on" onclick="chooseEffect('cut',this)">✂️ قص</button><button data-effect="mix" onclick="chooseEffect('mix',this)">🔀 MIX</button><button data-effect="wipe" onclick="chooseEffect('wipe',this)">🧹 WIPE</button><button data-effect="fade" onclick="chooseEffect('fade',this)">🌫️ تلاشي</button><button data-effect="zoom" onclick="chooseEffect('zoom',this)">🔍 زوم</button><button data-effect="curtain" onclick="chooseEffect('curtain',this)">🎭 ستارة</button><button data-effect="slide" onclick="chooseEffect('slide',this)">➡️ سلايد</button><button data-effect="flash" onclick="chooseEffect('flash',this)">⚡ فلاش</button><div class="dual-camera-controls"><b>🎥 كاميرتان معًا</b><div class="dual-camera-selects"><select id="dualCamASelect" aria-label="الكاميرا الأولى"><option value="2">كاميرا 2</option><option value="3">كاميرا 3</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select><select id="dualCamBSelect" aria-label="الكاميرا الثانية"><option value="3">كاميرا 3</option><option value="2">كاميرا 2</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select></div><button type="button" id="dualCameraBtn" onclick="toggleDualCamera()">▶ تشغيل كاميرتين</button></div><div style="font-size:7px;color:#22c55e;text-align:center;line-height:1.3">✅ صورة واحدة<br>افكت مرة واحدة</div></div><div class="audio-left"><h4>مؤشر الصوت - INPUT</h4><div class="audio-meter"><div id="audioFill"></div></div><div class="pct"><span id="audioDb">-60</span> <span style="font-size:9px">مستوى الصوت</span></div><div style="font-size:9px;color:#94a3b8;font-weight:900">مدخل واحد مباشر</div><select id="audioSource"><option value="">الافتراضي - أي مدخل متاح</option></select><button id="micBtn" onclick="toggleMic()">▶ تشغيل الصوت</button><button type="button" onclick="loadAudioInputs()" style="width:100%;padding:5px;border:1px solid #64748b;border-radius:7px;background:#1e3a8a;color:#fff;font-weight:900;cursor:pointer;font-size:9px">↻ تحديث المداخل</button></div></div>
+<div class="audio-effects-layout"><div class="effect-side" id="effectBtns"><button data-effect="cut" class="on" onclick="chooseEffect('cut',this)">✂️ قص</button><button data-effect="mix" onclick="chooseEffect('mix',this)">🔀 MIX</button><button data-effect="wipe" onclick="chooseEffect('wipe',this)">🧹 WIPE</button><button data-effect="fade" onclick="chooseEffect('fade',this)">🌫️ تلاشي</button><button data-effect="zoom" onclick="chooseEffect('zoom',this)">🔍 زوم</button><button data-effect="curtain" onclick="chooseEffect('curtain',this)">🎭 ستارة</button><button data-effect="slide" onclick="chooseEffect('slide',this)">➡️ سلايد</button><button data-effect="flash" onclick="chooseEffect('flash',this)">⚡ فلاش</button><div class="speedBox"><label><span>⚡ سرعة الانتقال</span><span id="speedVal">0.7s</span></label><input type="range" min="10" max="200" value="70" id="speedSlider" oninput="updateSpeed(this.value)"></div><div class="dual-camera-controls"><b>🎥 كاميرتان معًا</b><div class="dual-camera-selects"><select id="dualCamASelect" aria-label="الكاميرا الأولى"><option value="2">كاميرا 2</option><option value="3">كاميرا 3</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select><select id="dualCamBSelect" aria-label="الكاميرا الثانية"><option value="3">كاميرا 3</option><option value="2">كاميرا 2</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select></div><button type="button" id="dualCameraBtn" onclick="toggleDualCamera()">▶ تشغيل كاميرتين</button></div><div style="font-size:7px;color:#22c55e;text-align:center;line-height:1.3">✅ صورة واحدة<br>افكت مرة واحدة</div></div><div class="audio-left"><h4 class="audio-heading-compact">INPUT</h4><div class="audio-meter"><div id="audioFill"></div></div><div class="pct"><span id="audioDb">-60</span> <span style="font-size:9px">مستوى الصوت</span></div><div class="audio-fader-box"><label for="audioGainSlider"><span>مستوى الإدخال</span><b id="audioGainValue">100%</b></label><div class="audio-step-controls"><button type="button" onclick="adjustAudioGain(-5)" aria-label="خفض الصوت">−</button><button type="button" onclick="adjustAudioGain(5)" aria-label="رفع الصوت">+</button></div><input id="audioGainSlider" type="range" min="0" max="200" step="5" value="100" oninput="setAudioGain(this.value)" title="رفع وخفض الصوت الداخل إلى الميكسر"><button type="button" onclick="setAudioGain(0)">MUTE</button></div><div style="font-size:9px;color:#94a3b8;font-weight:900">مدخل واحد مباشر</div><select id="audioSource"><option value="">الافتراضي - أي مدخل متاح</option></select><button type="button" id="micBtn" onclick="toggleMic()" aria-label="تشغيل أو إيقاف مدخل الصوت" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:34px;padding:8px 5px;border:2px solid #22c55e;border-radius:7px;background:#14532d;color:#fff;font-weight:900;font-size:11px;cursor:pointer">▶ تشغيل الصوت</button><button type="button" onclick="loadAudioInputs()" style="width:100%;padding:5px;border:1px solid #64748b;border-radius:7px;background:#1e3a8a;color:#fff;font-weight:900;cursor:pointer;font-size:9px">↻ تحديث المداخل</button></div></div>
 </div>
 <div class="bottomControls">
+<div class="box youtube-direct-panel" id="youtubeDirectPanel" style="border-color:#ef4444;position:relative">
+<div class="youtube-section-lock" id="youtubeSectionLock">
+<div class="youtube-section-lock-inner">
+<div style="font-size:34px">🔐</div>
+<b style="font-size:14px;color:#fecaca">قسم YouTube محمي بكلمة مرور</b>
+<p style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.7">أدخل كلمة مرور القسم لعرض إعدادات البث المباشر إلى YouTube. أول مرة يمكنك إنشاء كلمة مرور جديدة.</p>
+<input id="youtubeSectionPassInput" type="password" placeholder="كلمة مرور قسم YouTube" onkeydown="if(event.key==='Enter')unlockYouTubeSection()">
+<button type="button" onclick="unlockYouTubeSection()">🔓 فتح قسم YouTube</button>
+<p id="youtubeSectionPassError" style="display:none;color:#fb7185;font-size:10px;margin-top:6px">كلمة المرور غير صحيحة</p>
+</div></div>
+<h3 style="color:#fca5a5">▶️ بث مباشر إلى YouTube (بديل مستقل عن OBS) <button class="youtube-lock-head" type="button" onclick="lockYouTubeSection()">🔒 قفل القسم</button></h3>
+<p style="font-size:10px;color:#cbd5e1;line-height:1.6;margin:4px 0">يرسل صورة PROGRAM والصوت مباشرةً إلى YouTube عبر RTMPS. لا يحتاج إلى OBS. يظل خيار OBS بالأعلى كما هو.</p>
+<div style="display:flex;gap:5px;align-items:center">
+<input id="youtubeStreamKey" type="password" autocomplete="off" placeholder="ألصق مفتاح بث YouTube هنا" style="flex:1;min-width:0;background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:8px">
+<button type="button" onclick="saveYouTubeStreamKey()" style="padding:8px 10px;border:1px solid #f87171;background:#7f1d1d;color:#fff;border-radius:6px;font-weight:900;white-space:nowrap">💾 حفظ</button>
+</div>
+<div id="youtubeKeyStatus" style="font-size:10px;color:#fbbf24;margin-top:5px">● لم يتم التحقق من مفتاح البث المحفوظ</div>
+<button class="btn btn-red" id="youtubeLiveBtn" type="button" onclick="toggleYouTubeLive()" style="margin-top:7px">🔴 بدء البث المباشر إلى YouTube</button>
+<div id="youtubeLiveStatus" style="font-size:10px;color:#fca5a5;margin-top:5px">● بث YouTube متوقف</div>
+</div>
 <div class="box obs-protected" style="border-color:#e11d48"><h3>📡 إعدادات البث - OBS <button class="obs-lock-head" type="button" onclick="lockObsSection()">🔒 قفل القسم</button></h3>
 <div class="obs-section-lock" id="obsSectionLock"><div class="obs-section-lock-inner"><div style="font-size:34px">🔐</div><b style="font-size:14px;color:#fecdd3">قسم ربط OBS محمي بكلمة مرور</b><p style="font-size:10px;color:#cbd5e1;margin-top:6px;line-height:1.7">أدخل كلمة مرور القسم لعرض إعدادات الاتصال والتحكم في OBS. أول مرة يمكنك إنشاء كلمة مرور جديدة.</p><input id="obsSectionPassInput" type="password" placeholder="كلمة مرور قسم OBS" onkeydown="if(event.key==='Enter')unlockObsSection()"><button type="button" onclick="unlockObsSection()">🔓 فتح قسم OBS</button><p id="obsSectionPassError" style="display:none;color:#fb7185;font-size:10px;margin-top:6px">كلمة المرور غير صحيحة</p></div></div>
 <div style="background:#111827;border:1px solid #3b82f6;border-radius:7px;padding:7px;margin:6px 0">
@@ -933,9 +1224,9 @@ button, input, select, textarea { max-width:100%; }
 </div><div class="lampBig" id="lampLiveBig"><span class="dot"></span><span id="lampLiveBigText" style="font-size:11px;font-weight:900">🔴 لمبة البث - مطفية</span></div>
 <div style="font-size:11px;color:#93c5fd;margin-top:7px;line-height:1.7">يتم إرسال أوامر بدء وإيقاف البث إلى OBS مباشرة. إعدادات منصة البث ومفتاح يوتيوب تكون داخل OBS فقط.</div><button class="obs-out-btn" type="button" onclick="openOutWindow()">🖥️ فتح مخرج OUT - الصورة النهائية إلى OBS</button><div style="font-size:9px;color:#7dd3fc;line-height:1.6;margin-top:4px">افتح نافذة OUT ثم أضفها في OBS من Window Capture لالتقاط الصورة النهائية.</div><button class="btn btn-red" id="goLiveBtn" onclick="toggleLive()">🔴 بدء البث من OBS</button><p id="liveStatus" style="font-size:11px;color:#22c55e;margin-top:5px;display:none">● الحالة نشطة - 1920×1080</p></div>
 <div class="box" style="border-color:#f97316"><h3 style="color:#f97316">⏺️ تسجيل - 1080p - MP4</h3><div class="lampBig" id="lampRecBig"><span class="dot"></span><span id="lampRecBigText" style="font-size:11px;font-weight:900">🟢 لمبة التسجيل - مطفية</span></div><div style="display:flex;gap:5px;margin-top:5px"><input type="text" id="recSavePath" placeholder="مكان حفظ الفيديو" readonly style="flex:1;background:#111;color:#aaa"><button onclick="chooseRecSave()" style="padding:8px;border-radius:7px;border:1px solid #444;background:#222;color:#fff;cursor:pointer;font-size:10px;font-weight:900">📁 اختر مكان</button></div><div style="display:flex;gap:5px;margin-top:5px"><select id="recFormat" style="flex:1"><option value="mp4">MP4</option><option value="webm">WebM</option></select><select id="recQuality" style="flex:1"><option value="12000000">12 Mbps</option><option value="8000000">8 Mbps</option><option value="4000000">4 Mbps</option></select></div><button class="btn btn-orange" id="recBtn" onclick="toggleRec()">⏺️ بدء التسجيل</button><p id="recStatus" style="font-size:11px;color:#f97316;margin-top:5px;display:none">● جاري التسجيل - <span id="recTime">00:00</span> - <span id="recPathShow"></span></p><button onclick="downloadRec()" style="width:100%;padding:7px;margin-top:5px;border:1px solid #f97316;background:#2a1605;color:#fff;border-radius:7px;cursor:pointer;font-weight:900;font-size:11px">⬇️ تحميل آخر تسجيل</button></div>
-<div class="box" style="border-color:#a855f7"><h3 style="color:#c084fc">🖼️ اللوجو - يظهر في اللايف</h3><div id="logoPreview" style="width:100%;height:56px;background:#020617;border:1px dashed #a855f7;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="color:#777;font-size:11px">مفيش لوجو</span></div><button onclick="document.getElementById('logoInput').click()" style="width:100%;padding:8px;margin-top:5px;border:none;border-radius:7px;background:#a855f7;color:#fff;font-weight:900;cursor:pointer">🖼️ حط لوجو</button><div style="display:flex;gap:5px;margin-top:5px"><button id="logoShowBtn" onclick="toggleLogo()" style="flex:1;padding:7px;border:none;border-radius:5px;background:#22c55e;color:#000;font-weight:900;cursor:pointer;font-size:11px">👁️ إظهار</button><button onclick="removeLogo()" style="flex:1;padding:7px;border:1px solid #444;background:#222;color:#fff;border-radius:5px;font-weight:900;cursor:pointer;font-size:11px">🗑️ حذف</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px"><div class="controlBox"><label><span>حجم</span><span id="logoSizeVal">12%</span></label><input type="range" min="5" max="30" value="12" id="logoSizeSlider" oninput="updateLogoSize(this.value)"></div><div class="controlBox"><label><span>يمين</span><span id="logoXVal">85</span></label><input type="range" min="0" max="90" value="85" id="logoXSlider" oninput="updateLogoX(this.value)"></div><div class="controlBox"><label><span>فوق</span><span id="logoYVal">5</span></label><input type="range" min="0" max="85" value="5" id="logoYSlider" oninput="updateLogoY(this.value)"></div></div></div>
+<div class="box" style="border-color:#a855f7"><h3 style="color:#c084fc">🖼️ اللوجو - يظهر في اللايف</h3><div id="logoPreview" style="width:100%;height:56px;background:#020617;border:1px dashed #a855f7;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="color:#777;font-size:11px">مفيش لوجو</span></div><button onclick="document.getElementById('logoInput').click()" style="width:100%;padding:8px;margin-top:5px;border:none;border-radius:7px;background:#a855f7;color:#fff;font-weight:900;cursor:pointer">🖼️ حط لوجو</button><div style="display:flex;gap:5px;margin-top:5px"><button id="logoShowBtn" onclick="toggleLogo()" style="flex:1;padding:7px;border:none;border-radius:5px;background:#22c55e;color:#000;font-weight:900;cursor:pointer;font-size:11px">👁️ إظهار</button><button onclick="removeLogo()" style="flex:1;padding:7px;border:1px solid #444;background:#222;color:#fff;border-radius:5px;font-weight:900;cursor:pointer;font-size:11px">🗑️ حذف</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px"><div class="controlBox"><label><span>حجم</span><span id="logoSizeVal">12%</span></label><input type="range" min="5" max="30" value="12" id="logoSizeSlider" oninput="updateLogoSize(this.value)"></div><div class="controlBox"><label><span>يمين</span><span id="logoXVal">85</span></label><input type="range" min="0" max="90" value="85" id="logoXSlider" oninput="updateLogoX(this.value)"></div><div class="controlBox"><label><span>فوق</span><span id="logoYVal">5</span></label><input type="range" min="0" max="85" value="5" id="logoYSlider" oninput="updateLogoY(this.value)"></div></div><button id="saveLogoBtn" onclick="saveLogoSettings()" style="width:100%;padding:8px;margin-top:7px;border:1px solid #c084fc;border-radius:7px;background:#581c87;color:#fff;font-weight:900;cursor:pointer">💾 حفظ اللوجو وإعداداته</button></div>
 </div>
-<div class="tickerControls"><h3>📰 شريط متحرك - Ticker - <span id="tickerStateLabel" style="color:#fff">مخفي - OFF</span> - <span id="tickerDirLabel" style="color:#facc15">من اليمين للشمال</span></h3><input type="text" id="tickerText" value="السلام للشاروبيم ، السلام للسارافيم - وكل أيام حياتنا بكل سلام - إيبارشية أسوان" oninput="updateTicker()"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px"><div class="controlBox"><label><span>سرعة الشريط</span><span id="tickerSpeedVal">بطيء - 35s</span></label><input type="range" min="1" max="10" value="3" id="tickerSpeedSlider" oninput="updateTickerSpeed(this.value)"></div><div class="controlBox"><label><span>حجم الخط</span><span id="tickerSizeVal">16px</span></label><input type="range" min="12" max="30" value="16" id="tickerSizeSlider" oninput="updateTickerSize(this.value)"></div><div class="controlBox"><label><span>فوق / تحت</span><span id="tickerYVal">تحت</span></label><input type="range" min="0" max="100" value="88" id="tickerYSlider" oninput="updateTickerY(this.value)"></div><div class="controlBox"><label><span>لون الكلام</span><span> </span></label><select id="tickerColor" onchange="updateTicker()"><option value="#ffffff">أبيض</option><option value="#facc15">أصفر</option><option value="#22c55e">أخضر</option><option value="#ff0000">أحمر</option></select></div></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerDirRTLBtn" class="ticker-dir-btn active-rtl" onclick="setTickerDir('rtl')">➡️ من اليمين للشمال</button><button id="tickerDirLTRBtn" class="ticker-dir-btn" onclick="setTickerDir('ltr')">⬅️ من الشمال لليمين</button></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerShowBtn" onclick="toggleTicker()" style="flex:1;padding:8px;border:none;border-radius:7px;background:#22c55e;color:#000;font-weight:900;cursor:pointer">▶️ تشغيل الشريط - ON</button><button onclick="setTickerPos('top')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬆️ فوق</button><button onclick="setTickerPos('bottom')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬇️ تحت</button></div></div>
+<div class="tickerControls"><h3>📰 شريط متحرك - Ticker - <span id="tickerStateLabel" style="color:#fff">مخفي - OFF</span> - <span id="tickerDirLabel" style="color:#facc15">من اليمين للشمال</span></h3><input type="text" id="tickerText" value="السلام للشاروبيم ، السلام للسارافيم - وكل أيام حياتنا بكل سلام - إيبارشية أسوان" oninput="updateTicker()"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px"><div class="controlBox"><label><span>سرعة الشريط</span><span id="tickerSpeedVal">بطيء - 35s</span></label><input type="range" min="1" max="10" value="3" id="tickerSpeedSlider" oninput="updateTickerSpeed(this.value)"></div><div class="controlBox"><label><span>حجم الخط</span><span id="tickerSizeVal">16px</span></label><input type="range" min="12" max="30" value="16" id="tickerSizeSlider" oninput="updateTickerSize(this.value)"></div><div class="controlBox"><label><span>فوق / تحت</span><span id="tickerYVal">تحت</span></label><input type="range" min="0" max="100" value="88" id="tickerYSlider" oninput="updateTickerY(this.value)"></div><div class="controlBox"><label><span>لون الكلام</span><span> </span></label><select id="tickerColor" onchange="updateTicker()"><option value="#ffffff">أبيض</option><option value="#facc15">أصفر</option><option value="#22c55e">أخضر</option><option value="#ff0000">أحمر</option></select></div></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerDirRTLBtn" class="ticker-dir-btn active-rtl" onclick="setTickerDir('rtl')">➡️ من اليمين للشمال</button><button id="tickerDirLTRBtn" class="ticker-dir-btn" onclick="setTickerDir('ltr')">⬅️ من الشمال لليمين</button></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerShowBtn" onclick="toggleTicker()" style="flex:1;padding:8px;border:none;border-radius:7px;background:#22c55e;color:#000;font-weight:900;cursor:pointer">▶️ تشغيل الشريط - ON</button><button onclick="setTickerPos('top')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬆️ فوق</button><button onclick="setTickerPos('bottom')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬇️ تحت</button></div><button id="saveTickerBtn" onclick="saveTickerSettings()" style="width:100%;padding:8px;margin-top:7px;border:1px solid #facc15;border-radius:7px;background:#713f12;color:#fff;font-weight:900;cursor:pointer">💾 حفظ إعدادات الشريط المتحرك</button></div>
 <div class="footer">لتشغيل الكاميرا: استخدم Chrome واسمح بإذن الكاميرا، ويفضل فتح الملف عبر localhost أو https. <br>MESHO LIVE MIXER - زر واحد بلمبة - 1920×1080</div>
 <canvas id="outputCanvas" width="1920" height="1080" style="display:none"></canvas>
 <script>
@@ -958,17 +1249,7 @@ function mixerPrompt(message, defaultValue){
   actions.append(ok,cancel);box.append(title,input,actions);overlay.appendChild(box);document.body.appendChild(overlay);document.addEventListener('keydown',keyHandler);input.focus();input.select();
  });
 }
-// كلمة مرور فتح الميكسر مستقلة تماماً عن كلمة مرور قسم OBS وكلمة مرور OBS WebSocket.
-// 1234 هي كلمة المرور الافتراضية لأول تشغيل فقط؛ بعد تغييرها لا يتم قبول كلمة فارغة أو 1234 تلقائياً.
-function getMixerPass(){try{return localStorage.getItem('mixerPass')||'';}catch(e){return '';}}
-async function unlockMixer(){var field=document.getElementById('mixerPassInput');var v=field?field.value:'';var saved=getMixerPass();
- // لا توجد كلمة مرور افتراضية أو دخول بكلمة فارغة: أول تشغيل يفرض إنشاء كلمة مرور خاصة.
- if(!saved){var first=await mixerPasswordPrompt('🔐 أول تشغيل: أنشئ كلمة مرور خاصة لفتح الميكسر (3 أحرف أو أرقام على الأقل)');if(first===null)return;if(first.trim().length<3){alert('كلمة المرور يجب ألا تقل عن 3 أحرف أو أرقام.');return;}var again=await mixerPasswordPrompt('🔒 أعد كتابة كلمة المرور للتأكيد');if(again===null)return;if(again!==first){alert('كلمتا المرور غير متطابقتين. لم يتم إنشاء كلمة المرور.');return;}try{localStorage.setItem('mixerPass',first);saved=first;v=first;}catch(e){alert('تعذر حفظ كلمة المرور. لن يتم فتح الميكسر.');if(field){field.value='';field.focus();}return;}}
- if(v===saved){document.getElementById('lockOverlay').style.display='none';document.getElementById('passError').style.display='none';if(field)field.value='';}else{document.getElementById('passError').style.display='block';if(field){field.value='';field.focus();}}
-}
-function lockMixer(){document.getElementById('lockOverlay').style.display='flex';var f=document.getElementById('mixerPassInput');if(f){f.value='';f.focus();}}
-function mixerPasswordPrompt(message){return new Promise(function(resolve){var overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:15px';var box=document.createElement('div');box.style.cssText='width:min(420px,96vw);background:#101827;border:2px solid #38bdf8;border-radius:14px;padding:18px;box-shadow:0 18px 60px #000;color:#fff';var title=document.createElement('div');title.textContent=message;title.style.cssText='font-size:15px;line-height:1.8;margin-bottom:12px';var input=document.createElement('input');input.type='password';input.autocomplete='new-password';input.placeholder='كلمة المرور';input.style.cssText='width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #64748b;background:#fff;color:#111;font-size:16px';var show=document.createElement('button');show.type='button';show.textContent='👁️ إظهار كلمة المرور';show.style.cssText='margin-top:8px;padding:7px 10px;border:1px solid #64748b;border-radius:7px;background:#263244;color:#fff;cursor:pointer';show.onclick=function(){input.type=input.type==='password'?'text':'password';show.textContent=input.type==='password'?'👁️ إظهار كلمة المرور':'🙈 إخفاء كلمة المرور';};var actions=document.createElement('div');actions.style.cssText='display:flex;gap:9px;margin-top:14px';var ok=document.createElement('button');ok.textContent='متابعة';ok.style.cssText='flex:1;padding:10px;border:0;border-radius:8px;background:#0ea5e9;color:#00111b;font-weight:bold;cursor:pointer';var cancel=document.createElement('button');cancel.textContent='إلغاء';cancel.style.cssText='flex:1;padding:10px;border:1px solid #64748b;border-radius:8px;background:#263244;color:#fff;font-weight:bold;cursor:pointer';function done(value){document.removeEventListener('keydown',key);overlay.remove();resolve(value);}function key(e){if(e.key==='Enter'){e.preventDefault();done(input.value);}if(e.key==='Escape'){e.preventDefault();done(null);}}ok.onclick=function(){done(input.value);};cancel.onclick=function(){done(null);};actions.append(ok,cancel);box.append(title,input,show,actions);overlay.appendChild(box);document.body.appendChild(overlay);document.addEventListener('keydown',key);input.focus();});}
-async function changeMixerPass(){var old=await mixerPasswordPrompt('🔐 اكتب كلمة مرور الميكسر الحالية');if(old===null)return;if(old!==getMixerPass()){alert('❌ كلمة مرور الميكسر الحالية غير صحيحة');return;}var next=await mixerPasswordPrompt('🔑 اكتب كلمة مرور الميكسر الجديدة (3 أحرف أو أرقام على الأقل)');if(next===null)return;if(next.trim().length<3){alert('كلمة المرور الجديدة يجب ألا تقل عن 3 أحرف أو أرقام');return;}var confirm=await mixerPasswordPrompt('🔒 أعد كتابة كلمة المرور الجديدة للتأكيد');if(confirm===null)return;if(confirm!==next){alert('كلمتا المرور غير متطابقتين. لم يتم تغيير كلمة المرور.');return;}try{localStorage.setItem('mixerPass',next);alert('✅ تم تغيير كلمة مرور فتح الميكسر وحفظها على هذا الجهاز. وهي مستقلة عن كلمات مرور OBS.');}catch(e){alert('تعذر حفظ كلمة المرور في هذا المتصفح.');}}
+// تم إلغاء كلمة مرور فتح الميكسر؛ يفتح البرنامج مباشرة.
 function syncOneButtons(){var lb=document.getElementById('liveOneBtn');var ll=document.getElementById('liveOneLabel');if(lb){var on=typeof isLive!=='undefined'&&isLive;lb.classList.toggle('is-on',on);lb.classList.toggle('is-off',!on);}if(ll){ll.innerText=(typeof isLive!=='undefined'&&isLive)?'ON - شغال':'OFF - مطفي';ll.style.color=(typeof isLive!=='undefined'&&isLive)?'#22c55e':'#ff6b81';}var rb=document.getElementById('recOneBtn');var rl=document.getElementById('recOneLabel');if(rb){var ron=typeof isRec!=='undefined'&&isRec;rb.classList.toggle('is-on',ron);rb.classList.toggle('is-off',!ron);}if(rl){rl.innerText=(typeof isRec!=='undefined'&&isRec)?'ON - شغال':'OFF - مطفي';rl.style.color=(typeof isRec!=='undefined'&&isRec)?'#22c55e':'#ff6b81';}}
 function syncTopButtons(){var tl=document.getElementById('goLiveBtn');if(tl){tl.innerText=(typeof isLive!=='undefined'&&isLive)?'⏹️ إيقاف البث':'🔴 بدء البث من OBS';}var tr=document.getElementById('recBtn');if(tr){tr.innerText=(typeof isRec!=='undefined'&&isRec)?'⏹️ إيقاف التسجيل':'⏺️ بدء التسجيل';}syncOneButtons();}
 function updateLamps(){var lb=document.getElementById('lampLiveBig');if(lb){var liveOn2=typeof isLive!=='undefined'&&isLive;lb.classList.toggle('on-live',liveOn2);document.getElementById('lampLiveBigText').innerText=liveOn2?'🔴 لمبة البث - شغالة - أنت على الهوا':'🔴 لمبة البث - مطفية';}var rb=document.getElementById('lampRecBig');if(rb){var recOn2=typeof isRec!=='undefined'&&isRec;rb.classList.toggle('on-rec',recOn2);document.getElementById('lampRecBigText').innerText=recOn2?'🟢 لمبة التسجيل - شغالة':'🟢 لمبة التسجيل - مطفية';}syncTopButtons();}
@@ -979,8 +1260,36 @@ var performanceMode='auto',performanceProfile={width:1920,height:1080,fps:30,bit
 function detectPerformanceProfile(){var cores=navigator.hardwareConcurrency||8,mem=navigator.deviceMemory||8;if(cores<=4||mem<=4)return {width:960,height:540,fps:20,bitrate:3500000,label:'اقتصادي'};if(cores<=8||mem<=8)return {width:1280,height:720,fps:25,bitrate:6500000,label:'متوازن'};return {width:1920,height:1080,fps:30,bitrate:12000000,label:'احترافي'};}
 function setPerformanceMode(mode){performanceMode=['auto','economy','balanced','pro'].includes(mode)?mode:'auto';var profiles={economy:{width:960,height:540,fps:20,bitrate:3500000,label:'اقتصادي'},balanced:{width:1280,height:720,fps:25,bitrate:6500000,label:'متوازن'},pro:{width:1920,height:1080,fps:30,bitrate:12000000,label:'احترافي'}};performanceProfile=performanceMode==='auto'?detectPerformanceProfile():profiles[performanceMode];var c=getOutputCanvas();if(c.width!==performanceProfile.width||c.height!==performanceProfile.height){c.width=performanceProfile.width;c.height=performanceProfile.height;outputCtx=c.getContext('2d');}var status=document.getElementById('performanceStatus');if(status)status.textContent='الوضع: '+(performanceMode==='auto'?'تلقائي - ':'')+performanceProfile.label+' | '+performanceProfile.width+'×'+performanceProfile.height+' | '+performanceProfile.fps+' FPS';var q=document.getElementById('recQuality');if(q&&!isRec){var val=String(performanceProfile.bitrate);if(Array.from(q.options).some(o=>o.value===val))q.value=val;else if(performanceProfile.bitrate<=4000000)q.value='4000000';else if(performanceProfile.bitrate<=8000000)q.value='8000000';else q.value='12000000';}}
 function getOutputCanvas(){if(!outputCanvas){outputCanvas=document.getElementById('outputCanvas');outputCtx=outputCanvas.getContext('2d');}return outputCanvas;}
-var obsBrowserPushBusy=false,obsBrowserLastPush=0;
-function pushFrameToObsBrowser(){var now=performance.now();if(obsBrowserPushBusy||now-obsBrowserLastPush<33)return;obsBrowserPushBusy=true;obsBrowserLastPush=now;try{getOutputCanvas().toBlob(function(blob){if(!blob){obsBrowserPushBusy=false;return;}var payload=new Blob([blob],{type:'text/plain'});fetch('http://127.0.0.1:17861/frame',{method:'POST',mode:'cors',body:payload,cache:'no-store'}).catch(function(){}).finally(function(){obsBrowserPushBusy=false;});},'image/jpeg',0.82);}catch(e){obsBrowserPushBusy=false;}}
+var obsBrowserPushBusy=false,obsBrowserLastPush=0,obsBrowserPushToken=0;
+function pushFrameToObsBrowser(){
+ var now=performance.now();
+ if(obsBrowserPushBusy||now-obsBrowserLastPush<33)return;
+ obsBrowserPushBusy=true;obsBrowserLastPush=now;
+ var token=++obsBrowserPushToken,controller=null,watchdog=null;
+ try{
+  controller=new AbortController();
+  watchdog=setTimeout(function(){
+   if(token===obsBrowserPushToken){
+    try{controller.abort();}catch(e){}
+    obsBrowserPushToken++;obsBrowserPushBusy=false;
+   }
+  },2200);
+  getOutputCanvas().toBlob(function(blob){
+   if(token!==obsBrowserPushToken)return;
+   if(!blob){clearTimeout(watchdog);obsBrowserPushBusy=false;return;}
+   fetch('http://127.0.0.1:17861/frame',{
+    method:'POST',mode:'cors',headers:{'Content-Type':'image/jpeg'},
+    body:blob,cache:'no-store',signal:controller.signal
+   }).catch(function(){}).finally(function(){
+    clearTimeout(watchdog);
+    if(token===obsBrowserPushToken)obsBrowserPushBusy=false;
+   });
+  },'image/jpeg',0.82);
+ }catch(e){
+  if(watchdog)clearTimeout(watchdog);
+  if(token===obsBrowserPushToken)obsBrowserPushBusy=false;
+ }
+}
 function drawOutput(){
  var outCanvas=getOutputCanvas();var W=outCanvas.width,H=outCanvas.height;outputCtx.fillStyle='#000';outputCtx.fillRect(0,0,W,H);
  var liveObj=camData&&camData.find(x=>x.id===liveCam),base=document.getElementById('liveBaseImg');
@@ -990,12 +1299,12 @@ function drawOutput(){
  if(cameraTransition&&cameraTransition.progress>=0){var el=cameraTransition.element,p=Math.max(0,Math.min(1,cameraTransition.progress||0));if(el&&((el.tagName==='VIDEO'&&el.readyState>=2)||(el.tagName==='IMG'&&el.complete&&el.naturalWidth)||(el.tagName==='CANVAS'&&el.width&&el.height))){try{outputCtx.save();if(cameraTransition.effect==='fade'||cameraTransition.effect==='mix'){outputCtx.globalAlpha=p;}else if(cameraTransition.effect==='wipe'){outputCtx.beginPath();outputCtx.rect(0,0,W*p,H);outputCtx.clip();}else if(cameraTransition.effect==='zoom'){var z=1.6-p*0.6;outputCtx.translate(W/2,H/2);outputCtx.scale(z,z);outputCtx.translate(-W/2,-H/2);}else if(cameraTransition.effect==='slide'){outputCtx.translate((1-p)*W,0);}else if(cameraTransition.effect==='curtain'){outputCtx.beginPath();outputCtx.rect(W*(0.5-p*0.5),0,W*p,H);outputCtx.clip();}else if(cameraTransition.effect==='flash'){outputCtx.globalAlpha=p;outputCtx.filter='brightness('+(1+(1-p)*2)+')';}drawFull(outputCtx,el,W,H);outputCtx.restore();}catch(e){try{outputCtx.restore();}catch(_){}}}}
  var chroma=document.getElementById('chromaCanvas');if(chroma&&keyOn){try{outputCtx.save();outputCtx.translate(W/2+(chromaX/100)*W,H/2+(chromaY/100)*H);outputCtx.scale(chromaSize/100,chromaSize/100);outputCtx.translate(-W/2,-H/2);outputCtx.drawImage(chroma,0,0,W,H);outputCtx.restore();}catch(e){}}
  if(logoUrl&&logoShow){try{var li=document.getElementById('logoLayerBox')?.querySelector('img');if(li&&li.complete&&li.naturalWidth)outputCtx.drawImage(li,W*logoX/100,H*logoY/100,W*logoSize/100,W*logoSize/100);}catch(e){}}
- if(tickerShow){var txt=document.getElementById('tickerText').value||'';var bg=tickerBg,bgCss='rgba(0,0,0,0.85)';if(bg==='red')bgCss='#c00000';if(bg==='green')bgCss='#00b050';if(bg==='transparent')bgCss='rgba(0,0,0,0)';var y=H*tickerY/100,h=tickerSize+18,fs=Math.max(28,tickerSize*2);outputCtx.fillStyle=bgCss;outputCtx.fillRect(0,y,W,h+22);outputCtx.font='900 '+fs+'px Tahoma';outputCtx.fillStyle=document.getElementById('tickerColor').value||'#fff';outputCtx.textBaseline='middle';var full=txt+'  •  '+txt+'  •  ',tw=outputCtx.measureText(full).width;if(txt!==tickerLastText){tickerLastText=txt;tickerX=tickerDir==='rtl'?W:-tw;}var frameNow=performance.now(),dt=tickerLastFrame?Math.min(0.08,Math.max(0,(frameNow-tickerLastFrame)/1000)):0;tickerLastFrame=frameNow;var travel=(90+tickerSpeedLevel*55)*dt;if(tickerDir==='rtl'){tickerX-=travel;if(tickerX<-tw)tickerX=W;}else{tickerX+=travel;if(tickerX>W)tickerX=-tw;}outputCtx.fillText(full,tickerX,y+(h+22)/2);}else{tickerLastFrame=0;}
- pushFrameToObsBrowser();
+ if(tickerShow){var txt=document.getElementById('tickerText').value||'';var bg=tickerBg,bgCss='rgba(0,0,0,0.85)';if(bg==='red')bgCss='#c00000';if(bg==='green')bgCss='#00b050';if(bg==='transparent')bgCss='rgba(0,0,0,0)';var y=H*tickerY/100,h=tickerSize+18,fs=Math.max(28,tickerSize*2);outputCtx.fillStyle=bgCss;outputCtx.fillRect(0,y,W,h+22);outputCtx.font='900 '+fs+'px Tahoma';outputCtx.fillStyle=document.getElementById('tickerColor').value||tickerColor||'#fff';outputCtx.textBaseline='middle';var full=txt+'   •   ',tw=Math.max(1,outputCtx.measureText(full).width),nowTick=performance.now(),dt=tickerLastFrame?Math.min(.1,Math.max(0,(nowTick-tickerLastFrame)/1000)):0;tickerLastFrame=nowTick;var pxPerSec=70+(tickerSpeedLevel*32);if(tickerLastText!==full){tickerLastText=full;tickerX=tickerDir==='rtl'?W:-tw;}if(tickerDir==='rtl'){tickerX-=pxPerSec*dt;if(tickerX < -tw-8)tickerX=W;outputCtx.fillText(full,tickerX,y+(h+22)/2);}else{tickerX+=pxPerSec*dt;if(tickerX>W+8)tickerX=-tw;outputCtx.fillText(full,tickerX,y+(h+22)/2);}}else{tickerLastFrame=0;}
+pushFrameToObsBrowser();
 }
 function startOutputLoop(){if(outputLoopStarted)return;outputLoopStarted=true;(function loop(now){requestAnimationFrame(loop);var fps=(performanceProfile&&performanceProfile.fps)||30;if(now-lastOutputFrame<1000/fps)return;lastOutputFrame=now;drawOutput();})();}
 startOutputLoop();
-function getRecordStream(){var c=getOutputCanvas(),videoStream=c.captureStream((performanceProfile&&performanceProfile.fps)||30),tracks=videoStream.getVideoTracks().slice();if(audioDestination&&micOn){audioDestination.stream.getAudioTracks().forEach(t=>tracks.push(t));}return new MediaStream(tracks);}
+function getRecordStream(){var c=getOutputCanvas(),videoStream=c.captureStream((performanceProfile&&performanceProfile.fps)||30),tracks=videoStream.getVideoTracks().slice();if(audioDestination&&micOn){audioDestination.stream.getAudioTracks().forEach(function(t){t.enabled=true;tracks.push(t);});}return new MediaStream(tracks);}
 function pickMime(want){var cands=[];if(want==='mp4'){cands=['video/mp4;codecs=h264,aac','video/mp4;codecs=h264','video/mp4'];}cands.push('video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4');for(var i=0;i<cands.length;i++){if(MediaRecorder.isTypeSupported(cands[i]))return cands[i];}return '';}
 function getExtFromMime(m){if(m.includes('mp4'))return '.mp4';return '.webm';}
 var camData=[{id:1,name:'كاميرا 1 - كروما',images:[''],idx:0,type:'chroma',pptName:'',pptTotal:0,pptIdx:0,pptSlides:[]},{id:2,name:'كاميرا 2',images:[],idx:0,type:'img'},{id:3,name:'كاميرا 3',images:[],idx:0,type:'img'},{id:4,name:'كاميرا 4',images:[],idx:0,type:'img'},{id:5,name:'كاميرا 5',images:[],idx:0,type:'img'},{id:6,name:'كاميرا 6 - كروما',images:[''],idx:0,type:'chroma',pptName:'',pptTotal:0,pptIdx:0,pptSlides:[]}];
@@ -1006,7 +1315,10 @@ function calcTickerDuration(){tickerDuration=Math.round(66-tickerSpeedLevel*6);r
 var recHandle=null,recFileName='mixer-recording.mp4',liveHandle=null,currentRecExt='.mp4';
 async function chooseRecSave(){try{if(window.showSaveFilePicker){var want=document.getElementById('recFormat').value;var ext=want==='mp4'?'.mp4':'.webm';recHandle=await window.showSaveFilePicker({suggestedName:'mixer-1080p-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+ext,types:[{description:'فيديو',accept:want==='mp4'?{'video/mp4':['.mp4']}:{'video/webm':['.webm']}}]});recFileName=recHandle.name;document.getElementById('recSavePath').value=recFileName;alert('✅ اخترت مكان الحفظ: '+recFileName);}else{var n=await mixerPrompt('اكتب اسم الفيديو','mixer-1080p.mp4');if(n){recFileName=n;document.getElementById('recSavePath').value=n;}}}catch(e){}}
 async function chooseLiveSave(){try{if(window.showSaveFilePicker){liveHandle=await window.showSaveFilePicker({suggestedName:'live-1080p-'+new Date().toISOString().slice(0,10)+'.mp4',types:[{description:'فيديو',accept:{'video/mp4':['.mp4']}}]});alert('✅ البث هيتحفظ في: '+liveHandle.name);}}catch(e){}}
-var audioCtx=null,analyser=null,micStream=null,micOn=false,audioSourceNode=null,audioDestination=null,audioMeterFrame=0;
+var audioCtx=null,analyser=null,micStream=null,micOn=false,audioSourceNode=null,audioGainNode=null,audioDestination=null,audioMeterFrame=0;
+var audioGainPercent=100;
+function setAudioGain(value){audioGainPercent=Math.max(0,Math.min(200,parseInt(value,10)||0));var slider=document.getElementById("audioGainSlider"),label=document.getElementById("audioGainValue");if(slider&&String(slider.value)!==String(audioGainPercent))slider.value=String(audioGainPercent);if(label)label.textContent=audioGainPercent+"%";if(audioGainNode&&audioCtx)audioGainNode.gain.setTargetAtTime(audioGainPercent/100,audioCtx.currentTime,0.015);try{localStorage.setItem("meshoAudioGainPercent",String(audioGainPercent));}catch(e){}}
+function adjustAudioGain(delta){setAudioGain(audioGainPercent+(parseInt(delta,10)||0));}
 async function loadAudioInputs(){
  var sel=document.getElementById('audioSource');if(!sel||!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices)return;
  try{var devices=await navigator.mediaDevices.enumerateDevices();var inputs=devices.filter(d=>d.kind==='audioinput');var previous=sel.value;sel.innerHTML='<option value="">الافتراضي - أي مدخل متاح</option>';
@@ -1016,7 +1328,7 @@ async function loadAudioInputs(){
 }
 async function toggleMic(){
  var btn=document.getElementById('micBtn');
- if(micOn){micOn=false;if(audioMeterFrame)cancelAnimationFrame(audioMeterFrame);if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;audioSourceNode=null;if(btn)btn.innerHTML='▶ تشغيل الصوت';var fill=document.getElementById('audioFill');if(fill)fill.style.height='0%';var db=document.getElementById('audioDb');if(db)db.innerText='-60';return;}
+ if(micOn){micOn=false;if(audioMeterFrame)cancelAnimationFrame(audioMeterFrame);if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;audioSourceNode=null;audioGainNode=null;if(btn)btn.innerHTML='▶ تشغيل الصوت';var fill=document.getElementById('audioFill');if(fill)fill.style.height='0%';var db=document.getElementById('audioDb');if(db)db.innerText='-60';return;}
  try{
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('استخدم Chrome واسمح بالوصول إلى الميكروفون/مدخل الصوت');
   var sel=document.getElementById('audioSource'),deviceId=sel&&sel.value;
@@ -1024,8 +1336,8 @@ async function toggleMic(){
   micStream=await navigator.mediaDevices.getUserMedia(constraints);
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();
   audioDestination=audioDestination||audioCtx.createMediaStreamDestination();
-  audioSourceNode=audioCtx.createMediaStreamSource(micStream);analyser=audioCtx.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=0.75;
-  audioSourceNode.connect(analyser);audioSourceNode.connect(audioDestination);micOn=true;if(btn)btn.innerHTML='⏹ إيقاف الصوت';
+  audioSourceNode=audioCtx.createMediaStreamSource(micStream);audioGainNode=audioCtx.createGain();audioGainNode.gain.value=audioGainPercent/100;analyser=audioCtx.createAnalyser();analyser.fftSize=512;analyser.smoothingTimeConstant=0.75;
+  audioSourceNode.connect(audioGainNode);audioGainNode.connect(analyser);audioGainNode.connect(audioDestination);micOn=true;if(btn)btn.innerHTML='⏹ إيقاف الصوت';
   var data=new Uint8Array(analyser.fftSize);(function meter(){if(!micOn||!analyser)return;analyser.getByteTimeDomainData(data);var sum=0;for(var i=0;i<data.length;i++){var x=(data[i]-128)/128;sum+=x*x;}var rms=Math.sqrt(sum/data.length);var pct=Math.min(100,Math.max(0,Math.round(rms*260)));var fill=document.getElementById('audioFill'),db=document.getElementById('audioDb');if(fill)fill.style.height=pct+'%';if(db)db.innerText=pct?Math.round(20*Math.log10(Math.max(rms,0.001))):'-60';audioMeterFrame=requestAnimationFrame(meter);})();
   await loadAudioInputs();
  }catch(e){micOn=false;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;if(btn)btn.innerHTML='▶ تشغيل الصوت';alert('تعذر تشغيل مدخل الصوت: '+(e.message||e)+'\nتأكد من اختيار المدخل الصحيح والسماح للمتصفح باستخدامه.');}
@@ -1220,8 +1532,26 @@ async function goToCamWithEffect(camId,effect){
   transitionRequestPending=false;
  }
 }
-async function toggleKey(){var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;liveCam=c.id;keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();}
-async function applyChromaLayer(){var c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id)||!c.pptTotal){c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===previewCam);}if(!c||!isChromaCam(c.id)||!c.pptTotal)return false;activeChromaCamId=c.id;var s=c.pptSlides[c.pptIdx];if(!s)return false;var box=document.getElementById('chromaLayerBox');if(!box)return false;box.style.visibility='visible';box.innerHTML='<div class="chromaLayer"><canvas id="chromaCanvas" width="1920" height="1080" style="transform:translate('+chromaX+'%, '+chromaY+'%) scale('+(chromaSize/100)+');object-fit:contain"></canvas></div>';var canvas=document.getElementById('chromaCanvas');await buildSlideCanvas(s,canvas,true);document.getElementById('liveBaseImg').style.display='block';refreshLogo();refreshTicker();if(keyOn)drawOutput();return true;}
+async function toggleKey(){var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;if(isChromaCam(liveCam)){var chromaBgCam=camData.find(x=>x.id===previewCam&&!isChromaCam(x.id))||camData.find(x=>!isChromaCam(x.id));if(chromaBgCam)liveCam=chromaBgCam.id;}keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();}
+var chromaRenderToken=0;
+async function applyChromaLayer(){
+ var c=camData.find(x=>x.id===activeChromaCamId);
+ if(!c||!isChromaCam(c.id)||!c.pptTotal){c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===previewCam);}
+ if(!c||!isChromaCam(c.id)||!c.pptTotal)return false;
+ activeChromaCamId=c.id;var s=c.pptSlides[c.pptIdx];if(!s)return false;
+ var box=document.getElementById('chromaLayerBox');if(!box)return false;
+ box.style.visibility='visible';
+ var layer=box.querySelector('.chromaLayer');
+ if(!layer){layer=document.createElement('div');layer.className='chromaLayer';box.appendChild(layer);}
+ var token=++chromaRenderToken,canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;canvas.className='chroma-slide-canvas';
+ canvas.style.cssText='width:100%;height:100%;object-fit:contain;transform:translate('+chromaX+'%, '+chromaY+'%) scale('+(chromaSize/100)+');';
+ try{await buildSlideCanvas(s,canvas,true);}catch(err){console.warn('تعذر تجهيز شريحة الكروما الجديدة',err);return false;}
+ if(token!==chromaRenderToken||!keyOn||activeChromaCamId!==c.id)return false;
+ canvas.id='chromaCanvas';var old=layer.querySelector('#chromaCanvas');
+ if(old)layer.replaceChild(canvas,old);else layer.appendChild(canvas);
+ var base=document.getElementById('liveBaseImg');if(base)base.style.display='block';
+ refreshLogo();refreshTicker();drawOutput();return true;
+}
 async function reapplyChroma(){if(!keyOn)return;var existing=document.getElementById('chromaCanvas');if(existing){return;}await applyChromaLayer();}
 function refreshLogo(){var box=document.getElementById('logoLayerBox');if(!logoUrl||!logoShow){box.innerHTML='';return;}box.innerHTML='<div class="logoLayer" style="left:'+logoX+'%;top:'+logoY+'%;width:'+logoSize+'%;height:auto;aspect-ratio:1"><img crossorigin="anonymous" src="'+logoUrl+'"></div>';}
 function toggleLogo(){if(!logoUrl){alert('ارفع اللوجو الأول');document.getElementById('logoInput').click();return;}logoShow=!logoShow;document.getElementById('logoShowBtn').innerText=logoShow?'🙈 إخفاء':'👁️ إظهار';refreshLogo();}
@@ -1295,10 +1625,193 @@ async function unlockObsSection(){
  var err=document.getElementById('obsSectionPassError');
  if(err)err.style.display='none';
 }
+// حماية مستقلة لقسم بث YouTube؛ لا تغيّر كلمة مرور الميكسر أو OBS.
+function lockYouTubeSection(){
+ var panel=document.getElementById('youtubeDirectPanel');
+ if(panel)panel.classList.remove('youtube-unlocked');
+ var overlay=document.getElementById('youtubeSectionLock');
+ if(overlay)overlay.style.display='flex';
+ var field=document.getElementById('youtubeSectionPassInput');
+ if(field)field.value='';
+}
+async function unlockYouTubeSection(){
+ var field=document.getElementById('youtubeSectionPassInput');
+ var entered=field?field.value:'';
+ var saved='';
+ try{saved=localStorage.getItem('meshoYouTubeSectionPass')||'';}catch(e){}
+ if(!saved){
+  if(!entered||entered.length<4){
+   alert('أنشئ كلمة مرور لا تقل عن 4 أحرف أو أرقام داخل خانة كلمة المرور.');
+   if(field)field.focus();
+   return;
+  }
+  var confirmPass=await mixerPrompt('أكد كلمة مرور قسم YouTube','');
+  if(confirmPass!==entered){
+   alert('كلمتا المرور غير متطابقتين. حاول مرة أخرى.');
+   if(field){field.value='';field.focus();}
+   return;
+  }
+  try{localStorage.setItem('meshoYouTubeSectionPass',entered);}
+  catch(e){alert('تعذر حفظ كلمة المرور في هذا المتصفح.');return;}
+ }else if(entered!==saved){
+  var err=document.getElementById('youtubeSectionPassError');
+  if(err)err.style.display='block';
+  if(field){field.value='';field.focus();}
+  return;
+ }
+ var panel=document.getElementById('youtubeDirectPanel');
+ if(panel)panel.classList.add('youtube-unlocked');
+ var overlay=document.getElementById('youtubeSectionLock');
+ if(overlay)overlay.style.display='none';
+ var err=document.getElementById('youtubeSectionPassError');
+ if(err)err.style.display='none';
+ if(field)field.value='';
+}
+
 function openOutWindow(){
  var outWin=window.open('','MESHO_LIVE_MIXER_OUT','width=1280,height=720,resizable=yes');
  if(!outWin){alert('المتصفح منع فتح نافذة OUT. اسمح بالنوافذ المنبثقة لهذا الملف ثم حاول مرة أخرى.');return;}
- var outHtml='<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}canvas{display:block;width:100vw;height:100vh;object-fit:contain;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outTools button:hover{background:#1b5685}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style></head><body><canvas id="outCanvas" width="1920" height="1080"></canvas><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">اختر الشاشة إن كان المتصفح يدعم ذلك، أو اسحب النافذة للشاشة المطلوبة. للموزع HDMI: وصّل الموزع بمخرج الكمبيوتر ليكرر صورة OUT على الشاشات المتصلة.</span></div><script>(function(){var c=document.getElementById("outCanvas"),x=c.getContext("2d"),choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];function draw(){try{if(!window.opener||window.opener.closed){x.fillStyle="#000";x.fillRect(0,0,1920,1080);x.fillStyle="#fff";x.font="bold 48px Arial";x.textAlign="center";x.fillText("MESHO LIVE MIXER - SOURCE DISCONNECTED",960,540);return;}var src=window.opener.document.getElementById("outputCanvas");if(src){x.drawImage(src,0,0,1920,1080);}}catch(e){x.fillStyle="#000";x.fillRect(0,0,1920,1080);x.fillStyle="#fff";x.font="bold 42px Arial";x.textAlign="center";x.fillText("تعذر الوصول إلى الصورة النهائية",960,540);}}draw();setInterval(draw,33);async function loadScreens(){if(!window.getScreenDetails){hint.textContent="اختيار الشاشة تلقائياً غير مدعوم هنا؛ اسحب النافذة يدوياً إلى الشاشة المطلوبة.";return;}try{var details=await window.getScreenDetails();screens=Array.from(details.screens||[]);choice.innerHTML="";screens.forEach(function(sc,i){var op=document.createElement("option");op.value=String(i);op.textContent="الشاشة "+(i+1)+(sc.isPrimary?" (الرئيسية)":"")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});if(!screens.length){var empty=document.createElement("option");empty.value="";empty.textContent="لا توجد شاشات إضافية";choice.appendChild(empty);}hint.textContent="تم التعرف على "+screens.length+" شاشة. اختر الشاشة ثم اضغط نقل.";}catch(e){hint.textContent="لم يسمح المتصفح بقراءة الشاشات؛ اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){if(!window.getScreenDetails){await loadScreens();if(!window.getScreenDetails) return;}try{if(!screens.length)await loadScreens();var sc=screens[Number(choice.value)];if(!sc){hint.textContent="اختر شاشة من القائمة أولاً.";return;}window.moveTo(sc.availLeft,sc.availTop);window.resizeTo(sc.availWidth,sc.availHeight);hint.textContent="تم إرسال أمر نقل النافذة. إذا لم تتحرك، اسحبها يدوياً؛ قد يمنع المتصفح النقل البرمجي.";}catch(e){hint.textContent="تعذر النقل البرمجي. اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(function(){hint.textContent="تعذر تفعيل ملء الشاشة؛ استخدم زر F11.";});}else{document.exitFullscreen();}});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script></body></html>';
+ var outHtml=`<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}#outFeed{display:block;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style></head><body><iframe id="outFeed" src="http://127.0.0.1:17861/obs" title="MESHO LIVE OUTPUT" allow="autoplay"></iframe><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">مصدر الصورة المحلي المستمر - MESHO LIVE MIXER</span></div><script>(function(){var choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];async function loadScreens(){try{if(!window.meshoDisplay||!window.meshoDisplay.getScreens)throw new Error("display bridge unavailable");screens=await window.meshoDisplay.getScreens();choice.innerHTML="";screens.forEach(function(sc){var op=document.createElement("option");op.value=String(sc.id);op.textContent=(sc.isPrimary?"الشاشة الرئيسية":"شاشة إضافية")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});hint.textContent="تم التعرف على "+screens.length+" شاشة.";}catch(e){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){try{if(!screens.length)await loadScreens();var id=choice.value;if(!id){hint.textContent="اختر شاشة أولاً.";return;}var ok=await window.meshoDisplay.moveOut(Number(id));hint.textContent=ok?"تم نقل OUT إلى الشاشة المحددة.":"تعذر نقل OUT؛ اسحب النافذة يدوياً.";}catch(e){hint.textContent="تعذر نقل OUT؛ اسحب النافذة يدوياً.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script>
+<style id="mesho-dual-camera-compact-1223">
+/* Compact dual-camera selector so the effect-speed slider and every control remain visible. */
+.audio-effects-layout .effect-side .dual-camera-controls{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  gap:2px!important;padding:2px 3px!important;margin:0!important;
+  border-radius:6px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-controls>b{
+  font-size:7px!important;line-height:1.15!important;margin:0!important;padding:0!important;
+}
+.audio-effects-layout .effect-side .dual-camera-selects{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:2px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-selects select{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:21px!important;min-height:21px!important;padding:1px!important;font-size:7px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-controls #dualCameraBtn{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:22px!important;height:22px!important;padding:2px 3px!important;
+  margin:0!important;font-size:7px!important;line-height:1.1!important;white-space:normal!important;
+}
+.audio-effects-layout .effect-side .speedBox{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  padding:3px!important;margin-bottom:2px!important;
+}
+.audio-effects-layout .effect-side #speedSlider{display:block!important;width:100%!important;min-width:0!important;margin:2px 0!important;}
+@media(max-width:1099px){
+ .audio-effects-layout .effect-side .dual-camera-controls{max-width:100%!important;}
+}
+</style>
+
+<style id="mesho-universal-responsive-1024">
+/* Universal responsive layout: scales fluidly on desktop, laptop, tablet and phone. */
+:root{--mesho-gap:clamp(5px,.7vw,12px);--mesho-pad:clamp(6px,1vw,16px)}
+html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+body{overflow-y:auto!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+*,*::before,*::after{box-sizing:border-box}
+.pro-header{width:calc(100% - 2*var(--mesho-pad))!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;margin:var(--mesho-pad) auto!important;padding:clamp(5px,.7vw,10px)!important;gap:8px!important}
+.pro-header>*{min-width:0!important;max-width:100%!important}
+.pro-header .right h1{font-size:clamp(11px,1vw,16px)!important;line-height:1.25!important}
+.pro-header .center{font-size:clamp(8px,.7vw,11px)!important;min-width:0!important}
+.top-tools{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:4px!important;min-width:0!important}
+.top-tools button,.top-tools select{max-width:100%!important;font-size:clamp(8px,.65vw,10px)!important}
+.main-stage{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 var(--mesho-pad)!important;gap:var(--mesho-gap)!important;row-gap:var(--mesho-gap)!important;column-gap:var(--mesho-gap)!important;align-items:stretch!important}
+.main-stage>* , .preview-stack,.program-stack,.stage-box,.audio-effects-layout,.camera-control-layout,.camera-control-layout>*{min-width:0!important;max-width:100%!important}
+.stage-box{width:100%!important;min-width:0!important}
+.stage-box .holder{width:100%!important;aspect-ratio:16/9!important;min-height:0!important;height:auto!important;max-height:clamp(150px,32vw,440px)!important}
+.stage-box .holder img,.stage-box .holder video,.stage-box .holder canvas{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.audio-effects-layout .effect-side,.audio-effects-layout .audio-left{min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important}
+.audio-effects-layout .effect-side button,.audio-effects-layout .audio-left button,.audio-effects-layout select{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.audio-effects-layout .effect-side .speedBox{width:100%!important;min-width:0!important;margin-top:4px!important}
+.audio-effects-layout input[type=range]{width:100%!important;min-width:0!important;max-width:100%!important}
+.camera-control-layout{min-width:0!important;max-width:100%!important}
+.camera-control-layout .cams{min-width:0!important;max-width:100%!important}
+#camsWrap .camCard{min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important}
+#camsWrap .camView{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+#camsWrap .camView img,#camsWrap .camView video,#camsWrap .camView canvas{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#camsWrap button,#camsWrap select{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.bottomControls,.tickerControls,.footer{width:calc(100% - 2*var(--mesho-pad))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+input,select,textarea,button{max-width:100%}
+
+/* Large desktop and standard monitors: five fluid columns, no fixed-width overflow. */
+@media(min-width:1280px){
+ .main-stage{display:grid!important;direction:rtl!important;grid-template-columns:clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"side preview effects program audio" "cameras cameras cameras cameras cameras" "chroma chroma chroma chroma chroma"!important;align-items:stretch!important}
+ .side-live-rec{grid-area:side!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;align-self:start!important}
+ .preview-stack,.program-stack{display:contents!important}
+ .preview-stack>.stage-box.preview{grid-area:preview!important;width:100%!important;min-width:0!important}
+ .program-stack>.stage-box.program{grid-area:program!important;width:100%!important;min-width:0!important}
+ .preview-stack>.chroma-panel{grid-area:chroma!important;width:100%!important;min-width:0!important}
+ .audio-effects-layout{display:contents!important}
+ .audio-effects-layout>.effect-side{grid-area:effects!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;gap:clamp(3px,.45vw,7px)!important;padding:clamp(4px,.55vw,9px)!important;align-self:stretch!important}
+ .audio-effects-layout>.audio-left{grid-area:audio!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;gap:clamp(4px,.5vw,8px)!important;padding:clamp(4px,.55vw,9px)!important;align-self:stretch!important}
+ .audio-meter{height:clamp(80px,14vh,170px)!important;max-height:22vh!important}
+ .program-stack>.camera-control-layout{grid-area:cameras!important;display:grid!important;grid-template-columns:clamp(76px,7vw,100px) minmax(0,1fr)!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;margin:0!important}
+ .camera-control-layout .camera-utility{grid-column:1!important;width:100%!important;min-width:0!important}
+ .camera-control-layout .cams{grid-column:2!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:var(--mesho-gap)!important;width:100%!important;overflow:visible!important}
+ #camsWrap .camCard{padding:clamp(3px,.35vw,6px)!important}
+ #camsWrap .camControls,#camsWrap .chromaControls,#camsWrap .pptNav{overflow:visible!important}
+ #camsWrap .navRow button,#camsWrap .srcRow button,#camsWrap .chromaControls button,#camsWrap .pptNav button{font-size:clamp(7px,.58vw,10px)!important;padding:clamp(3px,.35vw,6px) 2px!important;line-height:1.2!important}
+}
+
+/* Laptop, portrait monitors and tablets: put stages in a vertical reading order. */
+@media(max-width:1279px){
+ .main-stage{display:flex!important;flex-direction:column!important;gap:var(--mesho-gap)!important}
+ .side-live-rec{order:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .program-stack{order:2!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .audio-effects-layout{order:3!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;margin:0!important;gap:var(--mesho-gap)!important}
+ .audio-effects-layout .effect-side{flex:1 1 230px!important;width:auto!important;min-width:0!important;min-height:0!important}
+ .audio-effects-layout .audio-left{flex:1 1 180px!important;width:auto!important;min-width:150px!important;min-height:0!important}
+ .camera-control-layout{display:grid!important;grid-template-columns:clamp(66px,9vw,90px) minmax(0,1fr)!important;width:100%!important;gap:var(--mesho-gap)!important;margin:var(--mesho-gap) 0!important}
+ .camera-control-layout .camera-utility{width:100%!important;min-width:0!important}
+ .camera-control-layout .cams{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--mesho-gap)!important;width:100%!important;overflow:visible!important}
+ .stage-box .holder{max-height:clamp(170px,42vw,420px)!important}
+}
+
+/* Phones: two camera cards per row; controls use full width instead of being squeezed. */
+@media(max-width:680px){
+ :root{--mesho-pad:6px;--mesho-gap:6px}
+ .pro-header{flex-wrap:wrap!important;justify-content:center!important}
+ .pro-header .right,.pro-header .left{flex:1 1 120px!important}
+ .pro-header .center{order:3!important;flex:1 1 100%!important;width:100%!important;text-align:center!important}
+ .top-tools{width:100%!important;justify-content:center!important}
+ .side-live-rec{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .audio-effects-layout .effect-side{flex:1 1 100%!important;width:100%!important}
+ .audio-effects-layout .audio-left{flex:1 1 100%!important;width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important}
+ .audio-effects-layout .audio-left>*{max-width:100%!important}
+ .camera-control-layout{display:flex!important;flex-direction:column!important;width:100%!important}
+ .camera-control-layout .camera-utility{width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:5px!important}
+ .camera-control-layout .cams{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+ #camsWrap .camCard{padding:4px!important}
+ #camsWrap .navRow button,#camsWrap .srcRow button,#camsWrap .chromaControls button,#camsWrap .pptNav button{font-size:clamp(8px,2.5vw,10px)!important;padding:4px 2px!important}
+ .stage-box .holder{max-height:58vw!important}
+}
+@media(max-width:360px){
+ .pro-header .right h1{font-size:10px!important}
+ .side-live-rec{grid-template-columns:1fr 1fr!important}
+ .audio-effects-layout .effect-side button{font-size:8px!important;padding:4px 2px!important}
+ #camsWrap .camControls{gap:2px!important}
+}
+/* Wide but short displays: prevent the program/preview windows from consuming the full screen height. */
+@media(min-width:1280px) and (max-height:760px){
+ .stage-box .holder{max-height:clamp(145px,30vh,260px)!important}
+ .audio-meter{height:clamp(65px,12vh,100px)!important}
+ .audio-effects-layout>.audio-left,.audio-effects-layout>.effect-side{padding:4px!important;gap:3px!important}
+ .side-live-rec .pic-box{min-height:76px!important;padding:4px!important}
+}
+</style>
+
+
+<style id="mesho-v12-final-layout-fixes">
+/* Version 1.0.12: keep all effect buttons first and the speed control immediately after them. */
+#effectBtns {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;overflow:visible!important;}
+#effectBtns > button[data-effect] {order:1!important;flex:0 0 auto!important;}
+#effectBtns > .speedBox {order:2!important;flex:0 0 auto!important;margin:4px 0 2px!important;width:100%!important;min-width:0!important;}
+#effectBtns > .dual-camera-controls {order:3!important;position:static!important;top:auto!important;margin-top:2px!important;}
+#effectBtns > .dual-camera-controls ~ div {order:4!important;}
+</style>
+</body></html>`;
  outWin.document.open();outWin.document.write(outHtml);outWin.document.close();outWin.focus();
 }
 function toggleObsPassword(){var e=document.getElementById('obsPassword');e.type=e.type==='password'?'text':'password';}
@@ -1373,10 +1886,90 @@ function connectOBS(){return new Promise((resolve,reject)=>{
 async function toggleLive(){try{if(!obsIdentified)await connectOBS();if(!isLive){await obsRequest('StartStream');isLive=true;document.getElementById('liveStatus').style.display='block';document.getElementById('liveBadge').innerText='● ON AIR - OBS';obsStatus('تم إرسال أمر بدء البث إلى OBS',true);}else{await obsRequest('StopStream');isLive=false;document.getElementById('liveStatus').style.display='none';document.getElementById('liveBadge').innerText='● LIVE';obsStatus('تم إيقاف البث من OBS',true);}updateLamps();}catch(e){alert('تعذر التحكم في بث OBS: '+(e.message||e)+'\n\nتأكد أن OBS مفتوح وأن WebSocket مفعّل والمنفذ 4455 وكلمة المرور صحيحة.');}}
 
 var isRec=false,recSec=0,recTimer=null,recRecorder=null,recChunks=[],lastRecBlob=null,lastRecMime='video/webm';
-async function toggleRec(){if(!isRec){if(!recHandle&&!confirm('ماخترتش مكان الحفظ - هتحفظ في Downloads؟')){chooseRecSave();return;}try{var stream=getRecordStream();recChunks=[];var bitrate=parseInt(document.getElementById('recQuality').value||String((performanceProfile&&performanceProfile.bitrate)||12000000));var want=document.getElementById('recFormat').value||'mp4';var mime=pickMime(want);lastRecMime=mime;currentRecExt=getExtFromMime(mime);recFileName='mixer-'+(getOutputCanvas().width+'x'+getOutputCanvas().height)+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+currentRecExt;recRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate});recRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};recRecorder.onstop=async()=>{lastRecBlob=new Blob(recChunks,{type:mime});if(recHandle){try{var w=await recHandle.createWritable();await w.write(lastRecBlob);await w.close();alert('✅ التسجيل اتحفظ');}catch(e){}}else{var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();alert('✅ التسجيل نزل');}};recRecorder.start(250);}catch(e){alert('مش قادر أسجل: '+e.message);return;}isRec=true;document.getElementById('recBtn').innerText='⏹️ إيقاف التسجيل';document.getElementById('recStatus').style.display='block';document.getElementById('recPathShow').innerText=recHandle?recHandle.name:recFileName;recSec=0;recTimer=setInterval(()=>{recSec++;var m=String(Math.floor(recSec/60)).padStart(2,'0');var s=String(recSec%60).padStart(2,'0');document.getElementById('recTime').innerText=m+':'+s;var tt=document.getElementById('sideRecTime');if(tt)tt.innerText=m+':'+s;},1000);updateLamps();}else{isRec=false;clearInterval(recTimer);if(recRecorder&&recRecorder.state!=='inactive')recRecorder.stop();document.getElementById('recBtn').innerText='⏺️ بدء التسجيل';document.getElementById('recStatus').style.display='none';updateLamps();}}
+
+var isYouTubeLive=false, youtubeRecorder=null, youtubeStream=null, youtubeUploadQueue=Promise.resolve(), youtubeLiveStarting=false;
+async function saveYouTubeStreamKey(){
+ var input=document.getElementById('youtubeStreamKey'), status=document.getElementById('youtubeKeyStatus');
+ if(!window.meshoYouTube){alert('ميزة البث المباشر تحتاج إلى تحديث برنامج EXE.');return;}
+ var result=await window.meshoYouTube.saveKey(input.value);
+ status.textContent=result.ok?'● تم حفظ مفتاح البث مشفراً على هذا الجهاز':'● '+(result.message||'تعذر حفظ المفتاح');
+ status.style.color=result.ok?'#86efac':'#fca5a5';
+ if(result.ok)input.value='';
+}
+async function toggleYouTubeLive(){
+ if(youtubeLiveStarting)return;
+ if(audioCtx&&audioCtx.state==='suspended'){try{await audioCtx.resume();}catch(e){}}
+ if(isYouTubeLive){
+   isYouTubeLive=false;
+   var btn=document.getElementById('youtubeLiveBtn');
+   btn.disabled=true;btn.textContent='جارٍ إيقاف البث...';
+   try{if(youtubeRecorder&&youtubeRecorder.state!=='inactive')youtubeRecorder.stop();else{await youtubeUploadQueue;await window.meshoYouTube.stop();finishYouTubeLiveUI();}}
+   catch(e){finishYouTubeLiveUI();alert('تعذر إيقاف بث YouTube: '+(e.message||e));}
+   return;
+ }
+ youtubeLiveStarting=true;
+ var btn=document.getElementById('youtubeLiveBtn'),status=document.getElementById('youtubeLiveStatus');
+ try{
+   if(!window.meshoYouTube)throw new Error('ميزة البث المباشر غير موجودة في نسخة EXE الحالية.');
+   var keyInput=document.getElementById('youtubeStreamKey');
+   if(keyInput.value.trim()){
+     var saved=await window.meshoYouTube.saveKey(keyInput.value);
+     if(!saved.ok)throw new Error(saved.message||'تعذر حفظ مفتاح البث');
+     keyInput.value='';
+   }
+   if(!(await window.meshoYouTube.hasKey()))throw new Error('أدخل مفتاح بث YouTube واضغط حفظ أولاً.');
+   youtubeStream=getRecordStream();
+   if(!youtubeStream.getVideoTracks().length)throw new Error('لا توجد صورة PROGRAM جاهزة للبث.');
+   if(!youtubeStream.getAudioTracks().length)throw new Error('لا يوجد مسار صوت. شغّل زر «تشغيل الصوت» واختر مدخل الصوت قبل بدء البث.');
+   var started=await window.meshoYouTube.start();
+   if(!started.ok)throw new Error(started.message||'تعذر تشغيل محرك البث');
+   var mime='video/webm;codecs=vp8,opus';
+   if(!MediaRecorder.isTypeSupported(mime)){
+     mime='video/webm;codecs=vp9,opus';
+     if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+   }
+   youtubeUploadQueue=Promise.resolve();
+   youtubeRecorder=new MediaRecorder(youtubeStream,{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000});
+   youtubeRecorder.ondataavailable=function(ev){
+     if(!ev.data||!ev.data.size)return;
+     var part=ev.data;
+     youtubeUploadQueue=youtubeUploadQueue.then(async function(){
+       var response=await fetch('http://127.0.0.1:17862/live-chunk',{method:'POST',mode:'cors',headers:{'Content-Type':'application/octet-stream'},body:part,cache:'no-store'});
+       if(!response.ok)throw new Error('تعذر إرسال جزء من البث ('+response.status+')');
+     }).catch(function(err){console.error('[MESHO YOUTUBE UPLOAD]',err);var s=document.getElementById('youtubeLiveStatus');if(s)s.textContent='● مشكلة في إرسال البث: '+(err.message||err);});
+   };
+   youtubeRecorder.onerror=function(ev){console.error('[MESHO YOUTUBE RECORDER]',ev);};
+   youtubeRecorder.onstop=async function(){
+     try{await youtubeUploadQueue;}catch(_){}
+     try{await window.meshoYouTube.stop();}catch(_){}
+     if(youtubeStream)youtubeStream.getTracks().forEach(function(t){try{t.stop();}catch(_){}});
+     youtubeStream=null;youtubeRecorder=null;finishYouTubeLiveUI();
+   };
+   youtubeRecorder.start(500);
+   isYouTubeLive=true;
+   btn.textContent='⏹️ إيقاف بث YouTube';btn.style.background='#7f1d1d';btn.disabled=false;
+   status.textContent='● جارٍ إرسال الصورة والصوت إلى YouTube عبر RTMPS';status.style.color='#86efac';
+ }catch(err){
+   try{await window.meshoYouTube.stop();}catch(_){}
+   if(youtubeStream)youtubeStream.getTracks().forEach(function(t){try{t.stop();}catch(_){}});
+   youtubeStream=null;isYouTubeLive=false;
+   status.textContent='● '+(err.message||err);status.style.color='#fca5a5';
+   alert('تعذر بدء بث YouTube:\\n'+(err.message||err));
+   btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;
+ }finally{youtubeLiveStarting=false;}
+}
+function finishYouTubeLiveUI(){
+ isYouTubeLive=false;
+ var btn=document.getElementById('youtubeLiveBtn'),status=document.getElementById('youtubeLiveStatus');
+ if(btn){btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;btn.style.background='';}
+ if(status){status.textContent='● بث YouTube متوقف';status.style.color='#fca5a5';}
+}
+
+async function toggleRec(){if(!isRec){if(audioCtx&&audioCtx.state==='suspended'){try{await audioCtx.resume();}catch(e){}}if(!recHandle&&!confirm('ماخترتش مكان الحفظ - هتحفظ في Downloads؟')){chooseRecSave();return;}try{var stream=getRecordStream();recChunks=[];var bitrate=parseInt(document.getElementById('recQuality').value||String((performanceProfile&&performanceProfile.bitrate)||12000000));var want=document.getElementById('recFormat').value||'mp4';var mime=pickMime(want);lastRecMime=mime;currentRecExt=getExtFromMime(mime);recFileName='mixer-'+(getOutputCanvas().width+'x'+getOutputCanvas().height)+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+currentRecExt;recRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate});recRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};recRecorder.onstop=async()=>{lastRecBlob=new Blob(recChunks,{type:mime});if(recHandle){try{var w=await recHandle.createWritable();await w.write(lastRecBlob);await w.close();alert('✅ التسجيل اتحفظ');}catch(e){}}else{var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();alert('✅ التسجيل نزل');}};recRecorder.start(250);}catch(e){alert('مش قادر أسجل: '+e.message);return;}isRec=true;document.getElementById('recBtn').innerText='⏹️ إيقاف التسجيل';document.getElementById('recStatus').style.display='block';document.getElementById('recPathShow').innerText=recHandle?recHandle.name:recFileName;recSec=0;recTimer=setInterval(()=>{recSec++;var m=String(Math.floor(recSec/60)).padStart(2,'0');var s=String(recSec%60).padStart(2,'0');document.getElementById('recTime').innerText=m+':'+s;var tt=document.getElementById('sideRecTime');if(tt)tt.innerText=m+':'+s;},1000);updateLamps();}else{isRec=false;clearInterval(recTimer);if(recRecorder&&recRecorder.state!=='inactive')recRecorder.stop();document.getElementById('recBtn').innerText='⏺️ بدء التسجيل';document.getElementById('recStatus').style.display='none';updateLamps();}}
 function downloadRec(){if(!lastRecBlob){alert('مفيش تسجيل لسه');return;}var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();}
+try{var savedAudioGain=localStorage.getItem('meshoAudioGainPercent');if(savedAudioGain!==null)setAudioGain(savedAudioGain);}catch(e){}
 try{var savedObsHost=localStorage.getItem('meshoObsHost');if(savedObsHost&&!/^file:/i.test(savedObsHost))document.getElementById('obsHost').value=savedObsHost;else document.getElementById('obsHost').value='ws://127.0.0.1:4455';var savedObsPassword=localStorage.getItem('meshoObsWebSocketPassword');if(savedObsPassword)document.getElementById('obsPassword').value=savedObsPassword;document.getElementById('obsHost').addEventListener('change',function(){localStorage.setItem('meshoObsHost',this.value.trim());});}catch(e){}
-try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
+try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} (async function(){try{if(window.meshoYouTube&&await window.meshoYouTube.hasKey()){var ys=document.getElementById('youtubeKeyStatus');if(ys){ys.textContent='● يوجد مفتاح بث محفوظ ومشفّر على هذا الجهاز';ys.style.color='#86efac';}}}catch(e){}})(); var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
 document.addEventListener('keydown',e=>{if(e.repeat)return;var tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;var key=e.key;var code=e.code||'';var digit=(key>='0'&&key<='9')?key:(/^Numpad[0-9]$/.test(code)?code.slice(-1):'');var keyMap={'1':{cam:2,effect:'fade'},'2':{cam:3,effect:'cut'},'3':{cam:4,effect:'curtain'},'4':{cam:5,effect:'flash'}};if(keyMap[digit]){e.preventDefault();var action=keyMap[digit];goToCamWithEffect(action.cam,action.effect);return;}if(digit==='6'){e.preventDefault();previewCam=6;renderCams();updatePreview();takeToLiveNoEffect();return;}if(key==='Enter'){tbarAuto();return;}if(key==='k'||key==='K'){toggleKey();return;}if(key==='ArrowRight'){pptNext(null,previewCam);return;}if(key==='ArrowLeft'){pptPrev(null,previewCam);return;}});
 </script>
 <input type="file" id="imgInputPerCam" class="hiddenFile" accept="image/*" onchange="perCamImg(event)">
@@ -1410,4 +2003,147 @@ async function tick(){try{if(!window.meshoLicense||!window.meshoLicense.getTrial
 tick();setInterval(tick,1000);
 })();
 </script>
+<script>
+// MESHO LIVE MIXER: persistent logo and ticker settings (local device only).(function(){  var LOGO_STORE_KEY='meshoLiveMixerSavedLogo_v1';  var TICKER_STORE_KEY='meshoLiveMixerSavedTicker_v1';  function byId(id){return document.getElementById(id);}  function setVal(id,value){var el=byId(id);if(el&&value!==undefined&&value!==null)el.value=String(value);}  function setText(id,value){var el=byId(id);if(el)el.textContent=value;}  function loadImage(src){return new Promise(function(resolve,reject){var img=new Image();img.onload=function(){resolve(img);};img.onerror=reject;img.src=src;});}  window.saveLogoSettings=async function(){    if(!logoUrl){alert('ارفع اللوجو أولاً ثم اضغط حفظ اللوجو.');byId('logoInput').click();return;}    var btn=byId('saveLogoBtn');if(btn){btn.disabled=true;btn.textContent='⏳ جاري حفظ اللوجو...';}    try{      var img=await loadImage(logoUrl),canvas=document.createElement('canvas'),max=640,scale=Math.min(1,max/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));      canvas.width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));canvas.height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));      var ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);      var data=canvas.toDataURL('image/webp',0.9);if(!data||data==='data:,')data=canvas.toDataURL('image/png');      var saved={data:data,show:!!logoShow,size:logoSize,x:logoX,y:logoY};      localStorage.setItem(LOGO_STORE_KEY,JSON.stringify(saved));      logoUrl=data;refreshLogo();      alert('✅ تم حفظ اللوجو وإعداداته على هذا الجهاز. سيظهر مرة أخرى عند فتح البرنامج.');    }catch(err){console.error('Logo save failed',err);alert('تعذر حفظ اللوجو. جرّب صورة أصغر حجماً أو بصيغة PNG/JPG.');}    finally{if(btn){btn.disabled=false;btn.textContent='💾 حفظ اللوجو وإعداداته';}}  };  window.saveTickerSettings=function(){    try{      var saved={text:byId('tickerText').value||'',speed:tickerSpeedLevel,size:tickerSize,y:tickerY,bg:tickerBg,color:byId('tickerColor').value||tickerColor,dir:tickerDir,show:!!tickerShow};      localStorage.setItem(TICKER_STORE_KEY,JSON.stringify(saved));      alert('✅ تم حفظ نص الشريط وإعداداته على هذا الجهاز. ستعود تلقائياً عند فتح البرنامج.');    }catch(err){console.error('Ticker save failed',err);alert('تعذر حفظ إعدادات الشريط في هذا الجهاز.');}  };  function restoreSavedBranding(){    try{      var rawLogo=localStorage.getItem(LOGO_STORE_KEY);      if(rawLogo){var l=JSON.parse(rawLogo);if(l&&typeof l.data==='string'&&l.data.indexOf('data:image/')===0){logoUrl=l.data;logoShow=l.show!==false;logoSize=Number(l.size)||12;logoX=Number(l.x)||0;logoY=Number(l.y)||0;setVal('logoSizeSlider',logoSize);setVal('logoXSlider',logoX);setVal('logoYSlider',logoY);setText('logoSizeVal',logoSize+'%');setText('logoXVal',logoX);setText('logoYVal',logoY);var preview=byId('logoPreview');if(preview)preview.innerHTML='<img alt="اللوجو المحفوظ" style="max-width:100%;max-height:100%;object-fit:contain" src="'+logoUrl+'">';var showBtn=byId('logoShowBtn');if(showBtn)showBtn.textContent=logoShow?'🙈 إخفاء':'👁️ إظهار';refreshLogo();}}    }catch(err){console.warn('Could not restore saved logo',err);}    try{      var rawTicker=localStorage.getItem(TICKER_STORE_KEY);      if(rawTicker){var t=JSON.parse(rawTicker);if(t&&typeof t==='object'){        if(typeof t.text==='string')setVal('tickerText',t.text);        if(Number.isFinite(Number(t.speed)))tickerSpeedLevel=Math.max(1,Math.min(10,Number(t.speed)));        if(Number.isFinite(Number(t.size)))tickerSize=Math.max(12,Math.min(30,Number(t.size)));        if(Number.isFinite(Number(t.y)))tickerY=Math.max(0,Math.min(100,Number(t.y)));        if(['black','red','green','transparent'].includes(t.bg))tickerBg=t.bg;        if(/^#[0-9a-f]{6}$/i.test(t.color||''))tickerColor=t.color;        if(t.dir==='rtl'||t.dir==='ltr')tickerDir=t.dir;if(typeof t.show==='boolean')tickerShow=t.show;        setVal('tickerSpeedSlider',tickerSpeedLevel);setVal('tickerSizeSlider',tickerSize);setVal('tickerYSlider',tickerY);setVal('tickerColor',tickerColor);        setText('tickerSizeVal',tickerSize+'px');setText('tickerYVal',tickerY>50?'تحت':'فوق');        updateTickerSpeed(tickerSpeedLevel);syncTickerButtons();syncTickerDirButtons();refreshTicker();      }}    }catch(err){console.warn('Could not restore saved ticker',err);}  }  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restoreSavedBranding,{once:true});else restoreSavedBranding();})();
+</script>
+
+<style id="mesho-dual-camera-compact-1223">
+/* Compact dual-camera selector so the effect-speed slider and every control remain visible. */
+.audio-effects-layout .effect-side .dual-camera-controls{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  gap:2px!important;padding:2px 3px!important;margin:0!important;
+  border-radius:6px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-controls>b{
+  font-size:7px!important;line-height:1.15!important;margin:0!important;padding:0!important;
+}
+.audio-effects-layout .effect-side .dual-camera-selects{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:2px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-selects select{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:21px!important;min-height:21px!important;padding:1px!important;font-size:7px!important;
+}
+.audio-effects-layout .effect-side .dual-camera-controls #dualCameraBtn{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:22px!important;height:22px!important;padding:2px 3px!important;
+  margin:0!important;font-size:7px!important;line-height:1.1!important;white-space:normal!important;
+}
+.audio-effects-layout .effect-side .speedBox{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  padding:3px!important;margin-bottom:2px!important;
+}
+.audio-effects-layout .effect-side #speedSlider{display:block!important;width:100%!important;min-width:0!important;margin:2px 0!important;}
+@media(max-width:1099px){
+ .audio-effects-layout .effect-side .dual-camera-controls{max-width:100%!important;}
+}
+</style>
+
+<style id="mesho-universal-responsive-1024">
+/* Universal responsive layout: scales fluidly on desktop, laptop, tablet and phone. */
+:root{--mesho-gap:clamp(5px,.7vw,12px);--mesho-pad:clamp(6px,1vw,16px)}
+html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+body{overflow-y:auto!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+*,*::before,*::after{box-sizing:border-box}
+.pro-header{width:calc(100% - 2*var(--mesho-pad))!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;margin:var(--mesho-pad) auto!important;padding:clamp(5px,.7vw,10px)!important;gap:8px!important}
+.pro-header>*{min-width:0!important;max-width:100%!important}
+.pro-header .right h1{font-size:clamp(11px,1vw,16px)!important;line-height:1.25!important}
+.pro-header .center{font-size:clamp(8px,.7vw,11px)!important;min-width:0!important}
+.top-tools{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:4px!important;min-width:0!important}
+.top-tools button,.top-tools select{max-width:100%!important;font-size:clamp(8px,.65vw,10px)!important}
+.main-stage{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 var(--mesho-pad)!important;gap:var(--mesho-gap)!important;row-gap:var(--mesho-gap)!important;column-gap:var(--mesho-gap)!important;align-items:stretch!important}
+.main-stage>* , .preview-stack,.program-stack,.stage-box,.audio-effects-layout,.camera-control-layout,.camera-control-layout>*{min-width:0!important;max-width:100%!important}
+.stage-box{width:100%!important;min-width:0!important}
+.stage-box .holder{width:100%!important;aspect-ratio:16/9!important;min-height:0!important;height:auto!important;max-height:clamp(150px,32vw,440px)!important}
+.stage-box .holder img,.stage-box .holder video,.stage-box .holder canvas{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.audio-effects-layout .effect-side,.audio-effects-layout .audio-left{min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important}
+.audio-effects-layout .effect-side button,.audio-effects-layout .audio-left button,.audio-effects-layout select{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.audio-effects-layout .effect-side .speedBox{width:100%!important;min-width:0!important;margin-top:4px!important}
+.audio-effects-layout input[type=range]{width:100%!important;min-width:0!important;max-width:100%!important}
+.camera-control-layout{min-width:0!important;max-width:100%!important}
+.camera-control-layout .cams{min-width:0!important;max-width:100%!important}
+#camsWrap .camCard{min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important}
+#camsWrap .camView{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+#camsWrap .camView img,#camsWrap .camView video,#camsWrap .camView canvas{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+#camsWrap button,#camsWrap select{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.bottomControls,.tickerControls,.footer{width:calc(100% - 2*var(--mesho-pad))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+input,select,textarea,button{max-width:100%}
+
+/* Large desktop and standard monitors: five fluid columns, no fixed-width overflow. */
+@media(min-width:1280px){
+ .main-stage{display:grid!important;direction:rtl!important;grid-template-columns:clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"side preview effects program audio" "cameras cameras cameras cameras cameras" "chroma chroma chroma chroma chroma"!important;align-items:stretch!important}
+ .side-live-rec{grid-area:side!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;align-self:start!important}
+ .preview-stack,.program-stack{display:contents!important}
+ .preview-stack>.stage-box.preview{grid-area:preview!important;width:100%!important;min-width:0!important}
+ .program-stack>.stage-box.program{grid-area:program!important;width:100%!important;min-width:0!important}
+ .preview-stack>.chroma-panel{grid-area:chroma!important;width:100%!important;min-width:0!important}
+ .audio-effects-layout{display:contents!important}
+ .audio-effects-layout>.effect-side{grid-area:effects!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;gap:clamp(3px,.45vw,7px)!important;padding:clamp(4px,.55vw,9px)!important;align-self:stretch!important}
+ .audio-effects-layout>.audio-left{grid-area:audio!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;gap:clamp(4px,.5vw,8px)!important;padding:clamp(4px,.55vw,9px)!important;align-self:stretch!important}
+ .audio-meter{height:clamp(80px,14vh,170px)!important;max-height:22vh!important}
+ .program-stack>.camera-control-layout{grid-area:cameras!important;display:grid!important;grid-template-columns:clamp(76px,7vw,100px) minmax(0,1fr)!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;margin:0!important}
+ .camera-control-layout .camera-utility{grid-column:1!important;width:100%!important;min-width:0!important}
+ .camera-control-layout .cams{grid-column:2!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:var(--mesho-gap)!important;width:100%!important;overflow:visible!important}
+ #camsWrap .camCard{padding:clamp(3px,.35vw,6px)!important}
+ #camsWrap .camControls,#camsWrap .chromaControls,#camsWrap .pptNav{overflow:visible!important}
+ #camsWrap .navRow button,#camsWrap .srcRow button,#camsWrap .chromaControls button,#camsWrap .pptNav button{font-size:clamp(7px,.58vw,10px)!important;padding:clamp(3px,.35vw,6px) 2px!important;line-height:1.2!important}
+}
+
+/* Laptop, portrait monitors and tablets: put stages in a vertical reading order. */
+@media(max-width:1279px){
+ .main-stage{display:flex!important;flex-direction:column!important;gap:var(--mesho-gap)!important}
+ .side-live-rec{order:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .program-stack{order:2!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .audio-effects-layout{order:3!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;margin:0!important;gap:var(--mesho-gap)!important}
+ .audio-effects-layout .effect-side{flex:1 1 230px!important;width:auto!important;min-width:0!important;min-height:0!important}
+ .audio-effects-layout .audio-left{flex:1 1 180px!important;width:auto!important;min-width:150px!important;min-height:0!important}
+ .camera-control-layout{display:grid!important;grid-template-columns:clamp(66px,9vw,90px) minmax(0,1fr)!important;width:100%!important;gap:var(--mesho-gap)!important;margin:var(--mesho-gap) 0!important}
+ .camera-control-layout .camera-utility{width:100%!important;min-width:0!important}
+ .camera-control-layout .cams{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--mesho-gap)!important;width:100%!important;overflow:visible!important}
+ .stage-box .holder{max-height:clamp(170px,42vw,420px)!important}
+}
+
+/* Phones: two camera cards per row; controls use full width instead of being squeezed. */
+@media(max-width:680px){
+ :root{--mesho-pad:6px;--mesho-gap:6px}
+ .pro-header{flex-wrap:wrap!important;justify-content:center!important}
+ .pro-header .right,.pro-header .left{flex:1 1 120px!important}
+ .pro-header .center{order:3!important;flex:1 1 100%!important;width:100%!important;text-align:center!important}
+ .top-tools{width:100%!important;justify-content:center!important}
+ .side-live-rec{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .audio-effects-layout .effect-side{flex:1 1 100%!important;width:100%!important}
+ .audio-effects-layout .audio-left{flex:1 1 100%!important;width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important}
+ .audio-effects-layout .audio-left>*{max-width:100%!important}
+ .camera-control-layout{display:flex!important;flex-direction:column!important;width:100%!important}
+ .camera-control-layout .camera-utility{width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:5px!important}
+ .camera-control-layout .cams{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important}
+ #camsWrap .camCard{padding:4px!important}
+ #camsWrap .navRow button,#camsWrap .srcRow button,#camsWrap .chromaControls button,#camsWrap .pptNav button{font-size:clamp(8px,2.5vw,10px)!important;padding:4px 2px!important}
+ .stage-box .holder{max-height:58vw!important}
+}
+@media(max-width:360px){
+ .pro-header .right h1{font-size:10px!important}
+ .side-live-rec{grid-template-columns:1fr 1fr!important}
+ .audio-effects-layout .effect-side button{font-size:8px!important;padding:4px 2px!important}
+ #camsWrap .camControls{gap:2px!important}
+}
+/* Wide but short displays: prevent the program/preview windows from consuming the full screen height. */
+@media(min-width:1280px) and (max-height:760px){
+ .stage-box .holder{max-height:clamp(145px,30vh,260px)!important}
+ .audio-meter{height:clamp(65px,12vh,100px)!important}
+ .audio-effects-layout>.audio-left,.audio-effects-layout>.effect-side{padding:4px!important;gap:3px!important}
+ .side-live-rec .pic-box{min-height:76px!important;padding:4px!important}
+}
+</style>
+
+
+<style id="mesho-v12-final-layout-fixes">
+/* Version 1.0.12: keep all effect buttons first and the speed control immediately after them. */
+#effectBtns {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;overflow:visible!important;}
+#effectBtns > button[data-effect] {order:1!important;flex:0 0 auto!important;}
+#effectBtns > .speedBox {order:2!important;flex:0 0 auto!important;margin:4px 0 2px!important;width:100%!important;min-width:0!important;}
+#effectBtns > .dual-camera-controls {order:3!important;position:static!important;top:auto!important;margin-top:2px!important;}
+#effectBtns > .dual-camera-controls ~ div {order:4!important;}
+</style>
 </body></html>
