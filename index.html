@@ -1825,6 +1825,39 @@ input,select,textarea,button{max-width:100%}
 #effectBtns > .dual-camera-controls ~ div {order:4!important;}
 </style>
 
+
+<style id="mesho-1-0-14-restore-six-cameras">
+/* Restore the six camera tiles without changing the existing 1.0.13 layout elsewhere. */
+@media (min-width: 1100px) {
+  .camera-control-layout .cams#camsWrap {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #camsWrap > .camCard { display: flex !important; visibility: visible !important; }
+}
+</style>
+<script id="mesho-1-0-14-camera-startup-guard">
+(function restoreMeshoSixCameras(){
+  function restore(){
+    try {
+      var wrap = document.getElementById('camsWrap');
+      if (!wrap || typeof renderCams !== 'function' || !Array.isArray(camData)) return;
+      if (camData.length >= 6 && wrap.children.length !== 6) renderCams();
+      if (camData.length >= 6 && wrap.children.length === 6) {
+        wrap.style.setProperty('display', 'grid', 'important');
+        wrap.style.setProperty('visibility', 'visible', 'important');
+      }
+    } catch (e) { console.warn('MESHO six-camera restore:', e); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore, {once:true});
+  else restore();
+  setTimeout(restore, 700);
+  setTimeout(restore, 1800);
+})();
+</script>
+
 </body></html>`;
  outWin.document.open();outWin.document.write(outHtml);outWin.document.close();outWin.focus();
 }
@@ -2183,5 +2216,38 @@ function requestProgramUpdate(){if(/Electron/i.test(navigator.userAgent)){window
 #logo2Controls{box-sizing:border-box;overflow:hidden}
 #logo2Controls img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
+
+
+<style id="mesho-1-0-14-restore-six-cameras">
+/* Restore the six camera tiles without changing the existing 1.0.13 layout elsewhere. */
+@media (min-width: 1100px) {
+  .camera-control-layout .cams#camsWrap {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #camsWrap > .camCard { display: flex !important; visibility: visible !important; }
+}
+</style>
+<script id="mesho-1-0-14-camera-startup-guard">
+(function restoreMeshoSixCameras(){
+  function restore(){
+    try {
+      var wrap = document.getElementById('camsWrap');
+      if (!wrap || typeof renderCams !== 'function' || !Array.isArray(camData)) return;
+      if (camData.length >= 6 && wrap.children.length !== 6) renderCams();
+      if (camData.length >= 6 && wrap.children.length === 6) {
+        wrap.style.setProperty('display', 'grid', 'important');
+        wrap.style.setProperty('visibility', 'visible', 'important');
+      }
+    } catch (e) { console.warn('MESHO six-camera restore:', e); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore, {once:true});
+  else restore();
+  setTimeout(restore, 700);
+  setTimeout(restore, 1800);
+})();
+</script>
 
 </body></html>
