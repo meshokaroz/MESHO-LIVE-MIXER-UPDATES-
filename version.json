@@ -1,6 +1,6 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.12",
   "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "f322e01faa331ea6133ffaf94e621f4f199f69d7e27536738197fd50c8c0f117",
-  "notes": "Restore and enforce visibility of all six camera tiles while preserving the 1.0.13 logo, ticker, PREVIEW, OUT, and update improvements."
+  "sha256": "ea53edd241980c770c0b5f99881d60a411895bb36c2f3d24ec1160a663330135",
+  "notes": "MESHO LIVE MIXER 1.0.12: remove mixer startup password; preserve MIC IN/USB, OBS and offline activation; improve OUT window background rendering and HDMI display selection; reposition effect speed control."
 }
