@@ -139,203 +139,6 @@ input[type=text],input[type=password],select{width:100%;background:#020617;borde
 @media(max-width:1000px){.camera-control-layout{grid-template-columns:82px minmax(0,1fr);}.camera-control-layout .cams{grid-template-columns:repeat(6,minmax(92px,1fr));overflow-x:auto;}}
 
 
-/* Camera visibility + PROGRAM/ PREVIEW balance — CSS-only layout correction */
-@media (min-width: 1100px) {
-  .main-stage {
-    grid-template-columns: 142px minmax(0,.82fr) 104px minmax(0,1.18fr) !important;
-    grid-template-rows: auto auto !important;
-    grid-template-areas:
-      "side preview audio program"
-      "cameras cameras cameras cameras" !important;
-    column-gap: 10px !important;
-    row-gap: 12px !important;
-    align-items: start !important;
-  }
-  .preview-stack > .stage-box.preview,
-  .program-stack > .stage-box.program {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-  .stage-box.program .holder {
-    aspect-ratio: 16 / 9 !important;
-    min-height: 300px !important;
-    max-height: 460px !important;
-  }
-  .stage-box.preview .holder {
-    aspect-ratio: 16 / 9 !important;
-    min-height: 230px !important;
-    max-height: 340px !important;
-  }
-  .program-stack > .camera-control-layout {
-    grid-area: cameras !important;
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) 94px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    gap: 9px !important;
-    align-items: stretch !important;
-    overflow: visible !important;
-  }
-  .camera-control-layout .cams {
-    display: grid !important;
-    grid-template-columns: repeat(6,minmax(0,1fr)) !important;
-    grid-auto-flow: row !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    gap: 8px !important;
-    overflow: visible !important;
-    align-items: stretch !important;
-  }
-  .camera-control-layout .camCard {
-    display: flex !important;
-    flex-direction: column !important;
-    width: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: hidden !important;
-    padding: 4px !important;
-  }
-  .camera-control-layout .camView {
-    width: 100% !important;
-    aspect-ratio: 16 / 9 !important;
-    min-height: 105px !important;
-    flex: 0 0 auto !important;
-  }
-  .camera-control-layout .camView img,
-  .camera-control-layout .camView video,
-  .camera-control-layout .camView canvas {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-  }
-  .camera-control-layout .camControls {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 5px !important;
-    padding: 5px 3px !important;
-    min-width: 0 !important;
-  }
-  .camera-control-layout .navRow,
-  .camera-control-layout .srcRow {
-    display: flex !important;
-    gap: 3px !important;
-    min-width: 0 !important;
-  }
-  .camera-control-layout .navRow button,
-  .camera-control-layout .srcRow button,
-  .camera-control-layout .chromaControls button {
-    min-width: 0 !important;
-    font-size: 9px !important;
-    padding: 6px 3px !important;
-    white-space: normal !important;
-  }
-  .camera-utility {
-    width: 94px !important;
-    min-width: 94px !important;
-    height: 100% !important;
-  }
-}
-
-
-/* Camera cards: all six visible, uncropped, with controls retained in their original order */
-@media (min-width: 1100px) {
-  .program-stack > .camera-control-layout {
-    grid-template-columns: minmax(0, 1fr) 94px !important;
-    align-items: start !important; overflow: visible !important;
-  }
-  .camera-control-layout .cams {
-    display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    grid-auto-flow: row !important; align-items: start !important; gap: 8px !important;
-    width: 100% !important; min-width: 0 !important; height: auto !important; overflow: visible !important;
-  }
-  .camera-control-layout .camCard {
-    display: flex !important; flex-direction: column !important; align-self: start !important;
-    width: 100% !important; height: auto !important; min-width: 0 !important; min-height: 0 !important;
-    max-height: none !important; padding: 4px !important; overflow: visible !important; box-sizing: border-box !important;
-  }
-  .camera-control-layout .camView {
-    display: block !important; position: relative !important; width: 100% !important; height: auto !important;
-    min-height: 0 !important; max-height: 155px !important; aspect-ratio: 16 / 9 !important;
-    flex: 0 0 auto !important; overflow: hidden !important; background: #000 !important;
-  }
-  .camera-control-layout .camView img,
-  .camera-control-layout .camView video,
-  .camera-control-layout .camView canvas {
-    display: block !important; position: absolute !important; inset: 0 !important;
-    width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important;
-    object-fit: contain !important; object-position: center center !important; background: #000 !important;
-  }
-  .camera-control-layout .camControls,
-  .camera-control-layout .chromaControls,
-  .camera-control-layout .pptNav {
-    display: flex !important; flex-direction: column !important; flex: 0 0 auto !important;
-    width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
-    overflow: visible !important; box-sizing: border-box !important;
-  }
-  .camera-control-layout .camControls { padding: 5px 3px !important; gap: 4px !important; }
-  .camera-control-layout .chromaControls { padding: 5px !important; gap: 3px !important; }
-  .camera-control-layout .navRow,
-  .camera-control-layout .srcRow,
-  .camera-control-layout .pptNav .navRow,
-  .camera-control-layout .pptNav .jumpRow {
-    display: flex !important; flex-direction: row !important; width: 100% !important;
-    min-width: 0 !important; gap: 3px !important;
-  }
-  .camera-control-layout .navRow button,
-  .camera-control-layout .srcRow button,
-  .camera-control-layout .chromaControls button,
-  .camera-control-layout .pptNav button {
-    flex: 1 1 0 !important; min-width: 0 !important; height: auto !important; min-height: 28px !important;
-    padding: 5px 3px !important; font-size: 9px !important; line-height: 1.25 !important;
-    white-space: normal !important; overflow-wrap: anywhere !important;
-  }
-  .camera-control-layout .chromaControls b,
-  .camera-control-layout .chromaControls div,
-  .camera-control-layout .pptNav .counter {
-    font-size: 9px !important; line-height: 1.35 !important; white-space: normal !important; overflow-wrap: anywhere !important;
-  }
-  .camera-control-layout .pptNav { padding: 5px !important; }
-}
-@media (max-width: 1099px) {
-  .camera-control-layout .cams { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; overflow: visible !important; }
-  .camera-control-layout .camCard { height: auto !important; min-height: 0 !important; overflow: visible !important; }
-  .camera-control-layout .camView img,
-  .camera-control-layout .camView video,
-  .camera-control-layout .camView canvas { object-fit: contain !important; }
-}
-/* الكاميرات + البارة + KEY لزقوا في الخط */
-.camera-control-layout{
-  margin-top:-65px !important;
-  padding-top:0 !important;
-  position:relative !important;
-  top:-65px !important;
-  z-index:5 !important;
-}
-.camera-control-layout .cams{margin:0 !important;}
-.camera-control-layout .camera-utility{margin:0 !important; padding-top:0 !important; justify-content:flex-start !important;}
-.camera-utility .tbar-box{margin-top:0 !important; top:0 !important;}
-
-/* تحريك وحدة سرعة الأفكتات لأسفل قليلًا داخل نفس صندوق الأفكتات */
-.speedBox{
-  position:relative !important;
-  top:0 !important;
-  margin-top:4px !important;
-  z-index:20 !important;
-  background:#0a1a3a !important;
-  border:1px solid #22c55e !important;
-  border-radius:7px !important;
-  padding:4px !important;
-  width:100% !important;
-  box-sizing:border-box !important;
-}
-
-.audio-fader-box{width:100%;background:#071426;border:1px solid #3b6386;border-radius:8px;padding:6px 5px;text-align:center;margin-top:6px}
-.audio-fader-box label{display:flex;justify-content:space-between;gap:3px;font-size:9px;color:#dff8ff;font-weight:900}
-.audio-fader-box input{width:100%;margin:5px 0;accent-color:#22d3ee}
-.audio-fader-box button{width:100%;background:#7f1d1d!important;color:#fff!important;border:1px solid #ef4444!important}
 </style>
 <style>
 /* MESHO Broadcast Studio Pro — visual skin only; no controls, IDs or JS behavior changed */
@@ -886,6 +689,8 @@ button, input, select, textarea { max-width:100%; }
 .dual-live-cell{position:relative;min-width:0;min-height:0;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
 .dual-live-cell video,.dual-live-cell img{width:100%;height:100%;object-fit:contain;background:#000}
 .dual-live-cell span{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);padding:4px 10px;border-radius:5px;background:#000b;color:#fff;font:bold 14px Tahoma;white-space:nowrap}
+
+.dual-live-cell span{display:none!important}
 </style>
 <style id="mesho-1016-dual-camera-button-visibility">
 /* Visibility-only fix: keep the existing dual-camera controls above the effect list.
@@ -1165,8 +970,264 @@ body { overflow-y:auto !important; }
 #youtubeDirectPanel.youtube-unlocked #youtubeSectionLock { display:none !important; }
 </style>
 
+
+
+
+<style id="mesho-preview-size-only-v1018">
+/* 1.0.18: reduce PREVIEW only; PROGRAM and every other layout element stay unchanged. */
+@media (min-width: 1100px) {
+  .preview-stack > .stage-box.preview {
+    width: 90% !important;
+    justify-self: center !important;
+  }
+}
+@media (max-width: 1099px) {
+  .preview-stack > .stage-box.preview {
+    width: 94% !important;
+    align-self: center !important;
+  }
+}
+</style>
+
+<style id="mesho-1-0-21-effects-panel-cleanup">
+/* Keep the remaining five transitions tidy inside the existing effects column. */
+@media (min-width: 900px) {
+  #effectBtns {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  #effectBtns > button[data-effect] {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 6px 3px !important;
+    white-space: nowrap !important;
+    font-size: clamp(9px, .68vw, 11px) !important;
+  }
+  #effectBtns > .speedBox,
+  #effectBtns > .dual-camera-controls,
+  #effectBtns > div:not(.speedBox):not(.dual-camera-controls) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 899px) {
+  #effectBtns {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+  }
+  #effectBtns > button[data-effect] {
+    flex: 1 1 105px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #effectBtns > .speedBox,
+  #effectBtns > .dual-camera-controls {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+}
+</style>
+
+
+<style id="mesho-1-0-22-layout-overlap-repair">
+/* 1.0.22: isolate the audio and effects controls from the camera row.
+   Only layout is changed; control IDs, handlers and media functions remain intact. */
+.camera-control-layout {
+  display:grid !important;
+  grid-template-columns:92px minmax(0,1fr) !important;
+  align-items:stretch !important;
+  width:100% !important;
+  max-width:1360px !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  clear:both !important;
+  margin:8px auto 12px !important;
+  overflow:visible !important;
+}
+.camera-control-layout .camera-utility {
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  z-index:1 !important;
+}
+.camera-control-layout #camsWrap {
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+}
+.audio-effects-layout {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 230px 165px !important;
+  grid-template-rows:auto !important;
+  direction:rtl !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:10px !important;
+  width:calc(100% - 24px) !important;
+  max-width:1360px !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  clear:both !important;
+  float:none !important;
+  margin:10px auto 12px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+.audio-effects-layout > .effect-side {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+.audio-effects-layout > .audio-left {
+  grid-column:3 !important;
+  grid-row:1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:0 !important;
+  height:auto !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+#effectBtns {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-content:start !important;
+  align-items:stretch !important;
+  gap:7px !important;
+  min-width:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#effectBtns > button[data-effect] {
+  width:100% !important;
+  min-width:0 !important;
+  min-height:34px !important;
+  margin:0 !important;
+  padding:7px 4px !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  box-sizing:border-box !important;
+}
+#effectBtns > .speedBox,
+#effectBtns > .dual-camera-controls,
+#effectBtns > div:not(.speedBox):not(.dual-camera-controls) {
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+#effectBtns .speedBox input[type="range"],
+#effectBtns .dual-camera-selects,
+#effectBtns .dual-camera-selects select {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.audio-left > * {
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:1100px) {
+  .audio-effects-layout {
+    grid-template-columns:minmax(0,1fr) 190px 150px !important;
+    gap:8px !important;
+  }
+  .camera-control-layout { grid-template-columns:82px minmax(0,1fr) !important; }
+  .camera-control-layout #camsWrap { grid-template-columns:repeat(6,minmax(90px,1fr)) !important; }
+}
+@media (max-width:760px) {
+  .audio-effects-layout {
+    grid-template-columns:minmax(0,1fr) minmax(130px,42%) !important;
+    grid-template-rows:auto auto !important;
+  }
+  .audio-effects-layout > .effect-side {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+  }
+  .audio-effects-layout > .audio-left {
+    grid-column:2 !important;
+    grid-row:2 !important;
+  }
+}
+</style>
+
+
+<style id="mesho-layout-repair-1023">
+/* Stable desktop layout: INPUT left, PROGRAM, effects center, PREVIEW, live/record right. */
+@media (min-width:1100px){
+ .main-stage{display:grid!important;grid-template-columns:124px minmax(0,1fr) 132px minmax(0,1fr) 126px!important;grid-template-rows:auto auto!important;grid-template-areas:"audio program effects preview side" "cameras cameras cameras cameras cameras"!important;gap:12px!important;max-width:none!important;width:100%!important;box-sizing:border-box!important;align-items:start!important;direction:ltr!important;padding:0 10px!important}
+ .side-live-rec{grid-area:side!important;min-width:0!important}
+ .preview-stack{grid-area:preview!important;display:block!important;width:100%!important;min-width:0!important}
+ .preview-stack>.stage-box.preview{width:100%!important;min-width:0!important}
+ .program-stack{display:contents!important}
+ .program-stack>.stage-box.program{grid-area:program!important;width:100%!important;min-width:0!important}
+ .audio-effects-layout{display:contents!important}
+ .audio-effects-layout>.effect-side{grid-area:effects!important;width:132px!important;min-width:132px!important;max-width:132px!important;min-height:0!important;box-sizing:border-box!important;overflow:visible!important;align-self:stretch!important}
+ .audio-effects-layout>.audio-left{grid-area:audio!important;width:124px!important;min-width:124px!important;max-width:124px!important;min-height:340px!important;box-sizing:border-box!important;overflow:visible!important}
+ .program-stack>.camera-control-layout{grid-area:cameras!important;display:grid!important;grid-template-columns:minmax(0,1fr) 94px!important;width:100%!important;min-width:0!important;margin:0!important;gap:9px!important;align-items:start!important;overflow:visible!important}
+ .camera-control-layout .cams{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:row!important;width:100%!important;min-width:0!important;max-width:none!important;gap:8px!important;overflow:visible!important;align-items:start!important}
+ .camera-control-layout .camCard{width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}
+ .stage-box.program .holder,.stage-box.preview .holder{width:100%!important;aspect-ratio:16/9!important;min-height:0!important;max-height:none!important;height:auto!important}
+ .audio-effects-layout>.effect-side{display:flex!important;flex-direction:column!important;gap:6px!important;padding:8px!important}
+ #effectBtns>button[data-effect]{width:100%!important;min-height:32px!important;flex:0 0 auto!important}
+ #effectBtns>.speedBox,#effectBtns>.dual-camera-controls{position:static!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:2px 0!important}
+ .audio-left{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;padding:7px!important}
+ .audio-left>*{max-width:100%!important;box-sizing:border-box!important}
+ .audio-meter{height:140px!important;max-height:140px!important}
+}
+@media (min-width:1100px) and (max-width:1450px){
+ .main-stage{grid-template-columns:112px minmax(0,1fr) 124px minmax(0,1fr) 112px!important;gap:8px!important}
+ .audio-effects-layout>.effect-side{width:124px!important;min-width:124px!important;max-width:124px!important}
+ .audio-effects-layout>.audio-left{width:112px!important;min-width:112px!important;max-width:112px!important}
+}
+</style>
 </head><body>
-<div class="pro-header"><div class="right"><h1>ميكسر البث المباشر</h1><p>6 كاميرات - زر واحد بلمبة - 1080p</p><p id="performanceStatus" style="font-size:9px;color:#86efac;margin-top:3px">جارٍ تحديد وضع الأداء...</p></div><div class="center">Professional Live Broadcasting Solution</div><div class="left"><div><b>MESHO</b><div>LIVE MIXER</div></div><span id="trialCountdown" title="المدة المتبقية من التجربة المجانية" style="display:none;position:static;background:rgba(6,30,24,.82);color:#a7f3d0;border:1px solid rgba(22,101,52,.65);border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700;white-space:nowrap;pointer-events:none">التجربة: --</span><button id="activateProgramBtn" type="button" style="display:none;background:#7c3aed;color:white;border:1px solid #c4b5fd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:900;cursor:pointer">تفعيل البرنامج</button><div class="top-tools"><label style="font-size:10px;color:#bfdbfe;font-weight:900;white-space:nowrap">⚙️ الأداء <select id="performanceMode" onchange="setPerformanceMode(this.value)" style="background:#020617;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:5px;font-size:10px"><option value="auto">تلقائي</option><option value="economy">اقتصادي</option><option value="balanced">متوازن</option><option value="pro">احترافي</option></select></label><button id="outDisplayTopBtn" type="button" onclick="openOutWindow()" title="إخراج الصورة النهائية إلى شاشة أخرى أو موزع شاشات" style="background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">🖥️ OUT لموزع الشاشات</button><button id="manualUpdateBtn" onclick="window.open('mesho-update://check','_blank')" style="background:#0f766e;color:#fff;border:1px solid #5eead4;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap">🔄 تحديث البرنامج</button></div></div></div>
+<div class="pro-header"><div class="right"><h1>ميكسر البث المباشر</h1><p>6 كاميرات - زر واحد بلمبة - 1080p</p><p id="performanceStatus" style="font-size:9px;color:#86efac;margin-top:3px">جارٍ تحديد وضع الأداء...</p></div><div class="center">Professional Live Broadcasting Solution</div><div class="left"><div class="top-tools" style="margin-left:8px"><button type="button" onclick="saveMeshoProjectAs()" style="background:#14532d;border-color:#4ade80">💾 حفظ باسم</button><button type="button" onclick="openMeshoProject()" style="background:#1e3a8a;border-color:#60a5fa">📂 فتح المحفوظ</button></div><div><b>MESHO</b><div>LIVE MIXER</div></div><span id="trialCountdown" title="المدة المتبقية من التجربة المجانية" style="display:none;position:static;background:rgba(6,30,24,.82);color:#a7f3d0;border:1px solid rgba(22,101,52,.65);border-radius:5px;padding:3px 6px;font-size:8px;font-weight:700;white-space:nowrap;pointer-events:none">التجربة: --</span><button id="activateProgramBtn" type="button" style="display:none;background:#7c3aed;color:white;border:1px solid #c4b5fd;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:900;cursor:pointer">تفعيل البرنامج</button><div class="top-tools"><label style="font-size:10px;color:#bfdbfe;font-weight:900;white-space:nowrap">⚙️ الأداء <select id="performanceMode" onchange="setPerformanceMode(this.value)" style="background:#020617;color:#fff;border:1px solid #3b82f6;border-radius:6px;padding:5px;font-size:10px"><option value="auto">تلقائي</option><option value="economy">اقتصادي</option><option value="balanced">متوازن</option><option value="pro">احترافي</option></select></label><button id="meshoRemoteBtn" type="button" onclick="openMeshoRemote()" style="background:#6d28d9;color:#fff;border:1px solid #c4b5fd;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">📱 ربط ريموت الموبايل</button><button id="outDisplayTopBtn" type="button" onclick="openOutWindow()" title="إخراج الصورة النهائية إلى شاشة أخرى أو موزع شاشات" style="background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap">🖥️ OUT لموزع الشاشات</button><button id="manualUpdateBtn" onclick="window.open('mesho-update://check','_blank')" style="background:#0f766e;color:#fff;border:1px solid #5eead4;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap">🔄 تحديث البرنامج</button></div></div></div>
 <div class="main-stage">
 <div class="side-live-rec">
 <div class="pic-box live-box"><div class="pic-label">📡 بث<br>مباشر</div><div class="sep"></div><div class="pic-single"><button id="liveOneBtn" class="pic-btn-one is-off" onclick="toggleLive()"><span class="power-icon"></span></button><b id="liveOneLabel">OFF - مطفي</b><small>دوس تشغيل / إيقاف</small></div></div>
@@ -1188,9 +1249,9 @@ body { overflow-y:auto !important; }
 <div style="background:#052e16;border:1px solid #22c55e;border-radius:7px;padding:5px;margin-top:5px"><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:900"><span>🟢 حساسية شيل الأخضر - صورة واحدة</span><span id="toleranceVal" style="color:#22c55e">120</span></div><input type="range" min="40" max="200" value="120" id="toleranceSlider" oninput="updateTolerance(this.value)" style="width:100%;accent-color:#22c55e"></div></div></div>
 <div class="program-stack"><div class="stage-box program" id="liveBox"><div class="tag">PROGRAM</div><div class="liveDot" id="liveBadge">● LIVE</div><div class="holder" id="liveHolder"><img class="baseImg" id="liveBaseImg" crossorigin="anonymous" src=""><img id="transitionImageLayer" crossorigin="anonymous" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:9;transition:none"><video id="transitionVideoLayer" autoplay muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:9;transition:none"></video><video id="liveCameraLayer" autoplay muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none;z-index:7"></video><div id="dualCameraLayer" style="position:absolute;inset:0;display:none;z-index:8;background:#000;grid-template-columns:1fr 1fr;gap:3px"><div class="dual-live-cell"><video id="dualLiveVideoA" autoplay muted playsinline></video><img id="dualLiveImageA" alt="الكاميرا الأولى"><span id="dualLiveLabelA">كاميرا 2</span></div><div class="dual-live-cell"><video id="dualLiveVideoB" autoplay muted playsinline></video><img id="dualLiveImageB" alt="الكاميرا الثانية"><span id="dualLiveLabelB">كاميرا 3</span></div></div><div id="chromaLayerBox"></div><div id="logoLayerBox"></div><div id="tickerLayerBox"></div></div><div class="name" id="liveName">كاميرا 1 - كروما</div></div>
 <div class="camera-control-layout">
-<div class="camera-utility"><div class="tbar-box"><b>🎛️ T-BAR</b><div class="tbar-track" id="tbarTrack"><div class="tbar-progress" id="tbarProgress" style="height:0%"></div><div class="tbar-handle" id="tbarHandle"><span></span><span></span><span></span><span></span></div></div><div class="tbar-pct" id="tbarPct">0%</div><div id="tbarEffectLabel" class="tbar-effect-label">✂️ قص<small>صورة واحدة</small></div><div class="tbar-hint">اسحب لتحت<br>أو تلقائي</div><button onclick="tbarAuto()" style="width:100%;padding:5px;border:none;border-radius:5px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;font-size:9px">▶️ تلقائي</button></div><div class="key-utility"><div class="key-lamp" id="keyLamp"></div><button id="keyBtn" onclick="toggleKey()" class="key-small">KEY<br>كروما</button></div></div>
+<div class="camera-utility"><div class="tbar-box"><b>🎛️ T-BAR</b><div class="tbar-track" id="tbarTrack"><div class="tbar-progress" id="tbarProgress" style="height:0%"></div><div class="tbar-handle" id="tbarHandle"><span></span><span></span><span></span><span></span></div></div><div class="tbar-pct" id="tbarPct">0%</div><div id="tbarEffectLabel" class="tbar-effect-label">انتقال مباشر<small>صورة واحدة</small></div><div class="tbar-hint">اسحب لتحت<br>أو تلقائي</div><button onclick="tbarAuto()" style="width:100%;padding:5px;border:none;border-radius:5px;background:#2563eb;color:#fff;font-weight:900;cursor:pointer;font-size:9px">▶️ تلقائي</button></div><div class="key-utility"><div class="key-lamp" id="keyLamp"></div><button id="keyBtn" onclick="toggleKey()" class="key-small">KEY<br>كروما</button></div></div>
 <div class="cams" id="camsWrap"></div></div></div>
-<div class="audio-effects-layout"><div class="effect-side" id="effectBtns"><button data-effect="cut" class="on" onclick="chooseEffect('cut',this)">✂️ قص</button><button data-effect="mix" onclick="chooseEffect('mix',this)">🔀 MIX</button><button data-effect="wipe" onclick="chooseEffect('wipe',this)">🧹 WIPE</button><button data-effect="fade" onclick="chooseEffect('fade',this)">🌫️ تلاشي</button><button data-effect="zoom" onclick="chooseEffect('zoom',this)">🔍 زوم</button><button data-effect="curtain" onclick="chooseEffect('curtain',this)">🎭 ستارة</button><button data-effect="slide" onclick="chooseEffect('slide',this)">➡️ سلايد</button><button data-effect="flash" onclick="chooseEffect('flash',this)">⚡ فلاش</button><div class="speedBox"><label><span>⚡ سرعة الانتقال</span><span id="speedVal">0.7s</span></label><input type="range" min="10" max="200" value="70" id="speedSlider" oninput="updateSpeed(this.value)"></div><div class="dual-camera-controls"><b>🎥 كاميرتان معًا</b><div class="dual-camera-selects"><select id="dualCamASelect" aria-label="الكاميرا الأولى"><option value="2">كاميرا 2</option><option value="3">كاميرا 3</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select><select id="dualCamBSelect" aria-label="الكاميرا الثانية"><option value="3">كاميرا 3</option><option value="2">كاميرا 2</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select></div><button type="button" id="dualCameraBtn" onclick="toggleDualCamera()">▶ تشغيل كاميرتين</button></div><div style="font-size:7px;color:#22c55e;text-align:center;line-height:1.3">✅ صورة واحدة<br>افكت مرة واحدة</div></div><div class="audio-left"><h4 class="audio-heading-compact">INPUT</h4><div class="audio-meter"><div id="audioFill"></div></div><div class="pct"><span id="audioDb">-60</span> <span style="font-size:9px">مستوى الصوت</span></div><div class="audio-fader-box"><label for="audioGainSlider"><span>مستوى الإدخال</span><b id="audioGainValue">100%</b></label><div class="audio-step-controls"><button type="button" onclick="adjustAudioGain(-5)" aria-label="خفض الصوت">−</button><button type="button" onclick="adjustAudioGain(5)" aria-label="رفع الصوت">+</button></div><input id="audioGainSlider" type="range" min="0" max="200" step="5" value="100" oninput="setAudioGain(this.value)" title="رفع وخفض الصوت الداخل إلى الميكسر"><button type="button" onclick="setAudioGain(0)">MUTE</button></div><div style="font-size:9px;color:#94a3b8;font-weight:900">مدخل واحد مباشر</div><select id="audioSource"><option value="">الافتراضي - أي مدخل متاح</option></select><button type="button" id="micBtn" onclick="toggleMic()" aria-label="تشغيل أو إيقاف مدخل الصوت" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:34px;padding:8px 5px;border:2px solid #22c55e;border-radius:7px;background:#14532d;color:#fff;font-weight:900;font-size:11px;cursor:pointer">▶ تشغيل الصوت</button><button type="button" onclick="loadAudioInputs()" style="width:100%;padding:5px;border:1px solid #64748b;border-radius:7px;background:#1e3a8a;color:#fff;font-weight:900;cursor:pointer;font-size:9px">↻ تحديث المداخل</button></div></div>
+<div class="audio-effects-layout"><div class="effect-side" id="effectBtns"><button data-effect="mix" onclick="chooseEffect('mix',this)">🔀 MIX</button><button data-effect="wipe" onclick="chooseEffect('wipe',this)">🧹 WIPE</button><button data-effect="fade" onclick="chooseEffect('fade',this)">🌫️ تلاشي</button><button data-effect="curtain" onclick="chooseEffect('curtain',this)">🎭 ستارة</button><button data-effect="slide" onclick="chooseEffect('slide',this)">➡️ سلايد</button><div class="speedBox"><label><span>⚡ سرعة الانتقال</span><span id="speedVal">0.7s</span></label><input type="range" min="10" max="200" value="70" id="speedSlider" oninput="updateSpeed(this.value)"></div><div class="dual-camera-controls"><b>🎥 كاميرتان معًا</b><div class="dual-camera-selects"><select id="dualCamASelect" aria-label="الكاميرا الأولى"><option value="2">كاميرا 2</option><option value="3">كاميرا 3</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select><select id="dualCamBSelect" aria-label="الكاميرا الثانية"><option value="3">كاميرا 3</option><option value="2">كاميرا 2</option><option value="4">كاميرا 4</option><option value="5">كاميرا 5</option></select></div><button type="button" id="dualCameraBtn" onclick="toggleDualCamera()">▶ تشغيل كاميرتين</button></div><div style="font-size:7px;color:#22c55e;text-align:center;line-height:1.3">✅ صورة واحدة<br>افكت مرة واحدة</div></div><div class="audio-left"><h4 class="audio-heading-compact">INPUT</h4><div class="audio-meter"><div id="audioFill"></div></div><div class="pct"><span id="audioDb">-60</span> <span style="font-size:9px">مستوى الصوت</span></div><div class="audio-fader-box"><label for="audioGainSlider"><span>مستوى الإدخال</span><b id="audioGainValue">100%</b></label><div class="audio-step-controls"><button type="button" onclick="adjustAudioGain(-5)" aria-label="خفض الصوت">−</button><button type="button" onclick="adjustAudioGain(5)" aria-label="رفع الصوت">+</button></div><input id="audioGainSlider" type="range" min="0" max="200" step="5" value="100" oninput="setAudioGain(this.value)" title="رفع وخفض الصوت الداخل إلى الميكسر"><button type="button" onclick="setAudioGain(0)">MUTE</button></div><div style="font-size:9px;color:#94a3b8;font-weight:900">مدخل واحد مباشر</div><select id="audioSource"><option value="">الافتراضي - أي مدخل متاح</option></select><button type="button" id="micBtn" onclick="toggleMic()" aria-label="تشغيل أو إيقاف مدخل الصوت" style="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:34px;padding:8px 5px;border:2px solid #22c55e;border-radius:7px;background:#14532d;color:#fff;font-weight:900;font-size:11px;cursor:pointer">▶ تشغيل الصوت</button><button type="button" onclick="loadAudioInputs()" style="width:100%;padding:5px;border:1px solid #64748b;border-radius:7px;background:#1e3a8a;color:#fff;font-weight:900;cursor:pointer;font-size:9px">↻ تحديث المداخل</button></div></div>
 </div>
 <div class="bottomControls">
 <div class="box youtube-direct-panel" id="youtubeDirectPanel" style="border-color:#ef4444;position:relative">
@@ -1210,7 +1271,7 @@ body { overflow-y:auto !important; }
 <button type="button" onclick="saveYouTubeStreamKey()" style="padding:8px 10px;border:1px solid #f87171;background:#7f1d1d;color:#fff;border-radius:6px;font-weight:900;white-space:nowrap">💾 حفظ</button>
 </div>
 <div id="youtubeKeyStatus" style="font-size:10px;color:#fbbf24;margin-top:5px">● لم يتم التحقق من مفتاح البث المحفوظ</div>
-<button class="btn btn-red" id="youtubeLiveBtn" type="button" onclick="toggleYouTubeLive()" style="margin-top:7px">🔴 بدء البث المباشر إلى YouTube</button>
+<button class="btn btn-red" id="youtubeLiveBtn" type="button" onclick="toggleYouTubeLive()" style="margin-top:7px;display:none">🔴 بدء البث المباشر إلى YouTube</button>
 <div id="youtubeLiveStatus" style="font-size:10px;color:#fca5a5;margin-top:5px">● بث YouTube متوقف</div>
 </div>
 <div class="box obs-protected" style="border-color:#e11d48"><h3>📡 إعدادات البث - OBS <button class="obs-lock-head" type="button" onclick="lockObsSection()">🔒 قفل القسم</button></h3>
@@ -1220,16 +1281,46 @@ body { overflow-y:auto !important; }
 <input id="obsHost" type="text" value="ws://127.0.0.1:4455" placeholder="عنوان WebSocket" style="margin-top:2px">
 <input id="obsPassword" type="password" placeholder="كلمة مرور OBS WebSocket" style="margin-top:5px">
 <div style="display:flex;gap:5px;margin-top:5px"><button onclick="toggleObsPassword()" style="flex:1;padding:7px;border:1px solid #444;background:#222;color:#fff;border-radius:6px;font-weight:900">👁️ إظهار</button><button onclick="saveObsPassword()" style="flex:1;padding:7px;border:1px solid #eab308;background:#713f12;color:#fff;border-radius:6px;font-weight:900">💾 حفظ</button><button onclick="connectOBS()" style="flex:1;padding:7px;border:1px solid #22c55e;background:#14532d;color:#fff;border-radius:6px;font-weight:900">اتصال بـ OBS</button></div>
-<div id="obsConnStatus" style="font-size:10px;color:#fbbf24;margin-top:5px">● غير متصل بـ OBS</div>
+<div id="obsConnStatus" style="font-size:10px;color:#fbbf24;margin-top:5px">● غير متصل بـ OBS</div><label for="broadcastProvider" style="display:block;font-size:11px;color:#cbd5e1;margin-top:8px">مسار البث من زر بدء البث الرئيسي</label><select id="broadcastProvider" style="width:100%;margin-top:4px;background:#111;color:#fff;border:1px solid #555;border-radius:6px;padding:7px"><option value="auto">تلقائي: YouTube أولاً ثم OBS</option><option value="youtube">YouTube فقط</option><option value="obs">OBS فقط (بديل)</option></select>
 </div><div class="lampBig" id="lampLiveBig"><span class="dot"></span><span id="lampLiveBigText" style="font-size:11px;font-weight:900">🔴 لمبة البث - مطفية</span></div>
-<div style="font-size:11px;color:#93c5fd;margin-top:7px;line-height:1.7">يتم إرسال أوامر بدء وإيقاف البث إلى OBS مباشرة. إعدادات منصة البث ومفتاح يوتيوب تكون داخل OBS فقط.</div><button class="obs-out-btn" type="button" onclick="openOutWindow()">🖥️ فتح مخرج OUT - الصورة النهائية إلى OBS</button><div style="font-size:9px;color:#7dd3fc;line-height:1.6;margin-top:4px">افتح نافذة OUT ثم أضفها في OBS من Window Capture لالتقاط الصورة النهائية.</div><button class="btn btn-red" id="goLiveBtn" onclick="toggleLive()">🔴 بدء البث من OBS</button><p id="liveStatus" style="font-size:11px;color:#22c55e;margin-top:5px;display:none">● الحالة نشطة - 1920×1080</p></div>
+<div style="font-size:11px;color:#93c5fd;margin-top:7px;line-height:1.7">يتم إرسال أوامر بدء وإيقاف البث إلى OBS مباشرة. إعدادات منصة البث ومفتاح يوتيوب تكون داخل OBS فقط.</div><button class="obs-out-btn" type="button" onclick="openOutWindow()">🖥️ فتح مخرج OUT - الصورة النهائية إلى OBS</button><div style="font-size:9px;color:#7dd3fc;line-height:1.6;margin-top:4px">افتح نافذة OUT ثم أضفها في OBS من Window Capture لالتقاط الصورة النهائية.</div><button class="btn btn-red" id="goLiveBtn" onclick="toggleLive()" style="display:none">🔴 بدء البث من OBS</button><p id="liveStatus" style="font-size:11px;color:#22c55e;margin-top:5px;display:none">● الحالة نشطة - 1920×1080</p></div>
 <div class="box" style="border-color:#f97316"><h3 style="color:#f97316">⏺️ تسجيل - 1080p - MP4</h3><div class="lampBig" id="lampRecBig"><span class="dot"></span><span id="lampRecBigText" style="font-size:11px;font-weight:900">🟢 لمبة التسجيل - مطفية</span></div><div style="display:flex;gap:5px;margin-top:5px"><input type="text" id="recSavePath" placeholder="مكان حفظ الفيديو" readonly style="flex:1;background:#111;color:#aaa"><button onclick="chooseRecSave()" style="padding:8px;border-radius:7px;border:1px solid #444;background:#222;color:#fff;cursor:pointer;font-size:10px;font-weight:900">📁 اختر مكان</button></div><div style="display:flex;gap:5px;margin-top:5px"><select id="recFormat" style="flex:1"><option value="mp4">MP4</option><option value="webm">WebM</option></select><select id="recQuality" style="flex:1"><option value="12000000">12 Mbps</option><option value="8000000">8 Mbps</option><option value="4000000">4 Mbps</option></select></div><button class="btn btn-orange" id="recBtn" onclick="toggleRec()">⏺️ بدء التسجيل</button><p id="recStatus" style="font-size:11px;color:#f97316;margin-top:5px;display:none">● جاري التسجيل - <span id="recTime">00:00</span> - <span id="recPathShow"></span></p><button onclick="downloadRec()" style="width:100%;padding:7px;margin-top:5px;border:1px solid #f97316;background:#2a1605;color:#fff;border-radius:7px;cursor:pointer;font-weight:900;font-size:11px">⬇️ تحميل آخر تسجيل</button></div>
-<div class="box" style="border-color:#a855f7"><h3 style="color:#c084fc">🖼️ اللوجو - يظهر في اللايف</h3><div id="logoPreview" style="width:100%;height:56px;background:#020617;border:1px dashed #a855f7;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="color:#777;font-size:11px">مفيش لوجو</span></div><button onclick="document.getElementById('logoInput').click()" style="width:100%;padding:8px;margin-top:5px;border:none;border-radius:7px;background:#a855f7;color:#fff;font-weight:900;cursor:pointer">🖼️ حط لوجو</button><div style="display:flex;gap:5px;margin-top:5px"><button id="logoShowBtn" onclick="toggleLogo()" style="flex:1;padding:7px;border:none;border-radius:5px;background:#22c55e;color:#000;font-weight:900;cursor:pointer;font-size:11px">👁️ إظهار</button><button onclick="removeLogo()" style="flex:1;padding:7px;border:1px solid #444;background:#222;color:#fff;border-radius:5px;font-weight:900;cursor:pointer;font-size:11px">🗑️ حذف</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px"><div class="controlBox"><label><span>حجم</span><span id="logoSizeVal">12%</span></label><input type="range" min="5" max="30" value="12" id="logoSizeSlider" oninput="updateLogoSize(this.value)"></div><div class="controlBox"><label><span>يمين</span><span id="logoXVal">85</span></label><input type="range" min="0" max="90" value="85" id="logoXSlider" oninput="updateLogoX(this.value)"></div><div class="controlBox"><label><span>فوق</span><span id="logoYVal">5</span></label><input type="range" min="0" max="85" value="5" id="logoYSlider" oninput="updateLogoY(this.value)"></div></div><button id="saveLogoBtn" onclick="saveLogoSettings()" style="width:100%;padding:8px;margin-top:7px;border:1px solid #c084fc;border-radius:7px;background:#581c87;color:#fff;font-weight:900;cursor:pointer">💾 حفظ اللوجو وإعداداته</button></div>
+<div class="box" style="border-color:#a855f7"><h3 style="color:#c084fc">🖼️ اللوجو 1 - يظهر في اللايف</h3><div id="logoPreview" style="width:100%;height:56px;background:#020617;border:1px dashed #a855f7;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="color:#777;font-size:11px">مفيش لوجو</span></div><button onclick="document.getElementById('logoInput').click()" style="width:100%;padding:8px;margin-top:5px;border:none;border-radius:7px;background:#a855f7;color:#fff;font-weight:900;cursor:pointer">🖼️ حط لوجو</button><div style="display:flex;gap:5px;margin-top:5px"><button id="logoShowBtn" onclick="toggleLogo()" style="flex:1;padding:7px;border:none;border-radius:5px;background:#22c55e;color:#000;font-weight:900;cursor:pointer;font-size:11px">👁️ إظهار</button><button onclick="removeLogo()" style="flex:1;padding:7px;border:1px solid #444;background:#222;color:#fff;border-radius:5px;font-weight:900;cursor:pointer;font-size:11px">🗑️ حذف</button></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:6px"><div class="controlBox"><label><span>حجم</span><span id="logoSizeVal">12%</span></label><input type="range" min="5" max="30" value="12" id="logoSizeSlider" oninput="updateLogoSize(this.value)"></div><div class="controlBox"><label><span>يمين</span><span id="logoXVal">85</span></label><input type="range" min="0" max="90" value="85" id="logoXSlider" oninput="updateLogoX(this.value)"></div><div class="controlBox"><label><span>فوق</span><span id="logoYVal">5</span></label><input type="range" min="0" max="85" value="5" id="logoYSlider" oninput="updateLogoY(this.value)"></div></div><button id="saveLogoBtn" onclick="saveLogoSettings()" style="width:100%;padding:8px;margin-top:7px;border:1px solid #c084fc;border-radius:7px;background:#581c87;color:#fff;font-weight:900;cursor:pointer">💾 حفظ اللوجو وإعداداته</button><div class="logo2-subsection" style="border-top:1px solid #52647a;margin-top:10px;padding-top:8px"><h3 style="color:#38bdf8">🖼️ اللوجو 2</h3><div id="logo2Preview" style="width:100%;height:52px;background:#020617;border:1px dashed #0ea5e9;border-radius:7px;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="color:#777;font-size:11px">مفيش لوجو ثاني</span></div><button onclick="document.getElementById('logo2Input').click()" style="width:100%;padding:7px;margin-top:5px;background:#0369a1;color:#fff;border:0;border-radius:6px;font-weight:900">اختيار اللوجو الثاني</button><div style="display:flex;gap:5px;margin-top:5px"><button id="logo2ShowBtn" onclick="toggleLogo2()" style="flex:1;padding:6px;background:#22c55e;color:#000;border:0;border-radius:5px">إظهار / إخفاء</button><button onclick="removeLogo2()" style="flex:1;padding:6px;background:#222;color:#fff;border:1px solid #555;border-radius:5px">حذف</button></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px"><label>الحجم <input id="logo2Size" type="range" min="3" max="30" value="10" oninput="updateLogo2()"></label><label>يمين <input id="logo2X" type="range" min="0" max="95" value="5" oninput="updateLogo2()"></label><label>فوق <input id="logo2Y" type="range" min="0" max="90" value="5" oninput="updateLogo2()"></label></div><button onclick="saveLogo2()" style="width:100%;padding:7px;margin-top:6px;background:#075985;color:#fff;border:1px solid #38bdf8;border-radius:6px;font-weight:900">حفظ إعدادات اللوجو الثاني</button></div></div>
+
 </div>
 <div class="tickerControls"><h3>📰 شريط متحرك - Ticker - <span id="tickerStateLabel" style="color:#fff">مخفي - OFF</span> - <span id="tickerDirLabel" style="color:#facc15">من اليمين للشمال</span></h3><input type="text" id="tickerText" value="السلام للشاروبيم ، السلام للسارافيم - وكل أيام حياتنا بكل سلام - إيبارشية أسوان" oninput="updateTicker()"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px"><div class="controlBox"><label><span>سرعة الشريط</span><span id="tickerSpeedVal">بطيء - 35s</span></label><input type="range" min="1" max="10" value="3" id="tickerSpeedSlider" oninput="updateTickerSpeed(this.value)"></div><div class="controlBox"><label><span>حجم الخط</span><span id="tickerSizeVal">16px</span></label><input type="range" min="12" max="30" value="16" id="tickerSizeSlider" oninput="updateTickerSize(this.value)"></div><div class="controlBox"><label><span>فوق / تحت</span><span id="tickerYVal">تحت</span></label><input type="range" min="0" max="100" value="88" id="tickerYSlider" oninput="updateTickerY(this.value)"></div><div class="controlBox"><label><span>لون الكلام</span><span> </span></label><select id="tickerColor" onchange="updateTicker()"><option value="#ffffff">أبيض</option><option value="#facc15">أصفر</option><option value="#22c55e">أخضر</option><option value="#ff0000">أحمر</option></select></div></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerDirRTLBtn" class="ticker-dir-btn active-rtl" onclick="setTickerDir('rtl')">➡️ من اليمين للشمال</button><button id="tickerDirLTRBtn" class="ticker-dir-btn" onclick="setTickerDir('ltr')">⬅️ من الشمال لليمين</button></div><div style="display:flex;gap:5px;margin-top:6px"><button id="tickerShowBtn" onclick="toggleTicker()" style="flex:1;padding:8px;border:none;border-radius:7px;background:#22c55e;color:#000;font-weight:900;cursor:pointer">▶️ تشغيل الشريط - ON</button><button onclick="setTickerPos('top')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬆️ فوق</button><button onclick="setTickerPos('bottom')" style="flex:1;padding:8px;border:1px solid #444;background:#222;color:#fff;border-radius:7px;font-weight:900;cursor:pointer">⬇️ تحت</button></div><button id="saveTickerBtn" onclick="saveTickerSettings()" style="width:100%;padding:8px;margin-top:7px;border:1px solid #facc15;border-radius:7px;background:#713f12;color:#fff;font-weight:900;cursor:pointer">💾 حفظ إعدادات الشريط المتحرك</button></div>
 <div class="footer">لتشغيل الكاميرا: استخدم Chrome واسمح بإذن الكاميرا، ويفضل فتح الملف عبر localhost أو https. <br>MESHO LIVE MIXER - زر واحد بلمبة - 1920×1080</div>
 <canvas id="outputCanvas" width="1920" height="1080" style="display:none"></canvas>
 <script>
+
+
+// MESHO named project save/load: stores the mixer configuration in a portable JSON file.
+function meshoProjectSnapshot(){
+ var keys=['camData','liveCam','previewCam','chosenEffect','effectOverride','keyOn','tolerance','chromaX','chromaY','chromaSize','audioGainPercent','performanceProfile'];
+ var data={format:'MESHO_PROJECT',version:1,savedAt:new Date().toISOString(),values:{}};
+ keys.forEach(function(k){try{if(typeof window[k]!=='undefined')data.values[k]=window[k];}catch(e){}});
+ // Keep only serializable camera metadata; live MediaStreams cannot be stored in a project.
+ if(Array.isArray(data.values.camData))data.values.camData=data.values.camData.map(function(c){var o={};Object.keys(c||{}).forEach(function(k){if(k!=='stream'&&k!=='video'&&k!=='pptSlides')try{JSON.stringify(c[k]);o[k]=c[k];}catch(e){}});return o;});
+ return data;
+}
+function meshoDownloadProject(data,name){
+ var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name||'MESHO-project.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);
+}
+async function saveMeshoProjectAs(){
+ var name=await mixerPrompt('اسم المشروع','MESHO-project');if(name===null)return;
+ name=name.trim().replace(/[\\/:*?"<>|]/g,'-')||'MESHO-project';
+ meshoDownloadProject(meshoProjectSnapshot(),name.toLowerCase().endsWith('.json')?name:name+'.json');
+}
+function openMeshoProject(){
+ var picker=document.createElement('input');picker.type='file';picker.accept='.json,application/json';
+ picker.onchange=function(){var file=picker.files&&picker.files[0];if(!file)return;var reader=new FileReader();
+ reader.onload=function(){try{var p=JSON.parse(reader.result);if(!p||p.format!=='MESHO_PROJECT'||!p.values)throw new Error('ملف مشروع MESHO غير صالح');
+ Object.keys(p.values).forEach(function(k){try{window[k]=p.values[k];}catch(e){}});
+ if(typeof renderCams==='function')renderCams();if(typeof updatePreview==='function')updatePreview();if(typeof drawOutput==='function')drawOutput();
+ alert('تم فتح المشروع المحفوظ. أعد اختيار مصادر الكاميرات والملفات التي تحتاج إعادة ربط.');}catch(e){alert('تعذر فتح المشروع: '+e.message);}};
+ reader.readAsText(file);};picker.click();
+}
 
 // Electron-compatible input dialog (window.prompt is unsupported in Electron).
 function mixerPrompt(message, defaultValue){
@@ -1250,18 +1341,20 @@ function mixerPrompt(message, defaultValue){
  });
 }
 // تم إلغاء كلمة مرور فتح الميكسر؛ يفتح البرنامج مباشرة.
-function syncOneButtons(){var lb=document.getElementById('liveOneBtn');var ll=document.getElementById('liveOneLabel');if(lb){var on=typeof isLive!=='undefined'&&isLive;lb.classList.toggle('is-on',on);lb.classList.toggle('is-off',!on);}if(ll){ll.innerText=(typeof isLive!=='undefined'&&isLive)?'ON - شغال':'OFF - مطفي';ll.style.color=(typeof isLive!=='undefined'&&isLive)?'#22c55e':'#ff6b81';}var rb=document.getElementById('recOneBtn');var rl=document.getElementById('recOneLabel');if(rb){var ron=typeof isRec!=='undefined'&&isRec;rb.classList.toggle('is-on',ron);rb.classList.toggle('is-off',!ron);}if(rl){rl.innerText=(typeof isRec!=='undefined'&&isRec)?'ON - شغال':'OFF - مطفي';rl.style.color=(typeof isRec!=='undefined'&&isRec)?'#22c55e':'#ff6b81';}}
+function syncOneButtons(){var lb=document.getElementById('liveOneBtn');var ll=document.getElementById('liveOneLabel');var on=(typeof isLive!=='undefined'&&isLive)||(typeof isYouTubeLive!=='undefined'&&isYouTubeLive);if(lb){lb.classList.toggle('is-on',on);lb.classList.toggle('is-off',!on);}if(ll){ll.innerText=on?(typeof isYouTubeLive!=='undefined'&&isYouTubeLive?'ON AIR - YouTube':'ON - شغال'):'OFF - مطفي';ll.style.color=on?'#22c55e':'#ff6b81';}var rb=document.getElementById('recOneBtn');var rl=document.getElementById('recOneLabel');if(rb){var ron=typeof isRec!=='undefined'&&isRec;rb.classList.toggle('is-on',ron);rb.classList.toggle('is-off',!ron);}if(rl){rl.innerText=(typeof isRec!=='undefined'&&isRec)?'ON - شغال':'OFF - مطفي';rl.style.color=(typeof isRec!=='undefined'&&isRec)?'#22c55e':'#ff6b81';}}
 function syncTopButtons(){var tl=document.getElementById('goLiveBtn');if(tl){tl.innerText=(typeof isLive!=='undefined'&&isLive)?'⏹️ إيقاف البث':'🔴 بدء البث من OBS';}var tr=document.getElementById('recBtn');if(tr){tr.innerText=(typeof isRec!=='undefined'&&isRec)?'⏹️ إيقاف التسجيل':'⏺️ بدء التسجيل';}syncOneButtons();}
 function updateLamps(){var lb=document.getElementById('lampLiveBig');if(lb){var liveOn2=typeof isLive!=='undefined'&&isLive;lb.classList.toggle('on-live',liveOn2);document.getElementById('lampLiveBigText').innerText=liveOn2?'🔴 لمبة البث - شغالة - أنت على الهوا':'🔴 لمبة البث - مطفية';}var rb=document.getElementById('lampRecBig');if(rb){var recOn2=typeof isRec!=='undefined'&&isRec;rb.classList.toggle('on-rec',recOn2);document.getElementById('lampRecBigText').innerText=recOn2?'🟢 لمبة التسجيل - شغالة':'🟢 لمبة التسجيل - مطفية';}syncTopButtons();}
 function makePlaceholder(t,b1,b2){var c=document.createElement('canvas');c.width=1920;c.height=1080;var x=c.getContext('2d');var g=x.createLinearGradient(0,0,1920,1080);g.addColorStop(0,b1);g.addColorStop(1,b2);x.fillStyle=g;x.fillRect(0,0,1920,1080);x.fillStyle='rgba(255,255,255,0.9)';x.font='900 90px Tahoma';x.textAlign='center';x.fillText(t,960,520);x.font='900 44px Tahoma';x.fillStyle='rgba(255,255,255,0.7)';x.fillText('MESHO LIVE MIXER',960,600);return c.toDataURL('image/png');}
 function drawFull(ctx,img,W,H){var iw=img.videoWidth||img.naturalWidth||img.width||W;var ih=img.videoHeight||img.naturalHeight||img.height||H;if(!iw||!ih)return;var s=Math.min(W/iw,H/ih);ctx.drawImage(img,(W-iw*s)/2,(H-ih*s)/2,iw*s,ih*s);}
 var outputCanvas=null,outputCtx=null,outputLoopStarted=false,tickerX=0,tickerLastFrame=0,tickerLastText='',dualCameraActive=false,dualCamA=2,dualCamB=3,dualImageCache={};
+var logo2Url='',logo2Show=false,logo2Size=10,logo2X=5,logo2Y=5;
 var performanceMode='auto',performanceProfile={width:1920,height:1080,fps:30,bitrate:12000000,label:'احترافي'};var lastOutputFrame=0;
 function detectPerformanceProfile(){var cores=navigator.hardwareConcurrency||8,mem=navigator.deviceMemory||8;if(cores<=4||mem<=4)return {width:960,height:540,fps:20,bitrate:3500000,label:'اقتصادي'};if(cores<=8||mem<=8)return {width:1280,height:720,fps:25,bitrate:6500000,label:'متوازن'};return {width:1920,height:1080,fps:30,bitrate:12000000,label:'احترافي'};}
 function setPerformanceMode(mode){performanceMode=['auto','economy','balanced','pro'].includes(mode)?mode:'auto';var profiles={economy:{width:960,height:540,fps:20,bitrate:3500000,label:'اقتصادي'},balanced:{width:1280,height:720,fps:25,bitrate:6500000,label:'متوازن'},pro:{width:1920,height:1080,fps:30,bitrate:12000000,label:'احترافي'}};performanceProfile=performanceMode==='auto'?detectPerformanceProfile():profiles[performanceMode];var c=getOutputCanvas();if(c.width!==performanceProfile.width||c.height!==performanceProfile.height){c.width=performanceProfile.width;c.height=performanceProfile.height;outputCtx=c.getContext('2d');}var status=document.getElementById('performanceStatus');if(status)status.textContent='الوضع: '+(performanceMode==='auto'?'تلقائي - ':'')+performanceProfile.label+' | '+performanceProfile.width+'×'+performanceProfile.height+' | '+performanceProfile.fps+' FPS';var q=document.getElementById('recQuality');if(q&&!isRec){var val=String(performanceProfile.bitrate);if(Array.from(q.options).some(o=>o.value===val))q.value=val;else if(performanceProfile.bitrate<=4000000)q.value='4000000';else if(performanceProfile.bitrate<=8000000)q.value='8000000';else q.value='12000000';}}
 function getOutputCanvas(){if(!outputCanvas){outputCanvas=document.getElementById('outputCanvas');outputCtx=outputCanvas.getContext('2d');}return outputCanvas;}
 var obsBrowserPushBusy=false,obsBrowserLastPush=0,obsBrowserPushToken=0;
 function pushFrameToObsBrowser(){
+ if(!window.meshoLicense)return; // The local OBS endpoint exists only in the Electron desktop app.
  var now=performance.now();
  if(obsBrowserPushBusy||now-obsBrowserLastPush<33)return;
  obsBrowserPushBusy=true;obsBrowserLastPush=now;
@@ -1299,7 +1392,8 @@ function drawOutput(){
  if(cameraTransition&&cameraTransition.progress>=0){var el=cameraTransition.element,p=Math.max(0,Math.min(1,cameraTransition.progress||0));if(el&&((el.tagName==='VIDEO'&&el.readyState>=2)||(el.tagName==='IMG'&&el.complete&&el.naturalWidth)||(el.tagName==='CANVAS'&&el.width&&el.height))){try{outputCtx.save();if(cameraTransition.effect==='fade'||cameraTransition.effect==='mix'){outputCtx.globalAlpha=p;}else if(cameraTransition.effect==='wipe'){outputCtx.beginPath();outputCtx.rect(0,0,W*p,H);outputCtx.clip();}else if(cameraTransition.effect==='zoom'){var z=1.6-p*0.6;outputCtx.translate(W/2,H/2);outputCtx.scale(z,z);outputCtx.translate(-W/2,-H/2);}else if(cameraTransition.effect==='slide'){outputCtx.translate((1-p)*W,0);}else if(cameraTransition.effect==='curtain'){outputCtx.beginPath();outputCtx.rect(W*(0.5-p*0.5),0,W*p,H);outputCtx.clip();}else if(cameraTransition.effect==='flash'){outputCtx.globalAlpha=p;outputCtx.filter='brightness('+(1+(1-p)*2)+')';}drawFull(outputCtx,el,W,H);outputCtx.restore();}catch(e){try{outputCtx.restore();}catch(_){}}}}
  var chroma=document.getElementById('chromaCanvas');if(chroma&&keyOn){try{outputCtx.save();outputCtx.translate(W/2+(chromaX/100)*W,H/2+(chromaY/100)*H);outputCtx.scale(chromaSize/100,chromaSize/100);outputCtx.translate(-W/2,-H/2);outputCtx.drawImage(chroma,0,0,W,H);outputCtx.restore();}catch(e){}}
  if(logoUrl&&logoShow){try{var li=document.getElementById('logoLayerBox')?.querySelector('img');if(li&&li.complete&&li.naturalWidth)outputCtx.drawImage(li,W*logoX/100,H*logoY/100,W*logoSize/100,W*logoSize/100);}catch(e){}}
- if(tickerShow){var txt=document.getElementById('tickerText').value||'';var bg=tickerBg,bgCss='rgba(0,0,0,0.85)';if(bg==='red')bgCss='#c00000';if(bg==='green')bgCss='#00b050';if(bg==='transparent')bgCss='rgba(0,0,0,0)';var y=H*tickerY/100,h=tickerSize+18,fs=Math.max(28,tickerSize*2);outputCtx.fillStyle=bgCss;outputCtx.fillRect(0,y,W,h+22);outputCtx.font='900 '+fs+'px Tahoma';outputCtx.fillStyle=document.getElementById('tickerColor').value||tickerColor||'#fff';outputCtx.textBaseline='middle';var full=txt+'   •   ',tw=Math.max(1,outputCtx.measureText(full).width),nowTick=performance.now(),dt=tickerLastFrame?Math.min(.1,Math.max(0,(nowTick-tickerLastFrame)/1000)):0;tickerLastFrame=nowTick;var pxPerSec=70+(tickerSpeedLevel*32);if(tickerLastText!==full){tickerLastText=full;tickerX=tickerDir==='rtl'?W:-tw;}if(tickerDir==='rtl'){tickerX-=pxPerSec*dt;if(tickerX < -tw-8)tickerX=W;outputCtx.fillText(full,tickerX,y+(h+22)/2);}else{tickerX+=pxPerSec*dt;if(tickerX>W+8)tickerX=-tw;outputCtx.fillText(full,tickerX,y+(h+22)/2);}}else{tickerLastFrame=0;}
+ if(logo2Url&&logo2Show){try{var l2=document.getElementById('logo2Image');if(l2&&l2.complete&&l2.naturalWidth){var w2=W*logo2Size/100,h2=w2*(l2.naturalHeight/l2.naturalWidth);outputCtx.drawImage(l2,W*logo2X/100,H*logo2Y/100,w2,h2);}}catch(e){}}
+ if(tickerShow){var txt=document.getElementById('tickerText').value||'';var bg=tickerBg,bgCss='rgba(0,0,0,0.85)';if(bg==='red')bgCss='#c00000';if(bg==='green')bgCss='#00b050';if(bg==='transparent')bgCss='rgba(0,0,0,0)';var y=H*tickerY/100,h=tickerSize+18,fs=Math.max(28,tickerSize*2);outputCtx.fillStyle=bgCss;outputCtx.fillRect(0,y,W,h+22);outputCtx.font='900 '+fs+'px Tahoma';outputCtx.fillStyle=document.getElementById('tickerColor').value||tickerColor||'#fff';outputCtx.textBaseline='middle';var full=txt+'   •   ',tw=Math.max(1,outputCtx.measureText(full).width),nowTick=performance.now(),dt=tickerLastFrame?Math.min(.05,Math.max(0,(nowTick-tickerLastFrame)/1000)):0;tickerLastFrame=nowTick;var pxPerSec=70+(tickerSpeedLevel*32),gap=Math.max(36,fs*1.5),stepW=tw+gap;if(tickerLastText!==full){tickerLastText=full;tickerX=tickerDir==='rtl'?W:-stepW;}if(tickerDir==='rtl'){tickerX-=pxPerSec*dt;while(tickerX<=-stepW)tickerX+=stepW;outputCtx.fillText(full,tickerX,y+(h+22)/2);outputCtx.fillText(full,tickerX+stepW,y+(h+22)/2);}else{tickerX+=pxPerSec*dt;while(tickerX>=stepW)tickerX-=stepW;outputCtx.fillText(full,tickerX,y+(h+22)/2);outputCtx.fillText(full,tickerX-stepW,y+(h+22)/2);}}else{tickerLastFrame=0;}
 pushFrameToObsBrowser();
 }
 function startOutputLoop(){if(outputLoopStarted)return;outputLoopStarted=true;(function loop(now){requestAnimationFrame(loop);var fps=(performanceProfile&&performanceProfile.fps)||30;if(now-lastOutputFrame<1000/fps)return;lastOutputFrame=now;drawOutput();})();}
@@ -1310,7 +1404,8 @@ function getExtFromMime(m){if(m.includes('mp4'))return '.mp4';return '.webm';}
 var camData=[{id:1,name:'كاميرا 1 - كروما',images:[''],idx:0,type:'chroma',pptName:'',pptTotal:0,pptIdx:0,pptSlides:[]},{id:2,name:'كاميرا 2',images:[],idx:0,type:'img'},{id:3,name:'كاميرا 3',images:[],idx:0,type:'img'},{id:4,name:'كاميرا 4',images:[],idx:0,type:'img'},{id:5,name:'كاميرا 5',images:[],idx:0,type:'img'},{id:6,name:'كاميرا 6 - كروما',images:[''],idx:0,type:'chroma',pptName:'',pptTotal:0,pptIdx:0,pptSlides:[]}];
 camData[1].images=[makePlaceholder('كاميرا 2','#1e3a8a','#0ea5e9')];camData[2].images=[makePlaceholder('كاميرا 3','#7c2d12','#f97316')];camData[3].images=[makePlaceholder('كاميرا 4','#14532d','#22c55e')];camData[4].images=[makePlaceholder('كاميرا 5','#4c1d95','#a855f7')];
 var cameraTransition=null;var transitionChromaCanvas=null;var effectOverride=null;var chosenEffect='cut';var previewCam=1;var liveCam=1;var perCamTarget=2;var keyOn=false;var effectSpeed=0.7;var chromaSize=100;var chromaX=0;var chromaY=0;var tolerance=120;var activeChromaCamId=1;var logoUrl='';var logoShow=false;var logoSize=12;var logoX=85;var logoY=5;var tickerSpeedLevel=3;var tickerDuration=35;var tickerSize=16;var tickerY=88;var tickerBg='black';var tickerColor='#ffffff';var tickerDir='rtl';
-var effectNames={cut:'✂️ قص',mix:'🔀 MIX',wipe:'🧹 WIPE',fade:'🌫️ تلاشي',zoom:'🔍 زوم',curtain:'🎭 ستارة',slide:'➡️ سلايد',flash:'⚡ فلاش'};
+var effectNames={cut:'انتقال مباشر',mix:'🔀 MIX',wipe:'🧹 WIPE',fade:'🌫️ تلاشي',curtain:'🎭 ستارة',slide:'➡️ سلايد'};
+function chooseEffect(effect,btn){if(!Object.prototype.hasOwnProperty.call(effectNames,effect))return false;chosenEffect=effect;document.querySelectorAll('#effectBtns button[data-effect]').forEach(function(b){b.classList.toggle('on',b.dataset.effect===effect);});updateTbarLabel();return true;}
 function calcTickerDuration(){tickerDuration=Math.round(66-tickerSpeedLevel*6);return tickerDuration;}
 var recHandle=null,recFileName='mixer-recording.mp4',liveHandle=null,currentRecExt='.mp4';
 async function chooseRecSave(){try{if(window.showSaveFilePicker){var want=document.getElementById('recFormat').value;var ext=want==='mp4'?'.mp4':'.webm';recHandle=await window.showSaveFilePicker({suggestedName:'mixer-1080p-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+ext,types:[{description:'فيديو',accept:want==='mp4'?{'video/mp4':['.mp4']}:{'video/webm':['.webm']}}]});recFileName=recHandle.name;document.getElementById('recSavePath').value=recFileName;alert('✅ اخترت مكان الحفظ: '+recFileName);}else{var n=await mixerPrompt('اكتب اسم الفيديو','mixer-1080p.mp4');if(n){recFileName=n;document.getElementById('recSavePath').value=n;}}}catch(e){}}
@@ -1368,7 +1463,7 @@ function wrapText(ctx,text,maxWidth){var words=text.split(' ');var lines=[];var 
 function buildSlideCanvas(slide,canvas,doKey){return new Promise(async(resolve)=>{try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;}catch(e){}var ctx=canvas.getContext('2d');var W=canvas.width,H=canvas.height;var SW=slide.slideW||9144000,SH=slide.slideH||5143500;var sx=W/SW,sy=H/SH;ctx.clearRect(0,0,W,H);ctx.fillStyle=slide.bgColor||'#00b050';ctx.fillRect(0,0,W,H);if(slide.shapes){slide.shapes.forEach(sh=>{if(!sh.hasFill)return;var x=sh.x*sx,y=sh.y*sy,w=sh.w*sx,h=sh.h*sy;if(w>W*0.95&&h>H*0.95)return;ctx.fillStyle=sh.fill||'#c00000';if(sh.isLine){ctx.fillRect(x,y,w,Math.max(4,h));}else{var pad=6;if(sh.round){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y-pad,w,h+pad*2,12);else ctx.rect(x,y-pad,w,h+pad*2);ctx.fill();}else ctx.fillRect(x,y-pad,w,h+pad*2);}});}for(var i=0;i<(slide.pics||[]).length;i++){var p=slide.pics[i];try{var img=new Image();img.crossOrigin='anonymous';await new Promise((res)=>{img.onload=res;img.onerror=res;img.src=p.url;});if(img.naturalWidth){var x=p.x*sx,y=p.y*sy,w=p.w*sx,h=p.h*sy;if(w>W*0.9&&h>H*0.9)ctx.drawImage(img,0,0,W,H);else ctx.drawImage(img,x,y,w,h);}}catch(e){}}if(slide.texts){slide.texts.forEach(t=>{var boxX=t.x*sx,boxY=t.y*sy,boxW=t.w*sx,boxH=t.h*sy;if(boxW<=0||boxH<=0)return;var paragraphs=t.paragraphs&&t.paragraphs.length?t.paragraphs:[{align:t.align||'ctr',runs:[{text:t.text||'',size:t.size||28,color:t.color||'#ffffff',font:t.font||'Arial',bold:t.bold!==false,italic:false}]}];var totalLines=paragraphs.length;var lineGap=1.12;var baseSize=paragraphs.reduce((m,p)=>Math.max(m,...(p.runs||[]).map(r=>r.size||28)),18);var px=baseSize*(H/(SH/914400))/72;px=Math.max(12,Math.min(px,boxH/Math.max(1,totalLines)*1.05));var totalH=totalLines*px*lineGap;var y=boxY+(t.valign==='top'?0:t.valign==='bottom'?Math.max(0,boxH-totalH):Math.max(0,(boxH-totalH)/2));paragraphs.forEach(par=>{var runs=(par.runs||[]).filter(r=>r.text&&r.text.length);if(!runs.length){y+=px*lineGap;return;}var isRTL=par.rtl!==false;var align=par.align||t.align||'ctr';var prepared=runs.map(r=>{var fs=(r.size||baseSize)*(H/(SH/914400))/72;fs=Math.max(10,Math.min(fs,boxH));var family=((/[\u0600-\u06ff]/.test(r.text)?r.fontArabic:r.fontLatin)||r.font||'Arial').replace(/["']/g,'');ctx.font=(r.italic?'italic ':'')+(r.bold?'bold ':'')+fs+'px "'+family+'", Arial, sans-serif';return {r:r,fs:fs,family:family,width:ctx.measureText(r.text).width};});var totalW=prepared.reduce((a,b)=>a+b.width,0);var shrink=Math.min(1,boxW*0.98/Math.max(1,totalW));var maxFS=Math.max(10,Math.min(1,shrink));if(maxFS<1){prepared=prepared.map(o=>{o.fs=Math.max(10,o.fs*maxFS);ctx.font=(o.r.italic?'italic ':'')+(o.r.bold?'bold ':'')+o.fs+'px "'+(o.family||o.r.font||'Arial')+'", Arial, sans-serif';o.width=ctx.measureText(o.r.text).width;return o;});totalW=prepared.reduce((a,b)=>a+b.width,0);}var cursor=align==='l'?boxX+boxW-totalW:align==='r'?boxX+totalW:boxX+(boxW+totalW)/2;if(isRTL){cursor=align==='l'?boxX+totalW:align==='r'?boxX+boxW:boxX+(boxW+totalW)/2;prepared.forEach(o=>{ctx.font=(o.r.italic?'italic ':'')+(o.r.bold?'bold ':'')+o.fs+'px "'+(o.family||o.r.font||'Arial')+'", Arial, sans-serif';ctx.fillStyle=o.r.color||t.color||'#ffffff';ctx.textAlign='right';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText(o.r.text,cursor,y+px*0.55,boxW);if(o.r.underline){ctx.fillRect(cursor-o.width,y+px*.92,o.width,Math.max(1,px*.045));}cursor-=o.width;});}else{cursor=align==='r'?boxX+boxW-totalW:align==='ctr'?boxX+(boxW-totalW)/2:boxX;prepared.forEach(o=>{ctx.font=(o.r.italic?'italic ':'')+(o.r.bold?'bold ':'')+o.fs+'px "'+(o.family||o.r.font||'Arial')+'", Arial, sans-serif';ctx.fillStyle=o.r.color||t.color||'#ffffff';ctx.textAlign='left';ctx.textBaseline='middle';ctx.direction='ltr';ctx.fillText(o.r.text,cursor,y+px*0.55,boxW);if(o.r.underline){ctx.fillRect(cursor,y+px*.92,o.width,Math.max(1,px*.045));}cursor+=o.width;});}y+=px*lineGap;});});}if(doKey){var imageData=ctx.getImageData(0,0,W,H);var d=imageData.data;for(var i=0;i<d.length;i+=4){var r=d[i],g=d[i+1],b=d[i+2];if(g>70&&g>r+15&&g>b+15){var diff=g-Math.max(r,b);if(diff>tolerance*0.25)d[i+3]=0;else d[i+3]=Math.max(0,255-(diff*2));}}ctx.putImageData(imageData,0,0);}resolve();});}
 function isChromaCam(id){return id===1||id===6;}
 function getCamViewHTML(cam){if(!isChromaCam(cam.id)&&cam.stream)return '<video autoplay muted playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>';if(isChromaCam(cam.id)){if(cam.pptTotal>0){var s=cam.pptSlides[cam.pptIdx]||{};if(s.pics&&s.pics.length)return '<img src="'+s.pics[0].url+'">';return '<div style="width:100%;height:100%;background:#00b050;color:#fff;display:flex;align-items:center;justify-content:center">شريحة '+(cam.pptIdx+1)+'</div>';}return '<div style="width:100%;height:100%;background:#111;color:#aaa;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;line-height:1.7;font-size:12px">📊 مفيش بوربوينت<br>دوس حط بوربوينت كروما</div>';}return '<img src="'+cam.images[cam.idx]+'">';}
-function renderCams(){var wrap=document.getElementById('camsWrap');wrap.innerHTML='';camData.forEach(cam=>{var isChroma=isChromaCam(cam.id);var div=document.createElement('div');div.className='camCard'+(liveCam===cam.id?' active':'')+(previewCam===cam.id?' preview':'')+(isChroma?' chromaCard':'')+(isChroma&&keyOn?' keyActive':'');var controls='';if(isChroma){var pptNav='';if(cam.pptTotal>0){pptNav='<div class="pptNav"><div class="counter">📊 شريحة '+(cam.pptIdx+1)+' / '+cam.pptTotal+'</div><div class="navRow" style="margin-top:5px"><button onclick="pptPrev(event,'+cam.id+')">◀ قبل</button><button onclick="pptNext(event,'+cam.id+')">بعد ▶</button></div><div class="jumpRow"><input type="number" id="jumpInput'+cam.id+'" placeholder="رقم الشريحة" min="1" max="'+cam.pptTotal+'"><button onclick="pptJump(event,'+cam.id+')">روح ➡️</button></div></div>';}var inputId=cam.id===1?'chromaPPT':'chromaPPT6';controls='<div class="chromaControls"><b style="font-size:12px;color:#22c55e">🎨 كروما '+cam.id+'</b><button style="background:#2563eb;color:#fff" onclick="document.getElementById(\''+inputId+'\').click()">📊 حط بوربوينت كروما '+cam.id+'</button><div style="font-size:11px;color:#a7f3d0;background:#052e16;padding:6px;border-radius:6px;margin-top:6px;text-align:center;line-height:1.6">'+(cam.pptTotal>0?'✅ '+cam.pptName+'<br>'+cam.pptTotal+' شريحة':'⚠️ ارفع ملف البوربوينت الكروما')+'</div></div>'+pptNav;}else{controls='<div class="camControls"><div class="srcRow"><button onclick="setSource('+cam.id+',\'cam\')">📷 كاميرا</button><button onclick="setSource('+cam.id+',\'img\')">🖼️ صورة</button></div><div class="navRow"><button onclick="prevImg('+cam.id+')">◀ قبل</button><button onclick="nextImg('+cam.id+')">بعد ▶</button></div></div>';}div.innerHTML='<div class="camView" onclick="previewCamFn('+cam.id+')">'+getCamViewHTML(cam)+'<div class="num">'+cam.id+'</div>'+(isChroma?'<div class="chromaBadge">CHROMA</div>':'')+'<div class="label">'+cam.name+(isChroma&&cam.pptTotal>0?' - '+(cam.pptIdx+1)+'/'+cam.pptTotal:'')+'</div></div>'+controls;wrap.appendChild(div);var v=div.querySelector('video');if(v&&cam.stream){cam.videoEl=v;v.srcObject=cam.stream;v.play().catch(function(){});}});if(dualCameraActive)syncDualLiveView();}
+function renderCams(){var wrap=document.getElementById('camsWrap');wrap.innerHTML='';camData.forEach(cam=>{var isChroma=isChromaCam(cam.id);var div=document.createElement('div');div.className='camCard'+(liveCam===cam.id?' active':'')+(previewCam===cam.id?' preview':'')+(isChroma?' chromaCard':'')+(isChroma&&keyOn?' keyActive':'');var controls='';if(isChroma){var pptNav='';if(cam.pptTotal>0){pptNav='<div class="pptNav"><div class="counter">📊 شريحة '+(cam.pptIdx+1)+' / '+cam.pptTotal+'</div><div class="navRow" style="margin-top:5px"><button onclick="pptPrev(event,'+cam.id+')">◀ قبل</button><button onclick="pptNext(event,'+cam.id+')">بعد ▶</button></div><div class="jumpRow"><input type="number" id="jumpInput'+cam.id+'" placeholder="رقم الشريحة" min="1" max="'+cam.pptTotal+'"><button onclick="pptJump(event,'+cam.id+')">روح ➡️</button></div></div>';}var inputId=cam.id===1?'chromaPPT':'chromaPPT6';controls='<div class="chromaControls"><b style="font-size:12px;color:#22c55e">🎨 كروما '+cam.id+'</b><button style="background:#2563eb;color:#fff" onclick="document.getElementById(\''+inputId+'\').click()">📊 حط بوربوينت كروما '+cam.id+'</button><button style="background:#b91c1c;color:#fff" onclick="clearPptFile('+cam.id+')">🗑️ مسح ملف البوربوينت</button><div style="font-size:11px;color:#a7f3d0;background:#052e16;padding:6px;border-radius:6px;margin-top:6px;text-align:center;line-height:1.6">'+(cam.pptTotal>0?'✅ '+cam.pptName+'<br>'+cam.pptTotal+' شريحة':'⚠️ ارفع ملف البوربوينت الكروما')+'</div></div>'+pptNav;}else{controls='<div class="camControls"><div class="srcRow"><button onclick="setSource('+cam.id+',\'cam\')">📷 كاميرا</button><button onclick="setSource('+cam.id+',\'screen\')">🖥️ شاشة برنامج</button><button onclick="setSource('+cam.id+',\'img\')">🖼️ صورة</button></div><div class="navRow"><button onclick="prevImg('+cam.id+')">◀ قبل</button><button onclick="nextImg('+cam.id+')">بعد ▶</button></div></div>';}div.innerHTML='<div class="camView" onclick="previewCamFn('+cam.id+')">'+getCamViewHTML(cam)+'<div class="num">'+cam.id+'</div>'+(isChroma?'<div class="chromaBadge">CHROMA</div>':'')+'<div class="label">'+cam.name+(isChroma&&cam.pptTotal>0?' - '+(cam.pptIdx+1)+'/'+cam.pptTotal:'')+'</div></div>'+controls;wrap.appendChild(div);var v=div.querySelector('video');if(v&&cam.stream){cam.videoEl=v;v.srcObject=cam.stream;v.play().catch(function(){});}});if(dualCameraActive)syncDualLiveView();}
 function prevImg(id){var c=camData.find(x=>x.id===id);if(isChromaCam(c.id))return;c.idx=(c.idx-1+c.images.length)%c.images.length;renderCams();updatePreview();}
 function nextImg(id){var c=camData.find(x=>x.id===id);if(isChromaCam(c.id))return;c.idx=(c.idx+1)%c.images.length;renderCams();updatePreview();}
 function chooseCameraDevice(cameras){
@@ -1390,25 +1485,69 @@ function chooseCameraDevice(cameras){
   actions.append(ok,cancel);box.append(heading,select,actions);overlay.appendChild(box);document.body.appendChild(overlay);
  });
 }
+function chooseDesktopSource(sources){
+ return new Promise(function(resolve){
+  if(!sources||!sources.length){resolve(null);return;}
+  var overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;z-index:1000000;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:Arial,sans-serif';
+  var box=document.createElement('div');
+  box.style.cssText='width:min(520px,96vw);max-height:86vh;overflow:auto;background:#101827;border:2px solid #38bdf8;border-radius:14px;padding:18px;box-shadow:0 18px 60px #000;color:#fff';
+  var heading=document.createElement('div');heading.textContent='اختار نافذة OBS أو الشاشة المطلوبة';heading.style.cssText='font-size:17px;font-weight:900;margin-bottom:12px;color:#e0f2fe';
+  var select=document.createElement('select');select.style.cssText='width:100%;padding:12px;border-radius:8px;background:#fff;color:#111;font-size:15px';
+  sources.forEach(function(source,index){var option=document.createElement('option');option.value=source.id;option.textContent=(source.type==='window'?'🪟 ':'🖥️ ')+(source.name||('مصدر '+(index+1)));select.appendChild(option);});
+  var actions=document.createElement('div');actions.style.cssText='display:flex;gap:9px;margin-top:14px';
+  var ok=document.createElement('button');ok.textContent='اختيار وتشغيل';ok.style.cssText='flex:1;padding:11px;border:0;border-radius:8px;background:#0ea5e9;color:#00111b;font-weight:bold;cursor:pointer';
+  var cancel=document.createElement('button');cancel.textContent='إلغاء';cancel.style.cssText='flex:1;padding:11px;border:1px solid #64748b;border-radius:8px;background:#263244;color:#fff;font-weight:bold;cursor:pointer';
+  function finish(value){overlay.remove();resolve(value);}
+  ok.onclick=function(){finish(sources.find(function(item){return item.id===select.value;})||null);};
+  cancel.onclick=function(){finish(null);};
+  actions.append(ok,cancel);box.append(heading,select,actions);overlay.appendChild(box);document.body.appendChild(overlay);
+ });
+}
 async function setSource(id,type){
  if(isChromaCam(id))return;perCamTarget=id;var c=camData.find(x=>x.id===id);if(!c)return;
  if(type==='cam'){
   try{
    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!navigator.mediaDevices.enumerateDevices)throw new Error('الوصول إلى الكاميرا غير متاح داخل التطبيق.');
-   // Request permission first so Chromium returns the real device labels and IDs.
+   // First request a minimal video stream so Chromium exposes device labels, then stop it.
    var permissionStream=await navigator.mediaDevices.getUserMedia({audio:false,video:true});
    permissionStream.getTracks().forEach(function(track){track.stop();});
    var devices=await navigator.mediaDevices.enumerateDevices();
    var cams=devices.filter(function(device){return device.kind==='videoinput'&&device.deviceId;});
-   if(!cams.length)throw new Error('لم يتم العثور على أي كاميرا. تأكد من توصيلها وإغلاق البرامج الأخرى التي تستخدمها.');
+   if(!cams.length)throw new Error('لم يتم العثور على كاميرا. لو تستخدم OBS شغّل Start Virtual Camera من OBS أولاً.');
    var chosen=cams.length===1?cams[0]:await chooseCameraDevice(cams);
    if(!chosen)return;
    var camW=(performanceProfile&&performanceProfile.width)||1280,camH=(performanceProfile&&performanceProfile.height)||720;
-   var stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{exact:chosen.deviceId},width:{ideal:camW},height:{ideal:camH}}});
+   var stream;
+   try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{exact:chosen.deviceId},width:{ideal:camW},height:{ideal:camH},frameRate:{ideal:30}}});}
+   catch(firstCameraError){
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{deviceId:{ideal:chosen.deviceId}}});}
+    catch(secondCameraError){stream=await navigator.mediaDevices.getUserMedia({audio:false,video:true});}
+   }
    if(c.stream)c.stream.getTracks().forEach(function(track){track.stop();});
-   c.stream=stream;c.type='camera';c.name='كاميرا '+id+' - '+(chosen.label||'USB / Capture');renderCams();updatePreview();
-  }catch(err){alert('تعذر تشغيل الكاميرا: '+(err.message||err)+'\n\nتأكد من توصيل الكاميرا، وإغلاق أي برنامج آخر يستخدمها، والسماح للتطبيق بالوصول إليها من إعدادات خصوصية Windows.');}
- }else if(type==='img'){document.getElementById('imgInputPerCam').click();}
+   c.stream=stream;c.type='camera';c.name='كاميرا '+id+' - '+(chosen.label||'USB / OBS Virtual Camera');renderCams();await updatePreview();
+  }catch(err){
+   var cameraReason=(err&&err.name==='NotAllowedError')?'Windows رفض إذن الكاميرا. فعّل إعدادات Windows > الخصوصية والأمان > الكاميرا > السماح لتطبيقات سطح المكتب.':(err&&err.name==='NotFoundError')?'لم يتم العثور على كاميرا. في OBS اضغط Start Virtual Camera ثم جرّب مرة أخرى.':(err&&err.name==='NotReadableError')?'الكاميرا مستخدمة أو محجوبة بواسطة برنامج آخر. أغلق أي برنامج يستخدمها ثم أعد المحاولة.':(err&&err.message||err);
+   alert('تعذر تشغيل الكاميرا: '+cameraReason+'\n\nلو المصدر OBS تأكد أن OBS Virtual Camera تعمل.');
+  }
+ }else if(type==='screen'){
+  try{
+   if(!window.meshoCapture||typeof window.meshoCapture.getSources!=='function')throw new Error('ميزة التقاط النوافذ غير متاحة. أعد بناء التطبيق من الإصدار الجديد.');
+   var sources=await window.meshoCapture.getSources();
+   if(!sources||!sources.length)throw new Error('لم يتم العثور على نوافذ أو شاشات قابلة للالتقاط.');
+   var chosenSource=await chooseDesktopSource(sources);if(!chosenSource)return;
+   // Electron desktop capture source ID; this works for both OBS windows and full displays.
+   var screenStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{mandatory:{chromeMediaSource:'desktop',chromeMediaSourceId:chosenSource.id,maxWidth:1920,maxHeight:1080,maxFrameRate:30}}});
+   var screenTrack=screenStream.getVideoTracks()[0];
+   if(!screenTrack){screenStream.getTracks().forEach(function(t){t.stop();});throw new Error('لم يتم إنشاء مسار فيديو للمصدر المختار.');}
+   if(c.stream)c.stream.getTracks().forEach(function(track){track.stop();});
+   c.stream=screenStream;c.type='screen';c.name='شاشة '+(chosenSource.name||'البرنامج')+' - '+id;
+   screenTrack.addEventListener('ended',function(){if(c.stream===screenStream){c.stream=null;c.type='img';c.name='كاميرا '+id;renderCams();updatePreview();}});
+   renderCams();await updatePreview();
+  }catch(err){if(err&&err.name==='NotAllowedError')return;alert('تعذر التقاط نافذة البرنامج: '+(err.message||err)+'\n\nتأكد أن OBS مفتوح، ثم اختر نافذته من القائمة.');}
+ }else if(type==='img'){
+  if(c.stream)c.stream.getTracks().forEach(function(track){track.stop();});c.stream=null;document.getElementById('imgInputPerCam').click();
+ }
 }
 function previewCamFn(id){previewCam=id;renderCams();updatePreview();}
 var tbarVal=0,tbarDragging=false,tbarAutoRunning=false,tbarActive=false,tbarTargetCam=null,transitionFinishing=false,transitionRunId=0,transitionRequestPending=false;
@@ -1496,10 +1635,10 @@ function finishSingleTransition(commit){
  renderCams();refreshLogo();refreshTicker();
  if(commit)updatePreview();
 }
-function tbarFinish(){if(!tbarActive||transitionFinishing)return;transitionFinishing=true;var commit=tbarVal>=75;finishSingleTransition(commit);tbarAutoRunning=false;tbarDragging=false;transitionFinishing=false;}
+function tbarFinish(){if(!tbarActive||transitionFinishing)return;transitionFinishing=true;try{var commit=tbarVal>=75;finishSingleTransition(commit);}catch(err){console.error('T-Bar finish failed',err);try{finishSingleTransition(false);}catch(_){}}finally{tbarAutoRunning=false;tbarDragging=false;tbarActive=false;transitionFinishing=false;transitionRequestPending=false;updateTbarLabel();drawOutput();}}
 // كاميرا 1 و6 طبقة كروما ثابتة: تُفعّل مباشرة ولا تدخل في أي انتقال أو مؤثر.
-async function activateFixedChromaCamera(c){if(!c||!isChromaCam(c.id))return false;if(!c.pptTotal){alert('ارفع بوربوينت الكروما الأول - كاميرا '+c.id);return false;}activeChromaCamId=c.id;keyOn=true;var keyBtn=document.getElementById('keyBtn');if(keyBtn){keyBtn.classList.add('on');keyBtn.innerText='KEY ✅ - كروما';}document.getElementById('liveBox').classList.add('chromaLive');var chromaBox=document.getElementById('chromaLayerBox');if(chromaBox)chromaBox.style.visibility='visible';await applyChromaLayer();liveCam=c.id;cameraTransition=null;tbarActive=false;tbarTargetCam=null;var layer=document.querySelector('#chromaLayerBox .chromaLayer');if(layer){layer.style.opacity='1';layer.style.transform='';layer.style.clipPath='';layer.style.filter='';}document.getElementById('liveName').innerText=c.name+' - كروما ثابتة';renderCams();await updatePreview();refreshLogo();refreshTicker();return true;}
-async function tbarAuto(){if(tbarAutoRunning||tbarDragging||tbarActive||transitionFinishing)return false;var c=camData.find(x=>x.id===previewCam);if(!c)return false;if(isChromaCam(c.id)){var hadPending=transitionRequestPending;transitionRequestPending=true;try{return await activateFixedChromaCamera(c);}finally{transitionRequestPending=hadPending;}}if(c.id===liveCam)return false;var run=++transitionRunId;tbarAutoRunning=true;updateTbarLabel();var ok=await startSingleTransition();if(!ok){if(run===transitionRunId)tbarAutoRunning=false;return false;}if((effectOverride||chosenEffect)==='cut'){setTBar(100);tbarFinish();return true;}var dur=Math.max(100,effectSpeed*1000||700);var t0=performance.now();return await new Promise(resolve=>{function step(now){if(run!==transitionRunId||!tbarActive){resolve(false);return;}var pr=Math.min(1,(now-t0)/dur);var eased=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;setTBar(eased*100);if(pr<1)requestAnimationFrame(step);else{tbarFinish();resolve(true);}}requestAnimationFrame(step);});}
+async function activateFixedChromaCamera(c){if(!c||!isChromaCam(c.id))return false;if(!c.pptTotal){alert('ارفع بوربوينت الكروما الأول - كاميرا '+c.id);return false;}var staleVideo=document.getElementById('transitionVideoLayer'),staleImage=document.getElementById('transitionImageLayer');if(staleVideo){staleVideo.pause();staleVideo.srcObject=null;staleVideo.style.display='none';}if(staleImage){staleImage.style.display='none';staleImage.removeAttribute('src');}if(transitionChromaCanvas){transitionChromaCanvas.remove();transitionChromaCanvas=null;}activeChromaCamId=c.id;keyOn=true;var keyBtn=document.getElementById('keyBtn');if(keyBtn){keyBtn.classList.add('on');keyBtn.innerText='KEY ✅ - كروما';}document.getElementById('liveBox').classList.add('chromaLive');var chromaBox=document.getElementById('chromaLayerBox');if(chromaBox)chromaBox.style.visibility='visible';var chromaReady=await applyChromaLayer();if(!chromaReady){keyOn=false;if(chromaBox)chromaBox.innerHTML='';var failedKey=document.getElementById('keyBtn');if(failedKey){failedKey.classList.remove('on');failedKey.innerHTML='KEY<br>كروما';}var failedLiveBox=document.getElementById('liveBox');if(failedLiveBox)failedLiveBox.classList.remove('chromaLive');return false;}liveCam=c.id;cameraTransition=null;tbarActive=false;tbarTargetCam=null;var layer=document.querySelector('#chromaLayerBox .chromaLayer');if(layer){layer.style.opacity='1';layer.style.transform='';layer.style.clipPath='';layer.style.filter='';}document.getElementById('liveName').innerText=c.name+' - كروما ثابتة';renderCams();await updatePreview();refreshLogo();refreshTicker();return true;}
+async function tbarAuto(){if(tbarAutoRunning||tbarDragging||tbarActive||transitionFinishing)return false;var c=camData.find(x=>x.id===previewCam);if(!c)return false;if(isChromaCam(c.id)){var hadPending=transitionRequestPending;transitionRequestPending=true;try{return await activateFixedChromaCamera(c);}catch(err){console.error('AUTO chroma switch failed',err);return false;}finally{transitionRequestPending=hadPending;tbarAutoRunning=false;tbarDragging=false;tbarActive=false;transitionFinishing=false;}}if(c.id===liveCam)return false;var run=++transitionRunId;tbarAutoRunning=true;updateTbarLabel();try{var ok=await startSingleTransition();if(!ok)return false;if((effectOverride||chosenEffect)==='cut'){setTBar(100);tbarFinish();return true;}var dur=Math.max(100,effectSpeed*1000||700);var t0=performance.now();return await new Promise(resolve=>{function step(now){if(run!==transitionRunId||!tbarActive){resolve(false);return;}var pr=Math.min(1,(now-t0)/dur);var eased=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;setTBar(eased*100);if(pr<1)requestAnimationFrame(step);else{tbarFinish();resolve(true);}}requestAnimationFrame(step);});}catch(err){console.error('AUTO transition failed',err);if(tbarActive)finishSingleTransition(false);return false;}finally{if(run===transitionRunId){tbarAutoRunning=false;tbarDragging=false;}}}
 function initTBar(){var track=document.getElementById('tbarTrack');if(!track||track.dataset.bound==='1')return;track.dataset.bound='1';
  function getVal(e){var r=track.getBoundingClientRect();var y=e.clientY-r.top;return Math.max(0,Math.min(100,(y/r.height)*100));}
  async function down(e){if(tbarAutoRunning||tbarDragging||tbarActive)return;e.preventDefault();var c=camData.find(x=>x.id===previewCam);if(!c||c.id===liveCam)return;tbarDragging=true;try{track.setPointerCapture(e.pointerId);}catch(_){}var ok=await startSingleTransition();if(!ok){tbarDragging=false;return;}setTBar(getVal(e));}
@@ -1532,25 +1671,33 @@ async function goToCamWithEffect(camId,effect){
   transitionRequestPending=false;
  }
 }
-async function toggleKey(){var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;if(isChromaCam(liveCam)){var chromaBgCam=camData.find(x=>x.id===previewCam&&!isChromaCam(x.id))||camData.find(x=>!isChromaCam(x.id));if(chromaBgCam)liveCam=chromaBgCam.id;}keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();}
-var chromaRenderToken=0;
+var keyToggleBusy=false;
+async function toggleKey(){if(keyToggleBusy)return false;keyToggleBusy=true;try{var c=camData.find(x=>x.id===previewCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id)){alert('اختار كاميرا كروما 1 أو 6 الأول');return false;}if(!c.pptTotal){alert('ارفع ملف البوربوينت الكروما الأول - كاميرا '+c.id);document.getElementById(c.id===6?'chromaPPT6':'chromaPPT').click();return false;}var enable=!keyOn;if(enable){activeChromaCamId=c.id;if(isChromaCam(liveCam)){var chromaBgCam=camData.find(x=>x.id===previewCam&&!isChromaCam(x.id))||camData.find(x=>!isChromaCam(x.id));if(chromaBgCam)liveCam=chromaBgCam.id;}keyOn=true;var box=document.getElementById('chromaLayerBox');if(box){box.style.position='absolute';box.style.inset='0';box.style.zIndex='20';box.style.visibility='visible';}var ok=await applyChromaLayer();var canvas=document.getElementById('chromaCanvas');if(!ok||!canvas){keyOn=false;alert('تعذر تجهيز شريحة الباوربوينت. جرّب رفع ملف PPTX مرة أخرى.');return false;}await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve);});});await updatePreview();drawOutput();}else{keyOn=false;chromaRenderToken++;var box2=document.getElementById('chromaLayerBox');if(box2){box2.innerHTML='';box2.style.visibility='visible';}drawOutput();}var btn=document.getElementById('keyBtn');if(btn){btn.classList.toggle('on',keyOn);btn.innerHTML=keyOn?'KEY ✅<br>كروما':'KEY<br>كروما';}document.getElementById('liveBox').classList.toggle('chromaLive',keyOn);renderCams();refreshLogo();refreshTicker();return true;}catch(err){console.error('KEY toggle failed',err);alert('حدث خطأ أثناء تشغيل/إيقاف الكروما. تم الحفاظ على تشغيل الكاميرات.');return false;}finally{keyToggleBusy=false;}}
+var chromaRenderToken=0;var chromaCanvasCache=new Map();
+var chromaBuildPromises=new Map();
 async function applyChromaLayer(){
  var c=camData.find(x=>x.id===activeChromaCamId);
  if(!c||!isChromaCam(c.id)||!c.pptTotal){c=camData.find(x=>x.id===liveCam);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===previewCam);}
  if(!c||!isChromaCam(c.id)||!c.pptTotal)return false;
- activeChromaCamId=c.id;var s=c.pptSlides[c.pptIdx];if(!s)return false;
- var box=document.getElementById('chromaLayerBox');if(!box)return false;
- box.style.visibility='visible';
- var layer=box.querySelector('.chromaLayer');
- if(!layer){layer=document.createElement('div');layer.className='chromaLayer';box.appendChild(layer);}
- var token=++chromaRenderToken,canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;canvas.className='chroma-slide-canvas';
+ var slideIndex=Math.max(0,Math.min(c.pptTotal-1,Number(c.pptIdx)||0)),s=c.pptSlides[slideIndex];if(!s)return false;
+ activeChromaCamId=c.id;var box=document.getElementById('chromaLayerBox');if(!box)return false;box.style.visibility='visible';
+ var layer=box.querySelector('.chromaLayer');if(!layer){layer=document.createElement('div');layer.className='chromaLayer';box.appendChild(layer);}
+ var token=++chromaRenderToken,cacheKey=c.id+':'+slideIndex+':'+tolerance,canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;canvas.className='chroma-slide-canvas';
  canvas.style.cssText='width:100%;height:100%;object-fit:contain;transform:translate('+chromaX+'%, '+chromaY+'%) scale('+(chromaSize/100)+');';
- try{await buildSlideCanvas(s,canvas,true);}catch(err){console.warn('تعذر تجهيز شريحة الكروما الجديدة',err);return false;}
- if(token!==chromaRenderToken||!keyOn||activeChromaCamId!==c.id)return false;
- canvas.id='chromaCanvas';var old=layer.querySelector('#chromaCanvas');
- if(old)layer.replaceChild(canvas,old);else layer.appendChild(canvas);
- var base=document.getElementById('liveBaseImg');if(base)base.style.display='block';
- refreshLogo();refreshTicker();drawOutput();return true;
+ try{
+  var cached=chromaCanvasCache.get(cacheKey);
+  if(!cached){
+   var pending=chromaBuildPromises.get(cacheKey);
+   if(!pending){pending=(async function(){var built=document.createElement('canvas');built.width=1920;built.height=1080;await buildSlideCanvas(s,built,true);return built;})();chromaBuildPromises.set(cacheKey,pending);}
+   try{cached=await pending;if(cached){chromaCanvasCache.set(cacheKey,cached);while(chromaCanvasCache.size>12)chromaCanvasCache.delete(chromaCanvasCache.keys().next().value);}}
+   finally{if(chromaBuildPromises.get(cacheKey)===pending)chromaBuildPromises.delete(cacheKey);}
+  }
+  if(!cached||token!==chromaRenderToken||!keyOn||activeChromaCamId!==c.id||c.pptIdx!==slideIndex)return false;
+  canvas.getContext('2d').drawImage(cached,0,0);
+ }catch(err){console.warn('تعذر تجهيز شريحة الكروما',err);return false;}
+ if(token!==chromaRenderToken||!keyOn||activeChromaCamId!==c.id||c.pptIdx!==slideIndex)return false;
+ canvas.id='chromaCanvas';var old=layer.querySelector('#chromaCanvas');if(old)layer.replaceChild(canvas,old);else layer.appendChild(canvas);
+ var base=document.getElementById('liveBaseImg');if(base)base.style.display='block';refreshLogo();refreshTicker();drawOutput();return true;
 }
 async function reapplyChroma(){if(!keyOn)return;var existing=document.getElementById('chromaCanvas');if(existing){return;}await applyChromaLayer();}
 function refreshLogo(){var box=document.getElementById('logoLayerBox');if(!logoUrl||!logoShow){box.innerHTML='';return;}box.innerHTML='<div class="logoLayer" style="left:'+logoX+'%;top:'+logoY+'%;width:'+logoSize+'%;height:auto;aspect-ratio:1"><img crossorigin="anonymous" src="'+logoUrl+'"></div>';}
@@ -1563,10 +1710,10 @@ var tickerShow=false;
 function syncTickerButtons(){var onBtn=document.getElementById('tickerOnBtn');var offBtn=document.getElementById('tickerOffBtn');if(onBtn){onBtn.classList.toggle('active',tickerShow);onBtn.classList.toggle('inactive',!tickerShow);}if(offBtn){offBtn.classList.toggle('active',!tickerShow);offBtn.classList.toggle('inactive',tickerShow);}var b1=document.getElementById('tickerShowBtn');if(b1){b1.innerText=tickerShow?'⏹️ إيقاف الشريط - OFF':'▶️ تشغيل الشريط - ON';b1.style.background=tickerShow?'#e11d48':'#22c55e';}var lbl=document.getElementById('tickerStateLabel');if(lbl)lbl.innerText=tickerShow?'شغال ✅ - ON':'مخفي - OFF';}
 function syncTickerDirButtons(){var rtlBtn=document.getElementById('tickerDirRTLBtn');var ltrBtn=document.getElementById('tickerDirLTRBtn');var lbl=document.getElementById('tickerDirLabel');if(rtlBtn)rtlBtn.classList.toggle('active-rtl',tickerDir==='rtl');if(ltrBtn)ltrBtn.classList.toggle('active-ltr',tickerDir==='ltr');if(lbl)lbl.innerText=tickerDir==='rtl'?'من اليمين للشمال':'من الشمال لليمين';}
 function getDualCameraSource(id){var cam=camData.find(function(c){return c.id===Number(id);});if(!cam)return null;if(cam.stream&&cam.videoEl&&cam.videoEl.readyState>=2&&cam.videoEl.videoWidth)return cam.videoEl;var card=Array.from(document.querySelectorAll('#camsWrap .camCard'))[Number(id)-1];var img=card&&card.querySelector('.camView img');if(img&&img.complete&&img.naturalWidth)return img;if(cam.images&&cam.images[cam.idx]){var key=String(id)+':'+cam.idx+':'+cam.images[cam.idx];var cached=dualImageCache[key];if(!cached){cached=new Image();cached.src=cam.images[cam.idx];dualImageCache[key]=cached;}if(cached.complete&&cached.naturalWidth)return cached;}return null;}
-function drawDualCameraOutput(ctx,W,H){var split=Math.floor(W/2),ids=[dualCamA,dualCamB];ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ids.forEach(function(id,i){var x=i===0?0:split,w=i===0?split:W-split,src=getDualCameraSource(id);ctx.save();ctx.beginPath();ctx.rect(x,0,w,H);ctx.clip();if(src){try{if(i===1){ctx.translate(x,0);drawFull(ctx,src,w,H);}else{drawFull(ctx,src,w,H);}}catch(e){}}else{ctx.fillStyle='#111827';ctx.fillRect(x,0,w,H);ctx.fillStyle='#fff';ctx.font='bold 34px Tahoma';ctx.textAlign='center';ctx.fillText('شغّل كاميرا '+id,x+w/2,H/2);}ctx.restore();if(src&&i===1){/* Right-side camera is drawn in its own translated coordinate space below. */}});ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(split,0);ctx.lineTo(split,H);ctx.stroke();ctx.font='bold 30px Tahoma';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.fillText('كاميرا '+dualCamA,split/2,H-24);ctx.fillText('كاميرا '+dualCamB,split+(W-split)/2,H-24);ctx.restore();}
+function drawDualCameraOutput(ctx,W,H){var split=Math.floor(W/2),ids=[dualCamA,dualCamB];ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ids.forEach(function(id,i){var x=i===0?0:split,w=i===0?split:W-split,src=getDualCameraSource(id);ctx.save();ctx.beginPath();ctx.rect(x,0,w,H);ctx.clip();if(src){try{if(i===1){ctx.translate(x,0);drawFull(ctx,src,w,H);}else{drawFull(ctx,src,w,H);}}catch(e){}}else{ctx.fillStyle='#111827';ctx.fillRect(x,0,w,H);ctx.fillStyle='#fff';ctx.font='bold 34px Tahoma';ctx.textAlign='center';ctx.fillText('شغّل كاميرا '+id,x+w/2,H/2);}ctx.restore();if(src&&i===1){/* Right-side camera is drawn in its own translated coordinate space below. */}});ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(split,0);ctx.lineTo(split,H);ctx.stroke();ctx.restore();}
 function syncDualLiveView(){var layer=document.getElementById('dualCameraLayer');if(!layer)return;var ids=[dualCamA,dualCamB];ids.forEach(function(id,i){var cam=camData.find(function(c){return c.id===Number(id);});var video=document.getElementById(i===0?'dualLiveVideoA':'dualLiveVideoB');var img=document.getElementById(i===0?'dualLiveImageA':'dualLiveImageB');var label=document.getElementById(i===0?'dualLiveLabelA':'dualLiveLabelB');if(!cam)return;if(label)label.textContent=cam.name||('كاميرا '+id);if(cam.stream){if(img)img.style.display='none';if(video){video.style.display='block';if(video.srcObject!==cam.stream){video.srcObject=cam.stream;video.play().catch(function(){});}}}else{if(video){video.pause();video.srcObject=null;video.style.display='none';}if(img){img.style.display='block';img.src=(cam.images&&cam.images[cam.idx])||'';}}});layer.style.display=dualCameraActive?'grid':'none';}
 function toggleDualCamera(){var a=parseInt(document.getElementById('dualCamASelect').value,10),b=parseInt(document.getElementById('dualCamBSelect').value,10),btn=document.getElementById('dualCameraBtn');if(dualCameraActive){dualCameraActive=false;syncDualLiveView();if(btn){btn.textContent='▶ تشغيل كاميرتين';btn.classList.remove('active');}drawOutput();return;}if(!a||!b||a===b){alert('اختار كاميرتين مختلفتين لعرضهما معًا.');return;}dualCamA=a;dualCamB=b;var ca=camData.find(function(c){return c.id===a;}),cb=camData.find(function(c){return c.id===b;});if(!ca||!cb){alert('تعذر العثور على الكاميرتين المختارتين.');return;}dualCameraActive=true;syncDualLiveView();if(btn){btn.textContent='⏹ إيقاف الكاميرتين';btn.classList.add('active');}drawOutput();}
-function refreshTicker(){var box=document.getElementById('tickerLayerBox');if(!box)return;if(!tickerShow){box.innerHTML='';return;}var txt=document.getElementById('tickerText').value||'';var bgCss='transparent';if(tickerBg==='black')bgCss='rgba(0,0,0,0.85)';else if(tickerBg==='red')bgCss='#c00000';else if(tickerBg==='green')bgCss='#00b050';var dur=calcTickerDuration();var dirClass=tickerDir==='rtl'?'tickerRTL':'tickerLTR';var col=document.getElementById('tickerColor').value||tickerColor;var layer=box.querySelector('.tickerLayer'),inner=box.querySelector('.tickerInner');if(!layer||!inner){box.innerHTML='';layer=document.createElement('div');layer.className='tickerLayer';inner=document.createElement('div');inner.className='tickerInner';layer.appendChild(inner);box.appendChild(layer);}layer.style.top=tickerY+'%';layer.style.height=(tickerSize+18)+'px';layer.style.background=bgCss;inner.className='tickerInner '+dirClass;inner.style.fontSize=tickerSize+'px';inner.style.color=col;inner.style.animationDuration=dur+'s';inner.style.animationPlayState='running';var nextText=txt+'  •  '+txt+'  •  ';if(inner.textContent!==nextText)inner.textContent=nextText;}
+function refreshTicker(){var box=document.getElementById('tickerLayerBox');if(!box)return;if(!tickerShow){box.innerHTML='';return;}var txt=document.getElementById('tickerText').value||'';var bgCss='transparent';if(tickerBg==='black')bgCss='rgba(0,0,0,0.85)';else if(tickerBg==='red')bgCss='#c00000';else if(tickerBg==='green')bgCss='#00b050';var dur=calcTickerDuration();var dirClass=tickerDir==='rtl'?'tickerRTL':'tickerLTR';var col=document.getElementById('tickerColor').value||tickerColor;var layer=box.querySelector('.tickerLayer'),inner=box.querySelector('.tickerInner');if(!layer||!inner){box.innerHTML='';layer=document.createElement('div');layer.className='tickerLayer';inner=document.createElement('div');inner.className='tickerInner';layer.appendChild(inner);box.appendChild(layer);}layer.style.top=tickerY+'%';layer.style.height=(tickerSize+18)+'px';layer.style.background=bgCss;inner.className='tickerInner '+dirClass;inner.style.fontSize=tickerSize+'px';inner.style.color=col;inner.style.animationDuration=dur+'s';inner.style.animationPlayState='running';var nextText=txt||'';if(inner.dataset.message!==nextText){inner.innerHTML='';var a=document.createElement('span'),b=document.createElement('span');a.textContent=nextText+'  •  ';b.textContent=nextText+'  •  ';inner.appendChild(a);inner.appendChild(b);inner.dataset.message=nextText;}}
 function updateTicker(){refreshTicker();}
 function tickerOn(){tickerShow=true;tickerX=(tickerDir==='rtl'?getOutputCanvas().width: -1);tickerLastFrame=0;tickerLastText='';syncTickerButtons();refreshTicker();}
 function tickerOff(){tickerShow=false;syncTickerButtons();refreshTicker();}
@@ -1579,19 +1726,20 @@ function updateTickerY(v){tickerY=parseInt(v);document.getElementById('tickerYVa
 function setTickerBg(bg,btn){tickerBg=bg;refreshTicker();}
 function setTickerDir(dir){tickerDir=dir;tickerX=(dir==='rtl'?getOutputCanvas().width:-1);tickerLastFrame=0;tickerLastText='';syncTickerDirButtons();refreshTicker();if(!tickerShow){tickerShow=true;syncTickerButtons();refreshTicker();}}
 function setTickerPos(pos){if(pos==='top'){tickerY=2;document.getElementById('tickerYSlider').value=2;}else{tickerY=88;document.getElementById('tickerYSlider').value=88;}document.getElementById('tickerYVal').innerText=pos==='top'?'فوق':'تحت';refreshTicker();}
-function pptPrev(e,camId){if(e)e.stopPropagation();var id=camId||previewCam;var c=camData.find(x=>x.id===id);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId)||camData[0];if(c.pptIdx>0)c.pptIdx--;if(keyOn&&c.id===activeChromaCamId)applyChromaLayer();renderCams();updatePreview();}
-function pptNext(e,camId){if(e)e.stopPropagation();var id=camId||previewCam;var c=camData.find(x=>x.id===id);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId)||camData[0];if(c.pptIdx<c.pptTotal-1)c.pptIdx++;if(keyOn&&c.id===activeChromaCamId)applyChromaLayer();renderCams();updatePreview();}
-function pptJump(e,camId){if(e)e.stopPropagation();var id=camId||previewCam;var c=camData.find(x=>x.id===id);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId)||camData[0];var inp=document.getElementById('jumpInput'+c.id);var v=inp?parseInt(inp.value):NaN;if(!v||v<1||v>c.pptTotal){alert('اكتب رقم بين 1 و '+c.pptTotal);return;}c.pptIdx=v-1;if(keyOn&&c.id===activeChromaCamId)applyChromaLayer();renderCams();updatePreview();}
-function chooseEffect(k,btn){chosenEffect=k;document.querySelectorAll('#effectBtns button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');updateTbarLabel();}
+async function pptPrev(e,camId){if(e)e.stopPropagation();var id=camId||previewCam;var c=camData.find(x=>x.id===id);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId)||camData.find(x=>x.id===1);if(!c||!c.pptTotal)return;c.pptIdx=Math.max(0,c.pptIdx-1);renderCams();if(keyOn&&c.id===activeChromaCamId)await applyChromaLayer();await updatePreview();drawOutput();}
+async function pptNext(e,camId){if(e)e.stopPropagation();var id=camId||previewCam;var c=camData.find(x=>x.id===id);if(!c||!isChromaCam(c.id))c=camData.find(x=>x.id===activeChromaCamId)||camData.find(x=>x.id===1);if(!c||!c.pptTotal)return;c.pptIdx=Math.min(c.pptTotal-1,c.pptIdx+1);renderCams();if(keyOn&&c.id===activeChromaCamId)await applyChromaLayer();await updatePreview();drawOutput();}
+async function pptJumpRemote(camId,slideNo){var c=camData.find(x=>Number(x.id)===Number(camId));if(!c||!isChromaCam(c.id)||!c.pptTotal)return false;var n=Number(slideNo);if(!Number.isInteger(n)||n<1||n>c.pptTotal)return false;var input=document.getElementById('jumpInput'+c.id);if(input)input.value=String(n);return await pptJump(null,c.id);}
+async function pptJump(e,camId){if(e)e.stopPropagation();var id=Number(camId||previewCam);var c=camData.find(x=>Number(x.id)===id);if(!c||!isChromaCam(c.id)){c=camData.find(x=>x.id===activeChromaCamId)||camData.find(x=>x.id===1);}if(!c||!c.pptTotal)return false;var inp=document.getElementById('jumpInput'+c.id);var v=inp?parseInt(inp.value,10):NaN;if(!Number.isInteger(v)||v<1||v>c.pptTotal){alert('اكتب رقم بين 1 و '+c.pptTotal);if(inp)inp.focus();return false;}c.pptIdx=v-1;activeChromaCamId=c.id;previewCam=c.id;renderCams();if(keyOn){var ok=await applyChromaLayer();if(!ok)return false;}await updatePreview();drawOutput();return true;}
+function clearPptFile(camId){var c=camData.find(x=>x.id===Number(camId));if(!c||!isChromaCam(c.id))return;if(!confirm('هل تريد مسح ملف البوربوينت من كاميرا '+c.id+'؟'))return;chromaRenderToken++;c.pptSlides=[];c.pptTotal=0;c.pptIdx=0;c.pptName='';try{var input=document.getElementById(c.id===6?'chromaPPT6':'chromaPPT');if(input)input.value='';}catch(_){}if(keyOn&&activeChromaCamId===c.id){keyOn=false;var box=document.getElementById('chromaLayerBox');if(box){box.innerHTML='';box.style.visibility='visible';}var keyBtn=document.getElementById('keyBtn');if(keyBtn){keyBtn.classList.remove('on');keyBtn.innerHTML='KEY<br>كروما';}var liveBox=document.getElementById('liveBox');if(liveBox)liveBox.classList.remove('chromaLive');}if(liveCam===c.id){var fallback=camData.find(x=>!isChromaCam(x.id)&&x.id!==c.id);if(fallback){liveCam=fallback.id;if(fallback.stream){var lv=document.getElementById('liveCameraLayer');if(lv){lv.srcObject=fallback.stream;lv.style.display='block';lv.play().catch(function(){});}}else{var base=document.getElementById('liveBaseImg');if(base){base.src=(fallback.images&&fallback.images[fallback.idx])||'';base.style.display='block';}}var liveName=document.getElementById('liveName');if(liveName)liveName.textContent=fallback.name;}}if(previewCam===c.id){previewCam=camData.find(x=>!isChromaCam(x.id)).id;}renderCams();updatePreview();drawOutput();refreshLogo();refreshTicker();}
 function updateSpeed(v){effectSpeed=v/100;document.getElementById('speedVal').innerText=effectSpeed.toFixed(1)+'s';}
 function setSpeed(v,btn){document.getElementById('speedSlider').value=v;updateSpeed(v);}
-function updateChromaSize(v){chromaSize=parseInt(v);document.getElementById('chromaSizeVal').innerText=chromaSize+'%';if(keyOn)applyChromaLayer();}
+var chromaAdjustTimer=null;function scheduleChromaRefresh(){if(!keyOn)return;clearTimeout(chromaAdjustTimer);chromaAdjustTimer=setTimeout(function(){applyChromaLayer();},140);}function updateChromaSize(v){chromaSize=parseInt(v);document.getElementById('chromaSizeVal').innerText=chromaSize+'%';scheduleChromaRefresh();}
 function setChromaSize(v,btn){document.getElementById('chromaSizeSlider').value=v;updateChromaSize(v);}
-function updateChromaX(v){chromaX=parseInt(v);document.getElementById('chromaXVal').innerText=chromaX;if(keyOn)applyChromaLayer();}
+function updateChromaX(v){chromaX=parseInt(v);document.getElementById('chromaXVal').innerText=chromaX;scheduleChromaRefresh();}
 function setChromaX(v,btn){document.getElementById('chromaXSlider').value=v;updateChromaX(v);}
-function updateChromaY(v){chromaY=parseInt(v);document.getElementById('chromaYVal').innerText=chromaY;if(keyOn)applyChromaLayer();}
+function updateChromaY(v){chromaY=parseInt(v);document.getElementById('chromaYVal').innerText=chromaY;scheduleChromaRefresh();}
 function setChromaY(v,btn){document.getElementById('chromaYSlider').value=v;updateChromaY(v);}
-function updateTolerance(v){tolerance=parseInt(v);document.getElementById('toleranceVal').innerText=tolerance;if(keyOn)applyChromaLayer();}
+function updateTolerance(v){tolerance=parseInt(v);document.getElementById('toleranceVal').innerText=tolerance;scheduleChromaRefresh();}
 function setQuality(q,btn){var mode=String(q||'auto');setPerformanceMode(mode);}
 function setRecQuality(q,btn){var e=document.getElementById('recQuality');if(e&&q)e.value=String(q);}
 function openRestream(){window.open('https://studio.youtube.com/channel/UC/live','_blank');}
@@ -1671,7 +1819,165 @@ async function unlockYouTubeSection(){
 function openOutWindow(){
  var outWin=window.open('','MESHO_LIVE_MIXER_OUT','width=1280,height=720,resizable=yes');
  if(!outWin){alert('المتصفح منع فتح نافذة OUT. اسمح بالنوافذ المنبثقة لهذا الملف ثم حاول مرة أخرى.');return;}
- var outHtml=`<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}#outFeed{display:block;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style></head><body><iframe id="outFeed" src="http://127.0.0.1:17861/obs" title="MESHO LIVE OUTPUT" allow="autoplay"></iframe><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">مصدر الصورة المحلي المستمر - MESHO LIVE MIXER</span></div><script>(function(){var choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];async function loadScreens(){try{if(!window.meshoDisplay||!window.meshoDisplay.getScreens)throw new Error("display bridge unavailable");screens=await window.meshoDisplay.getScreens();choice.innerHTML="";screens.forEach(function(sc){var op=document.createElement("option");op.value=String(sc.id);op.textContent=(sc.isPrimary?"الشاشة الرئيسية":"شاشة إضافية")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});hint.textContent="تم التعرف على "+screens.length+" شاشة.";}catch(e){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){try{if(!screens.length)await loadScreens();var id=choice.value;if(!id){hint.textContent="اختر شاشة أولاً.";return;}var ok=await window.meshoDisplay.moveOut(Number(id));hint.textContent=ok?"تم نقل OUT إلى الشاشة المحددة.":"تعذر نقل OUT؛ اسحب النافذة يدوياً.";}catch(e){hint.textContent="تعذر نقل OUT؛ اسحب النافذة يدوياً.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script>
+ var outHtml=`<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MESHO LIVE MIXER - OUT</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center}#outFeed{display:block;position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#000}#outTools{position:fixed;z-index:10;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px;background:rgba(12,18,30,.88);border:1px solid rgba(125,190,255,.45);border-radius:10px;font:14px Arial;color:#fff;direction:rtl;transition:opacity .25s}#outTools button,#outTools select{border:1px solid #3987c9;border-radius:7px;background:#123451;color:#fff;padding:8px 12px;font:13px Arial;cursor:pointer}#outHint{font-size:11px;color:#c5e5ff;max-width:520px;line-height:1.6}body.clean #outTools{opacity:0;pointer-events:none}body.clean:hover #outTools{opacity:1;pointer-events:auto}</style>
+<style id="mesho-1-0-22-layout-overlap-repair">
+/* 1.0.22: isolate the audio and effects controls from the camera row.
+   Only layout is changed; control IDs, handlers and media functions remain intact. */
+.camera-control-layout {
+  display:grid !important;
+  grid-template-columns:92px minmax(0,1fr) !important;
+  align-items:stretch !important;
+  width:100% !important;
+  max-width:1360px !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  clear:both !important;
+  margin:8px auto 12px !important;
+  overflow:visible !important;
+}
+.camera-control-layout .camera-utility {
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  z-index:1 !important;
+}
+.camera-control-layout #camsWrap {
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+}
+.audio-effects-layout {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 230px 165px !important;
+  grid-template-rows:auto !important;
+  direction:rtl !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:10px !important;
+  width:calc(100% - 24px) !important;
+  max-width:1360px !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  clear:both !important;
+  float:none !important;
+  margin:10px auto 12px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+.audio-effects-layout > .effect-side {
+  grid-column:2 !important;
+  grid-row:1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+.audio-effects-layout > .audio-left {
+  grid-column:3 !important;
+  grid-row:1 !important;
+  justify-self:stretch !important;
+  align-self:stretch !important;
+  position:relative !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:0 !important;
+  height:auto !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+}
+#effectBtns {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-content:start !important;
+  align-items:stretch !important;
+  gap:7px !important;
+  min-width:0 !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+#effectBtns > button[data-effect] {
+  width:100% !important;
+  min-width:0 !important;
+  min-height:34px !important;
+  margin:0 !important;
+  padding:7px 4px !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  box-sizing:border-box !important;
+}
+#effectBtns > .speedBox,
+#effectBtns > .dual-camera-controls,
+#effectBtns > div:not(.speedBox):not(.dual-camera-controls) {
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+#effectBtns .speedBox input[type="range"],
+#effectBtns .dual-camera-selects,
+#effectBtns .dual-camera-selects select {
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+.audio-left > * {
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:1100px) {
+  .audio-effects-layout {
+    grid-template-columns:minmax(0,1fr) 190px 150px !important;
+    gap:8px !important;
+  }
+  .camera-control-layout { grid-template-columns:82px minmax(0,1fr) !important; }
+  .camera-control-layout #camsWrap { grid-template-columns:repeat(6,minmax(90px,1fr)) !important; }
+}
+@media (max-width:760px) {
+  .audio-effects-layout {
+    grid-template-columns:minmax(0,1fr) minmax(130px,42%) !important;
+    grid-template-rows:auto auto !important;
+  }
+  .audio-effects-layout > .effect-side {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+  }
+  .audio-effects-layout > .audio-left {
+    grid-column:2 !important;
+    grid-row:2 !important;
+  }
+}
+</style>
+
+</head><body><iframe id="outFeed" src="http://127.0.0.1:17861/obs" title="MESHO LIVE OUTPUT" allow="autoplay"></iframe><div id="outTools"><select id="screenChoice" aria-label="اختيار الشاشة"><option value="">الشاشة الحالية</option></select><button id="moveScreen" type="button">نقل OUT إلى الشاشة</button><button id="fullScreen" type="button">ملء الشاشة</button><button id="hideTools" type="button">إخفاء الشريط</button><span id="outHint">مصدر الصورة المحلي المستمر - MESHO LIVE MIXER</span></div><script>(function(){var choice=document.getElementById("screenChoice"),hint=document.getElementById("outHint"),screens=[];async function loadScreens(){try{if(!window.meshoDisplay||!window.meshoDisplay.getScreens)throw new Error("display bridge unavailable");screens=await window.meshoDisplay.getScreens();choice.innerHTML="";screens.forEach(function(sc){var op=document.createElement("option");op.value=String(sc.id);op.textContent=(sc.isPrimary?"الشاشة الرئيسية":"شاشة إضافية")+" - "+sc.width+"×"+sc.height;choice.appendChild(op);});hint.textContent="تم التعرف على "+screens.length+" شاشة.";}catch(e){hint.textContent="اسحب نافذة OUT يدوياً إلى الشاشة المطلوبة.";}}document.getElementById("moveScreen").addEventListener("click",async function(){try{if(!screens.length)await loadScreens();var id=choice.value;if(!id){hint.textContent="اختر شاشة أولاً.";return;}var ok=await window.meshoDisplay.moveOut(Number(id));hint.textContent=ok?"تم نقل OUT إلى الشاشة المحددة.":"تعذر نقل OUT؛ اسحب النافذة يدوياً.";}catch(e){hint.textContent="تعذر نقل OUT؛ اسحب النافذة يدوياً.";}});document.getElementById("fullScreen").addEventListener("click",function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();});document.getElementById("hideTools").addEventListener("click",function(){document.body.classList.add("clean");});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("clean");});loadScreens();})();<\/script>
 <style id="mesho-dual-camera-compact-1223">
 /* Compact dual-camera selector so the effect-speed slider and every control remain visible. */
 .audio-effects-layout .effect-side .dual-camera-controls{
@@ -1739,7 +2045,7 @@ input,select,textarea,button{max-width:100%}
  .main-stage{display:grid!important;direction:rtl!important;grid-template-columns:clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"side preview effects program audio" "cameras cameras cameras cameras cameras" "chroma chroma chroma chroma chroma"!important;align-items:stretch!important}
  .side-live-rec{grid-area:side!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;align-self:start!important}
  .preview-stack,.program-stack{display:contents!important}
- .preview-stack>.stage-box.preview{grid-area:preview!important;width:100%!important;min-width:0!important}
+ .preview-stack>.stage-box.preview{grid-area:preview!important;width:82%!important;max-width:82%!important;min-width:0!important;justify-self:center!important;align-self:start!important}
  .program-stack>.stage-box.program{grid-area:program!important;width:100%!important;min-width:0!important}
  .preview-stack>.chroma-panel{grid-area:chroma!important;width:100%!important;min-width:0!important}
  .audio-effects-layout{display:contents!important}
@@ -1758,7 +2064,7 @@ input,select,textarea,button{max-width:100%}
 @media(max-width:1279px){
  .main-stage{display:flex!important;flex-direction:column!important;gap:var(--mesho-gap)!important}
  .side-live-rec{order:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:var(--mesho-gap)!important}
- .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}.preview-stack>.stage-box.preview{width:90%!important;max-width:90%!important;align-self:center!important}
  .program-stack{order:2!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
  .audio-effects-layout{order:3!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;margin:0!important;gap:var(--mesho-gap)!important}
  .audio-effects-layout .effect-side{flex:1 1 230px!important;width:auto!important;min-width:0!important;min-height:0!important}
@@ -1811,6 +2117,7 @@ input,select,textarea,button{max-width:100%}
 #effectBtns > .dual-camera-controls {order:3!important;position:static!important;top:auto!important;margin-top:2px!important;}
 #effectBtns > .dual-camera-controls ~ div {order:4!important;}
 </style>
+
 </body></html>`;
  outWin.document.open();outWin.document.write(outHtml);outWin.document.close();outWin.focus();
 }
@@ -1883,7 +2190,26 @@ function connectOBS(){return new Promise((resolve,reject)=>{
   };
  }catch(e){obsStatus(e.message,false);reject(e);}
 });}
-async function toggleLive(){try{if(!obsIdentified)await connectOBS();if(!isLive){await obsRequest('StartStream');isLive=true;document.getElementById('liveStatus').style.display='block';document.getElementById('liveBadge').innerText='● ON AIR - OBS';obsStatus('تم إرسال أمر بدء البث إلى OBS',true);}else{await obsRequest('StopStream');isLive=false;document.getElementById('liveStatus').style.display='none';document.getElementById('liveBadge').innerText='● LIVE';obsStatus('تم إيقاف البث من OBS',true);}updateLamps();}catch(e){alert('تعذر التحكم في بث OBS: '+(e.message||e)+'\n\nتأكد أن OBS مفتوح وأن WebSocket مفعّل والمنفذ 4455 وكلمة المرور صحيحة.');}}
+async function toggleLive(){
+ try{
+  // One master button: stop the active provider, otherwise prefer YouTube when a key exists.
+  if(isYouTubeLive){await toggleYouTubeLive();updateLamps();return;}
+  if(isLive){if(!obsIdentified)await connectOBS();await obsRequest('StopStream');isLive=false;document.getElementById('liveStatus').style.display='none';document.getElementById('liveBadge').innerText='● LIVE';obsStatus('تم إيقاف البث من OBS',true);updateMasterBroadcastButton();updateLamps();return;}
+  var provider=document.getElementById('broadcastProvider');
+  var selectedProvider=provider?provider.value:'auto';
+  if(selectedProvider!=='obs' && window.meshoYouTube && await window.meshoYouTube.hasKey()){
+    await toggleYouTubeLive();
+    if(isYouTubeLive){updateLamps();return;}
+    if(selectedProvider==='youtube')throw new Error('تعذر تشغيل YouTube. راجع مفتاح البث واتصال الإنترنت.');
+    obsStatus('تعذر تهيئة YouTube؛ سيتم تجربة OBS كبديل.',false);
+  } else if(selectedProvider==='youtube') { throw new Error('احفظ مفتاح بث YouTube أولاً.'); }
+  if(!obsIdentified)await connectOBS();
+  await obsRequest('StartStream');isLive=true;
+  document.getElementById('liveStatus').style.display='block';
+  document.getElementById('liveBadge').innerText='● ON AIR - OBS';
+  obsStatus('تم بدء البث من OBS',true);updateMasterBroadcastButton();updateLamps();
+ }catch(e){alert('تعذر بدء البث. راجع إعدادات YouTube أو اتصال OBS (WebSocket والمنفذ 4455 وكلمة المرور).\n\n'+(e.message||e));}
+}
 
 var isRec=false,recSec=0,recTimer=null,recRecorder=null,recChunks=[],lastRecBlob=null,lastRecMime='video/webm';
 
@@ -1932,11 +2258,9 @@ async function toggleYouTubeLive(){
    youtubeRecorder=new MediaRecorder(youtubeStream,{mimeType:mime,videoBitsPerSecond:6000000,audioBitsPerSecond:160000});
    youtubeRecorder.ondataavailable=function(ev){
      if(!ev.data||!ev.data.size)return;
-     var part=ev.data;
-     youtubeUploadQueue=youtubeUploadQueue.then(async function(){
-       var response=await fetch('http://127.0.0.1:17862/live-chunk',{method:'POST',mode:'cors',headers:{'Content-Type':'application/octet-stream'},body:part,cache:'no-store'});
-       if(!response.ok)throw new Error('تعذر إرسال جزء من البث ('+response.status+')');
-     }).catch(function(err){console.error('[MESHO YOUTUBE UPLOAD]',err);var s=document.getElementById('youtubeLiveStatus');if(s)s.textContent='● مشكلة في إرسال البث: '+(err.message||err);});
+     ev.data.arrayBuffer().then(function(bytes){
+       if(window.meshoYouTube)window.meshoYouTube.sendChunk(bytes);
+     }).catch(function(err){console.error('[MESHO YOUTUBE CHUNK]',err);var s=document.getElementById('youtubeLiveStatus');if(s)s.textContent='● مشكلة في تجهيز بيانات البث: '+(err.message||err);});
    };
    youtubeRecorder.onerror=function(ev){console.error('[MESHO YOUTUBE RECORDER]',ev);};
    youtubeRecorder.onstop=async function(){
@@ -1946,20 +2270,28 @@ async function toggleYouTubeLive(){
      youtubeStream=null;youtubeRecorder=null;finishYouTubeLiveUI();
    };
    youtubeRecorder.start(500);
-   isYouTubeLive=true;
+   isYouTubeLive=true;updateMasterBroadcastButton();
    btn.textContent='⏹️ إيقاف بث YouTube';btn.style.background='#7f1d1d';btn.disabled=false;
    status.textContent='● جارٍ إرسال الصورة والصوت إلى YouTube عبر RTMPS';status.style.color='#86efac';
  }catch(err){
    try{await window.meshoYouTube.stop();}catch(_){}
    if(youtubeStream)youtubeStream.getTracks().forEach(function(t){try{t.stop();}catch(_){}});
-   youtubeStream=null;isYouTubeLive=false;
+   youtubeStream=null;isYouTubeLive=false;updateMasterBroadcastButton();
    status.textContent='● '+(err.message||err);status.style.color='#fca5a5';
    alert('تعذر بدء بث YouTube:\\n'+(err.message||err));
    btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;
  }finally{youtubeLiveStarting=false;}
 }
+function updateMasterBroadcastButton(){
+ var b=document.getElementById('liveOneLabel'),p=document.getElementById('liveOneBtn');
+ if(!b||!p)return;
+ var active=!!(isLive||isYouTubeLive);
+ b.textContent=active?(isYouTubeLive?'ON AIR - YouTube':'ON AIR - OBS'):'OFF - مطفي';
+ p.classList.toggle('is-off',!active);
+ p.title=active?'إيقاف البث':'بدء البث';
+}
 function finishYouTubeLiveUI(){
- isYouTubeLive=false;
+ isYouTubeLive=false;updateMasterBroadcastButton();
  var btn=document.getElementById('youtubeLiveBtn'),status=document.getElementById('youtubeLiveStatus');
  if(btn){btn.textContent='🔴 بدء البث المباشر إلى YouTube';btn.disabled=false;btn.style.background='';}
  if(status){status.textContent='● بث YouTube متوقف';status.style.color='#fca5a5';}
@@ -1968,17 +2300,26 @@ function finishYouTubeLiveUI(){
 async function toggleRec(){if(!isRec){if(audioCtx&&audioCtx.state==='suspended'){try{await audioCtx.resume();}catch(e){}}if(!recHandle&&!confirm('ماخترتش مكان الحفظ - هتحفظ في Downloads؟')){chooseRecSave();return;}try{var stream=getRecordStream();recChunks=[];var bitrate=parseInt(document.getElementById('recQuality').value||String((performanceProfile&&performanceProfile.bitrate)||12000000));var want=document.getElementById('recFormat').value||'mp4';var mime=pickMime(want);lastRecMime=mime;currentRecExt=getExtFromMime(mime);recFileName='mixer-'+(getOutputCanvas().width+'x'+getOutputCanvas().height)+'-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+currentRecExt;recRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate});recRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data);};recRecorder.onstop=async()=>{lastRecBlob=new Blob(recChunks,{type:mime});if(recHandle){try{var w=await recHandle.createWritable();await w.write(lastRecBlob);await w.close();alert('✅ التسجيل اتحفظ');}catch(e){}}else{var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();alert('✅ التسجيل نزل');}};recRecorder.start(250);}catch(e){alert('مش قادر أسجل: '+e.message);return;}isRec=true;document.getElementById('recBtn').innerText='⏹️ إيقاف التسجيل';document.getElementById('recStatus').style.display='block';document.getElementById('recPathShow').innerText=recHandle?recHandle.name:recFileName;recSec=0;recTimer=setInterval(()=>{recSec++;var m=String(Math.floor(recSec/60)).padStart(2,'0');var s=String(recSec%60).padStart(2,'0');document.getElementById('recTime').innerText=m+':'+s;var tt=document.getElementById('sideRecTime');if(tt)tt.innerText=m+':'+s;},1000);updateLamps();}else{isRec=false;clearInterval(recTimer);if(recRecorder&&recRecorder.state!=='inactive')recRecorder.stop();document.getElementById('recBtn').innerText='⏺️ بدء التسجيل';document.getElementById('recStatus').style.display='none';updateLamps();}}
 function downloadRec(){if(!lastRecBlob){alert('مفيش تسجيل لسه');return;}var a=document.createElement('a');a.href=URL.createObjectURL(lastRecBlob);a.download=recFileName;a.click();}
 try{var savedAudioGain=localStorage.getItem('meshoAudioGainPercent');if(savedAudioGain!==null)setAudioGain(savedAudioGain);}catch(e){}
+try{var bp=document.getElementById('broadcastProvider');if(bp){bp.value=localStorage.getItem('meshoBroadcastProvider')||'auto';bp.addEventListener('change',function(){localStorage.setItem('meshoBroadcastProvider',this.value);});}}catch(e){}
 try{var savedObsHost=localStorage.getItem('meshoObsHost');if(savedObsHost&&!/^file:/i.test(savedObsHost))document.getElementById('obsHost').value=savedObsHost;else document.getElementById('obsHost').value='ws://127.0.0.1:4455';var savedObsPassword=localStorage.getItem('meshoObsWebSocketPassword');if(savedObsPassword)document.getElementById('obsPassword').value=savedObsPassword;document.getElementById('obsHost').addEventListener('change',function(){localStorage.setItem('meshoObsHost',this.value.trim());});}catch(e){}
-try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} (async function(){try{if(window.meshoYouTube&&await window.meshoYouTube.hasKey()){var ys=document.getElementById('youtubeKeyStatus');if(ys){ys.textContent='● يوجد مفتاح بث محفوظ ومشفّر على هذا الجهاز';ys.style.color='#86efac';}}}catch(e){}})(); var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
-document.addEventListener('keydown',e=>{if(e.repeat)return;var tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;var key=e.key;var code=e.code||'';var digit=(key>='0'&&key<='9')?key:(/^Numpad[0-9]$/.test(code)?code.slice(-1):'');var keyMap={'1':{cam:2,effect:'fade'},'2':{cam:3,effect:'cut'},'3':{cam:4,effect:'curtain'},'4':{cam:5,effect:'flash'}};if(keyMap[digit]){e.preventDefault();var action=keyMap[digit];goToCamWithEffect(action.cam,action.effect);return;}if(digit==='6'){e.preventDefault();previewCam=6;renderCams();updatePreview();takeToLiveNoEffect();return;}if(key==='Enter'){tbarAuto();return;}if(key==='k'||key==='K'){toggleKey();return;}if(key==='ArrowRight'){pptNext(null,previewCam);return;}if(key==='ArrowLeft'){pptPrev(null,previewCam);return;}});
+try{localStorage.removeItem('meshoYouTubeStreamKey');}catch(e){} (async function(){try{if(window.meshoYouTube&&await window.meshoYouTube.hasKey()){var ys=document.getElementById('youtubeKeyStatus');if(ys){ys.textContent='● يوجد مفتاح بث محفوظ ومشفّر على هذا الجهاز';ys.style.color='#86efac';}}}catch(e){}})(); var perfSelect=document.getElementById('performanceMode');if(perfSelect)perfSelect.value='auto';setPerformanceMode('auto'); renderCams();updatePreview();updateLamps();updateMasterBroadcastButton();syncTickerButtons();syncTickerDirButtons();syncOneButtons();updateTbarLabel();
+document.addEventListener('keydown',e=>{if(e.repeat)return;var tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(e.target&&e.target.isContentEditable))return;var key=e.key;var code=e.code||'';var digit=(key>='0'&&key<='9')?key:(/^Numpad[0-9]$/.test(code)?code.slice(-1):'');var keyMap={'1':{cam:2,effect:'fade'},'2':{cam:3,effect:'mix'},'3':{cam:4,effect:'curtain'},'4':{cam:5,effect:'slide'}};if(keyMap[digit]){e.preventDefault();var action=keyMap[digit];goToCamWithEffect(action.cam,action.effect);return;}if(digit==='6'){e.preventDefault();previewCam=6;renderCams();updatePreview();takeToLiveNoEffect();return;}if(key==='Enter'){tbarAuto();return;}if(key==='k'||key==='K'){toggleKey();return;}if(key==='ArrowRight'){pptNext(null,previewCam);return;}if(key==='ArrowLeft'){pptPrev(null,previewCam);return;}});
 </script>
 <input type="file" id="imgInputPerCam" class="hiddenFile" accept="image/*" onchange="perCamImg(event)">
 <input type="file" id="pptFontsInput" class="hiddenFile" accept=".ttf,.otf,.woff,.woff2" multiple onchange="loadPptFonts(event)">
 <input type="file" id="chromaPPT" class="hiddenFile" accept=".pptx,.pptm,.ppsx,.potx" onchange="chromaPPTChange(event,1)">
 <input type="file" id="chromaPPT6" class="hiddenFile" accept=".pptx,.pptm,.ppsx,.potx" onchange="chromaPPTChange(event,6)">
 <input type="file" id="logoInput" class="hiddenFile" accept="image/*" onchange="logoChange(event)">
+<input type="file" id="logo2Input" class="hiddenFile" accept="image/*" onchange="logo2Change(event)">
 <script>
 function perCamImg(e){var f=e.target.files[0];if(!f)return;var url=URL.createObjectURL(f);var c=camData.find(x=>x.id===perCamTarget);if(c.stream){c.stream.getTracks().forEach(t=>t.stop());c.stream=null;c.videoEl=null;}c.type='img';c.images.push(url);c.idx=c.images.length-1;renderCams();updatePreview();}
+// Logo 2 state is initialized in the main mixer script before the output loop starts.
+function logo2Change(e){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){logo2Url=String(rd.result||'');logo2Show=true;var p=document.getElementById('logo2Preview');if(p){p.innerHTML='<img id="logo2Image" style="max-width:100%;max-height:100%;object-fit:contain" src="'+logo2Url+'">';var pi=document.getElementById('logo2Image');if(pi)pi.onload=drawOutput;}drawOutput();};rd.readAsDataURL(f);e.target.value='';}
+function toggleLogo2(){if(!logo2Url){document.getElementById('logo2Input').click();return;}logo2Show=!logo2Show;drawOutput();}
+function removeLogo2(){logo2Url='';logo2Show=false;localStorage.removeItem('meshoLiveMixerLogo2_v1');var p=document.getElementById('logo2Preview');if(p)p.innerHTML='<span style="color:#777">مفيش لوجو ثاني</span>';drawOutput();}
+function updateLogo2(){logo2Size=Number(document.getElementById('logo2Size').value);logo2X=Number(document.getElementById('logo2X').value);logo2Y=Number(document.getElementById('logo2Y').value);drawOutput();}
+function saveLogo2(){try{localStorage.setItem('meshoLiveMixerLogo2_v1',JSON.stringify({data:logo2Url,show:logo2Show,size:logo2Size,x:logo2X,y:logo2Y}));alert('تم حفظ إعدادات اللوجو الثاني.');}catch(e){alert('تعذر حفظ اللوجو الثاني؛ جرّب صورة أصغر.');}}
+(function restoreLogo2(){try{var v=JSON.parse(localStorage.getItem('meshoLiveMixerLogo2_v1')||'null');if(v&&typeof v.data==='string'&&v.data.startsWith('data:image/')){logo2Url=v.data;logo2Show=!!v.show;logo2Size=Number(v.size)||10;logo2X=Number(v.x)||0;logo2Y=Number(v.y)||0;var p=document.getElementById('logo2Preview');if(p)p.innerHTML='<img id="logo2Image" style="max-width:100%;max-height:100%;object-fit:contain" src="'+logo2Url+'">';['logo2Size','logo2X','logo2Y'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=({logo2Size:logo2Size,logo2X:logo2X,logo2Y:logo2Y})[id];});}}catch(e){console.warn('Logo2 restore failed',e);}})();
 function logoChange(e){var f=e.target.files[0];if(!f)return;logoUrl=URL.createObjectURL(f);logoShow=true;document.getElementById('logoPreview').innerHTML='<img src="'+logoUrl+'">';document.getElementById('logoShowBtn').innerText='🙈 إخفاء';refreshLogo();e.target.value='';}
 async function chromaPPTChange(e,camId){var f=e.target.files[0];if(!f)return;var ext=(f.name.split('.').pop()||'').toLowerCase();if(!['pptx','pptm','ppsx','potx'].includes(ext)){alert('الصيغة المدعومة هي PowerPoint الحديثة: PPTX أو PPTM أو PPSX أو POTX. ملف PPT القديم يحتاج تحويله أولاً إلى PPTX.');e.target.value='';return;}if(f.size>250*1024*1024){alert('حجم ملف العرض أكبر من الحد الآمن (250 ميجابايت).');e.target.value='';return;}if(!window.JSZip){alert('تعذر تحميل مكون قراءة PowerPoint المدمج. أعد فتح الملف أو استخدم نسخة كاملة من البرنامج.');return;}try{var zip=await JSZip.loadAsync(f);var themeColors={};try{var themeFile=zip.files['ppt/theme/theme1.xml'];if(themeFile){var themeDoc=new DOMParser().parseFromString(await themeFile.async('string'),'text/xml');var scheme=themeDoc.getElementsByTagName('a:clrScheme')[0];if(scheme)Array.from(scheme.children).forEach(function(el){var cc=el.getElementsByTagName('a:srgbClr')[0]||el.getElementsByTagName('a:sysClr')[0];if(cc)themeColors[el.localName||el.nodeName.split(':').pop()]='#'+(cc.getAttribute('val')||cc.getAttribute('lastClr')||'ffffff');});}if(themeColors.lt1)themeColors.bg1=themeColors.lt1;if(themeColors.dk1)themeColors.tx1=themeColors.dk1;}catch(themeErr){}var slideW=12192000,slideH=6858000;try{var presXml=await zip.files['ppt/presentation.xml'].async('string');var presDoc=new DOMParser().parseFromString(presXml,'text/xml');var sldSz=presDoc.getElementsByTagName('p:sldSz')[0];if(sldSz){slideW=parseInt(sldSz.getAttribute('cx'))||slideW;slideH=parseInt(sldSz.getAttribute('cy'))||slideH;}}catch(err){}var slideFiles=[];
 try{
@@ -1992,7 +2333,7 @@ try{
   if(target){var path=target.indexOf('/')===0?target.slice(1):('ppt/'+target).replace(/\/\.\//g,'/');path=path.replace(/(^|\/)\.\.\//g,'');if(zip.files[path])slideFiles.push(path);}
  });
 }catch(orderErr){}
-if(!slideFiles.length)slideFiles=Object.keys(zip.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));var slides=[];for(var i=0;i<slideFiles.length;i++){var slidePath=slideFiles[i];var slideBase=slidePath.split('/').pop();var xml=await zip.files[slidePath].async('string');var doc=new DOMParser().parseFromString(xml,'text/xml');var bgColor='#00b050';var bgEls=doc.getElementsByTagName('p:bg');if(bgEls.length){var srgb=bgEls[0].getElementsByTagName('a:srgbClr')[0];if(srgb)bgColor='#'+srgb.getAttribute('val');}var relMap={};try{var relsPath=slidePath.slice(0,slidePath.lastIndexOf('/')+1)+'_rels/'+slideBase+'.rels';if(zip.files[relsPath]){var relsXml=await zip.files[relsPath].async('string');var relsDoc=new DOMParser().parseFromString(relsXml,'text/xml');Array.from(relsDoc.getElementsByTagName('Relationship')).forEach(r=>{relMap[r.getAttribute('Id')]=r.getAttribute('Target');});}}catch(err){}var layoutPlaceholderMap={};try{var layoutRel='';Object.keys(relMap).forEach(function(rid){var relTarget=relMap[rid]||'';if(relTarget.indexOf('slideLayout')>=0)layoutRel=relTarget;});if(layoutRel){var layoutPath;if(layoutRel.charAt(0)==='/')layoutPath=layoutRel.slice(1);else{var lp=(slidePath.slice(0,slidePath.lastIndexOf('/')+1)+layoutRel).split('/');var ln=[];lp.forEach(function(part){if(!part||part==='.')return;if(part==='..')ln.pop();else ln.push(part);});layoutPath=ln.join('/');}if(zip.files[layoutPath]){var layoutDoc=new DOMParser().parseFromString(await zip.files[layoutPath].async('string'),'text/xml');Array.from(layoutDoc.getElementsByTagName('p:sp')).forEach(function(lsp){var lph=lsp.getElementsByTagName('p:ph')[0];if(!lph)return;var lpr=lsp.getElementsByTagName('p:spPr')[0];var lxf=lpr?lpr.getElementsByTagName('a:xfrm')[0]:null;if(!lxf)return;var ltype=lph.getAttribute('type')||'obj',lidx=lph.getAttribute('idx')||'0';layoutPlaceholderMap[ltype+'|'+lidx]=lxf;});}}}catch(layoutErr){console.warn('تعذر قراءة تخطيط الشريحة الموروث',layoutErr);}var pics=[];var picEls=doc.getElementsByTagName('p:pic');for(var pi=0;pi<picEls.length;pi++){var pic=picEls[pi];var blip=pic.getElementsByTagName('a:blip')[0];var xfrm=pic.getElementsByTagName('a:xfrm')[0];var off=xfrm?xfrm.getElementsByTagName('a:off')[0]:null;var ext=xfrm?xfrm.getElementsByTagName('a:ext')[0]:null;var embed=blip?blip.getAttribute('r:embed'):null;var target=relMap[embed]||'';if(target.includes('media/')){var mediaPath;if(target.charAt(0)==='/'){mediaPath=target.slice(1);}else{var parts=(slidePath.slice(0,slidePath.lastIndexOf('/')+1)+target).split('/');var normalized=[];parts.forEach(function(part){if(!part||part==='.')return;if(part==='..')normalized.pop();else normalized.push(part);});mediaPath=normalized.join('/');}if(zip.files[mediaPath]){var blob=await zip.files[mediaPath].async('blob');var url=URL.createObjectURL(blob);pics.push({url:url,x:off?parseInt(off.getAttribute('x')):0,y:off?parseInt(off.getAttribute('y')):0,w:ext?parseInt(ext.getAttribute('cx')):9144000,h:ext?parseInt(ext.getAttribute('cy')):9144000});}}}var shapes=[];var allShapes=[].concat(Array.from(doc.getElementsByTagName('p:sp')),Array.from(doc.getElementsByTagName('p:cxnSp')));allShapes.forEach(sp=>{var hasText=sp.getElementsByTagName('a:t').length>0;var spPr=sp.getElementsByTagName('p:spPr')[0];if(!spPr)return;var xfrm2=spPr.getElementsByTagName('a:xfrm')[0];if(!xfrm2)return;var off2=xfrm2.getElementsByTagName('a:off')[0];var ext2=xfrm2.getElementsByTagName('a:ext')[0];var x=off2?parseInt(off2.getAttribute('x')):0,y=off2?parseInt(off2.getAttribute('y')):0,w=ext2?parseInt(ext2.getAttribute('cx')):0,h=ext2?parseInt(ext2.getAttribute('cy')):0;if(w>slideW*0.95&&h>slideH*0.95)return;var hasFill=false;var fill='#c00000';var solid=spPr.getElementsByTagName('a:solidFill')[0];if(solid){var c2=solid.getElementsByTagName('a:srgbClr')[0];if(c2){fill='#'+c2.getAttribute('val');hasFill=true;}}if(!hasFill)return;var prst=spPr.getElementsByTagName('a:prstGeom')[0];var prstName=prst?prst.getAttribute('prst'):'rect';var isLine=(prstName==='line'||prstName==='straightConnector1'||h<60000);shapes.push({x:x,y:y,w:w,h:h,fill:fill,isLine:isLine,hasText:hasText,hasFill:hasFill,round:(prstName==='roundRect')});});var texts=[];var spEls=doc.getElementsByTagName('p:sp');for(var si=0;si<spEls.length;si++){var sp2=spEls[si];var txBody=sp2.getElementsByTagName('p:txBody')[0];if(!txBody)continue;var spPr2=sp2.getElementsByTagName('p:spPr')[0];if(!spPr2)continue;var txXfrm=spPr2.getElementsByTagName('a:xfrm')[0];if(!txXfrm){var ph2=sp2.getElementsByTagName('p:ph')[0];if(ph2){var phType=ph2.getAttribute('type')||'obj',phIdx=ph2.getAttribute('idx')||'0';txXfrm=layoutPlaceholderMap[phType+'|'+phIdx]||null;if(!txXfrm&&phType==='title')txXfrm=layoutPlaceholderMap['ctrTitle|0']||null;if(!txXfrm&&phType==='ctrTitle')txXfrm=layoutPlaceholderMap['title|0']||null;}}if(!txXfrm)continue;var toff=txXfrm.getElementsByTagName('a:off')[0],text2=txXfrm.getElementsByTagName('a:ext')[0];if(!toff||!text2)continue;var bodyPr=txBody.getElementsByTagName('a:bodyPr')[0];var paragraphs=[];var pEls=txBody.getElementsByTagName('a:p');for(var pp=0;pp<pEls.length;pp++){var pel=pEls[pp],pPr=pel.getElementsByTagName('a:pPr')[0],al=pPr?pPr.getAttribute('algn'):'ctr';var rtl=pPr&&pPr.getAttribute('rtl')==='0'?false:true;var runs=[];var children=Array.from(pel.children||[]);children.forEach(function(node){var tag=node.localName||node.nodeName.split(':').pop();if(tag==='r'||tag==='fld'){var tNode=node.getElementsByTagName('a:t')[0];if(!tNode)return;var rp=node.getElementsByTagName('a:rPr')[0]||node.getElementsByTagName('a:fldPr')[0];var size=rp&&rp.getAttribute('sz')?parseInt(rp.getAttribute('sz'))/100:40;var font='Arial',fontLatin='Arial',fontArabic='Arial',color='#ffffff',bold=!!(rp&&rp.getAttribute('b')==='1'),italic=!!(rp&&rp.getAttribute('i')==='1');if(rp){var latin=rp.getElementsByTagName('a:latin')[0],cs=rp.getElementsByTagName('a:cs')[0],ea=rp.getElementsByTagName('a:ea')[0];if(latin&&latin.getAttribute('typeface'))fontLatin=latin.getAttribute('typeface');if(cs&&cs.getAttribute('typeface'))fontArabic=cs.getAttribute('typeface');else if(ea&&ea.getAttribute('typeface'))fontArabic=ea.getAttribute('typeface');font=fontLatin;var sf=rp.getElementsByTagName('a:solidFill')[0];if(sf){var cc=sf.getElementsByTagName('a:srgbClr')[0]||sf.getElementsByTagName('a:sysClr')[0];if(cc)color='#'+(cc.getAttribute('val')||cc.getAttribute('lastClr')||'ffffff');else{var sc=sf.getElementsByTagName('a:schemeClr')[0];if(sc)color=themeColors[sc.getAttribute('val')]||color;}}}runs.push({text:tNode.textContent,size:size,font:font,fontLatin:fontLatin,fontArabic:fontArabic,color:color,bold:bold,italic:italic,underline:!!(rp&&rp.getAttribute('u')&&rp.getAttribute('u')!=='none')});}else if(tag==='br'){runs.push({text:' ',size:40,font:'Arial',color:'#ffffff',bold:false,italic:false});}});if(!runs.length){var end=pel.getElementsByTagName('a:endParaRPr')[0];if(end){var es=end.getAttribute('sz')?parseInt(end.getAttribute('sz'))/100:40;runs.push({text:'',size:es,font:'Arial',color:'#ffffff',bold:false,italic:false});}}if(runs.length)paragraphs.push({align:al,rtl:rtl,runs:runs});}if(!paragraphs.length)continue;var valign=bodyPr?bodyPr.getAttribute('anchor'):'ctr';texts.push({x:parseInt(toff.getAttribute('x'))||0,y:parseInt(toff.getAttribute('y'))||0,w:parseInt(text2.getAttribute('cx'))||5000000,h:parseInt(text2.getAttribute('cy'))||1000000,align:'ctr',valign:valign==='t'?'top':valign==='b'?'bottom':'middle',paragraphs:paragraphs});}slides.push({slideW:slideW,slideH:slideH,bgColor:bgColor,pics:pics,shapes:shapes,texts:texts,thumb:''});}var cam=camData.find(x=>x.id===camId)||camData[0];cam.pptSlides=slides;cam.pptTotal=slides.length;cam.pptIdx=0;cam.pptName=f.name;previewCam=camId;activeChromaCamId=camId;renderCams();updatePreview();if(keyOn)applyChromaLayer();alert('✅ تم - كاميرا '+camId+' - '+slides.length+' شريحة');}catch(err){console.log(err);alert('تعذر قراءة الملف. ارفع عرض PowerPoint بصيغة PPTX (أما PPT القديم فحوّله أولاً إلى PPTX).');}e.target.value='';}
+if(!slideFiles.length)slideFiles=Object.keys(zip.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]));var slides=[];for(var i=0;i<slideFiles.length;i++){var slidePath=slideFiles[i];var slideBase=slidePath.split('/').pop();var xml=await zip.files[slidePath].async('string');var doc=new DOMParser().parseFromString(xml,'text/xml');var bgColor='#00b050';var bgEls=doc.getElementsByTagName('p:bg');if(bgEls.length){var srgb=bgEls[0].getElementsByTagName('a:srgbClr')[0];if(srgb)bgColor='#'+srgb.getAttribute('val');}var relMap={};try{var relsPath=slidePath.slice(0,slidePath.lastIndexOf('/')+1)+'_rels/'+slideBase+'.rels';if(zip.files[relsPath]){var relsXml=await zip.files[relsPath].async('string');var relsDoc=new DOMParser().parseFromString(relsXml,'text/xml');Array.from(relsDoc.getElementsByTagName('Relationship')).forEach(r=>{relMap[r.getAttribute('Id')]=r.getAttribute('Target');});}}catch(err){}var layoutPlaceholderMap={};try{var layoutRel='';Object.keys(relMap).forEach(function(rid){var relTarget=relMap[rid]||'';if(relTarget.indexOf('slideLayout')>=0)layoutRel=relTarget;});if(layoutRel){var layoutPath;if(layoutRel.charAt(0)==='/')layoutPath=layoutRel.slice(1);else{var lp=(slidePath.slice(0,slidePath.lastIndexOf('/')+1)+layoutRel).split('/');var ln=[];lp.forEach(function(part){if(!part||part==='.')return;if(part==='..')ln.pop();else ln.push(part);});layoutPath=ln.join('/');}if(zip.files[layoutPath]){var layoutDoc=new DOMParser().parseFromString(await zip.files[layoutPath].async('string'),'text/xml');Array.from(layoutDoc.getElementsByTagName('p:sp')).forEach(function(lsp){var lph=lsp.getElementsByTagName('p:ph')[0];if(!lph)return;var lpr=lsp.getElementsByTagName('p:spPr')[0];var lxf=lpr?lpr.getElementsByTagName('a:xfrm')[0]:null;if(!lxf)return;var ltype=lph.getAttribute('type')||'obj',lidx=lph.getAttribute('idx')||'0';layoutPlaceholderMap[ltype+'|'+lidx]=lxf;});}}}catch(layoutErr){console.warn('تعذر قراءة تخطيط الشريحة الموروث',layoutErr);}var pics=[];var picEls=doc.getElementsByTagName('p:pic');for(var pi=0;pi<picEls.length;pi++){var pic=picEls[pi];var blip=pic.getElementsByTagName('a:blip')[0];var xfrm=pic.getElementsByTagName('a:xfrm')[0];var off=xfrm?xfrm.getElementsByTagName('a:off')[0]:null;var ext=xfrm?xfrm.getElementsByTagName('a:ext')[0]:null;var embed=blip?blip.getAttribute('r:embed'):null;var target=relMap[embed]||'';if(target.includes('media/')){var mediaPath;if(target.charAt(0)==='/'){mediaPath=target.slice(1);}else{var parts=(slidePath.slice(0,slidePath.lastIndexOf('/')+1)+target).split('/');var normalized=[];parts.forEach(function(part){if(!part||part==='.')return;if(part==='..')normalized.pop();else normalized.push(part);});mediaPath=normalized.join('/');}if(zip.files[mediaPath]){var blob=await zip.files[mediaPath].async('blob');var url=URL.createObjectURL(blob);pics.push({url:url,x:off?parseInt(off.getAttribute('x')):0,y:off?parseInt(off.getAttribute('y')):0,w:ext?parseInt(ext.getAttribute('cx')):9144000,h:ext?parseInt(ext.getAttribute('cy')):9144000});}}}var shapes=[];var allShapes=[].concat(Array.from(doc.getElementsByTagName('p:sp')),Array.from(doc.getElementsByTagName('p:cxnSp')));allShapes.forEach(sp=>{var hasText=sp.getElementsByTagName('a:t').length>0;var spPr=sp.getElementsByTagName('p:spPr')[0];if(!spPr)return;var xfrm2=spPr.getElementsByTagName('a:xfrm')[0];if(!xfrm2)return;var off2=xfrm2.getElementsByTagName('a:off')[0];var ext2=xfrm2.getElementsByTagName('a:ext')[0];var x=off2?parseInt(off2.getAttribute('x')):0,y=off2?parseInt(off2.getAttribute('y')):0,w=ext2?parseInt(ext2.getAttribute('cx')):0,h=ext2?parseInt(ext2.getAttribute('cy')):0;if(w>slideW*0.95&&h>slideH*0.95)return;var hasFill=false;var fill='#c00000';var solid=spPr.getElementsByTagName('a:solidFill')[0];if(solid){var c2=solid.getElementsByTagName('a:srgbClr')[0];if(c2){fill='#'+c2.getAttribute('val');hasFill=true;}}if(!hasFill)return;var prst=spPr.getElementsByTagName('a:prstGeom')[0];var prstName=prst?prst.getAttribute('prst'):'rect';var isLine=(prstName==='line'||prstName==='straightConnector1'||h<60000);shapes.push({x:x,y:y,w:w,h:h,fill:fill,isLine:isLine,hasText:hasText,hasFill:hasFill,round:(prstName==='roundRect')});});var texts=[];var spEls=doc.getElementsByTagName('p:sp');for(var si=0;si<spEls.length;si++){var sp2=spEls[si];var txBody=sp2.getElementsByTagName('p:txBody')[0];if(!txBody)continue;var spPr2=sp2.getElementsByTagName('p:spPr')[0];if(!spPr2)continue;var txXfrm=spPr2.getElementsByTagName('a:xfrm')[0];if(!txXfrm){var ph2=sp2.getElementsByTagName('p:ph')[0];if(ph2){var phType=ph2.getAttribute('type')||'obj',phIdx=ph2.getAttribute('idx')||'0';txXfrm=layoutPlaceholderMap[phType+'|'+phIdx]||null;if(!txXfrm&&phType==='title')txXfrm=layoutPlaceholderMap['ctrTitle|0']||null;if(!txXfrm&&phType==='ctrTitle')txXfrm=layoutPlaceholderMap['title|0']||null;}}if(!txXfrm)continue;var toff=txXfrm.getElementsByTagName('a:off')[0],text2=txXfrm.getElementsByTagName('a:ext')[0];if(!toff||!text2)continue;var bodyPr=txBody.getElementsByTagName('a:bodyPr')[0];var paragraphs=[];var pEls=txBody.getElementsByTagName('a:p');for(var pp=0;pp<pEls.length;pp++){var pel=pEls[pp],pPr=pel.getElementsByTagName('a:pPr')[0],al=pPr?pPr.getAttribute('algn'):'ctr';var rtl=pPr&&pPr.getAttribute('rtl')==='0'?false:true;var runs=[];var children=Array.from(pel.children||[]);children.forEach(function(node){var tag=node.localName||node.nodeName.split(':').pop();if(tag==='r'||tag==='fld'){var tNode=node.getElementsByTagName('a:t')[0];if(!tNode)return;var rp=node.getElementsByTagName('a:rPr')[0]||node.getElementsByTagName('a:fldPr')[0];var size=rp&&rp.getAttribute('sz')?parseInt(rp.getAttribute('sz'))/100:40;var font='Arial',fontLatin='Arial',fontArabic='Arial',color='#ffffff',bold=!!(rp&&rp.getAttribute('b')==='1'),italic=!!(rp&&rp.getAttribute('i')==='1');if(rp){var latin=rp.getElementsByTagName('a:latin')[0],cs=rp.getElementsByTagName('a:cs')[0],ea=rp.getElementsByTagName('a:ea')[0];if(latin&&latin.getAttribute('typeface'))fontLatin=latin.getAttribute('typeface');if(cs&&cs.getAttribute('typeface'))fontArabic=cs.getAttribute('typeface');else if(ea&&ea.getAttribute('typeface'))fontArabic=ea.getAttribute('typeface');font=fontLatin;var sf=rp.getElementsByTagName('a:solidFill')[0];if(sf){var cc=sf.getElementsByTagName('a:srgbClr')[0]||sf.getElementsByTagName('a:sysClr')[0];if(cc)color='#'+(cc.getAttribute('val')||cc.getAttribute('lastClr')||'ffffff');else{var sc=sf.getElementsByTagName('a:schemeClr')[0];if(sc)color=themeColors[sc.getAttribute('val')]||color;}}}runs.push({text:tNode.textContent,size:size,font:font,fontLatin:fontLatin,fontArabic:fontArabic,color:color,bold:bold,italic:italic,underline:!!(rp&&rp.getAttribute('u')&&rp.getAttribute('u')!=='none')});}else if(tag==='br'){runs.push({text:' ',size:40,font:'Arial',color:'#ffffff',bold:false,italic:false});}});if(!runs.length){var end=pel.getElementsByTagName('a:endParaRPr')[0];if(end){var es=end.getAttribute('sz')?parseInt(end.getAttribute('sz'))/100:40;runs.push({text:'',size:es,font:'Arial',color:'#ffffff',bold:false,italic:false});}}if(runs.length)paragraphs.push({align:al,rtl:rtl,runs:runs});}if(!paragraphs.length)continue;var valign=bodyPr?bodyPr.getAttribute('anchor'):'ctr';texts.push({x:parseInt(toff.getAttribute('x'))||0,y:parseInt(toff.getAttribute('y'))||0,w:parseInt(text2.getAttribute('cx'))||5000000,h:parseInt(text2.getAttribute('cy'))||1000000,align:'ctr',valign:valign==='t'?'top':valign==='b'?'bottom':'middle',paragraphs:paragraphs});}slides.push({slideW:slideW,slideH:slideH,bgColor:bgColor,pics:pics,shapes:shapes,texts:texts,thumb:''});}var cam=camData.find(x=>x.id===camId)||camData[0];cam.pptSlides=slides;cam.pptTotal=slides.length;cam.pptIdx=0;cam.pptName=f.name;if(typeof chromaCanvasCache!=='undefined')chromaCanvasCache.clear();previewCam=camId;activeChromaCamId=camId;renderCams();updatePreview();if(keyOn)applyChromaLayer();alert('✅ تم - كاميرا '+camId+' - '+slides.length+' شريحة');}catch(err){console.log(err);alert('تعذر قراءة الملف. ارفع عرض PowerPoint بصيغة PPTX (أما PPT القديم فحوّله أولاً إلى PPTX).');}e.target.value='';}
 </script>
 
 <script>
@@ -2074,7 +2415,7 @@ input,select,textarea,button{max-width:100%}
  .main-stage{display:grid!important;direction:rtl!important;grid-template-columns:clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px) minmax(0,1fr) clamp(88px,8.5vw,138px)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"side preview effects program audio" "cameras cameras cameras cameras cameras" "chroma chroma chroma chroma chroma"!important;align-items:stretch!important}
  .side-live-rec{grid-area:side!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;gap:var(--mesho-gap)!important;align-self:start!important}
  .preview-stack,.program-stack{display:contents!important}
- .preview-stack>.stage-box.preview{grid-area:preview!important;width:100%!important;min-width:0!important}
+ .preview-stack>.stage-box.preview{grid-area:preview!important;width:82%!important;max-width:82%!important;min-width:0!important;justify-self:center!important;align-self:start!important}
  .program-stack>.stage-box.program{grid-area:program!important;width:100%!important;min-width:0!important}
  .preview-stack>.chroma-panel{grid-area:chroma!important;width:100%!important;min-width:0!important}
  .audio-effects-layout{display:contents!important}
@@ -2093,7 +2434,7 @@ input,select,textarea,button{max-width:100%}
 @media(max-width:1279px){
  .main-stage{display:flex!important;flex-direction:column!important;gap:var(--mesho-gap)!important}
  .side-live-rec{order:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:var(--mesho-gap)!important}
- .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
+ .preview-stack{order:1!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}.preview-stack>.stage-box.preview{width:90%!important;max-width:90%!important;align-self:center!important}
  .program-stack{order:2!important;display:flex!important;flex-direction:column!important;width:100%!important;gap:var(--mesho-gap)!important}
  .audio-effects-layout{order:3!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;margin:0!important;gap:var(--mesho-gap)!important}
  .audio-effects-layout .effect-side{flex:1 1 230px!important;width:auto!important;min-width:0!important;min-height:0!important}
@@ -2146,4 +2487,17 @@ input,select,textarea,button{max-width:100%}
 #effectBtns > .dual-camera-controls {order:3!important;position:static!important;top:auto!important;margin-top:2px!important;}
 #effectBtns > .dual-camera-controls ~ div {order:4!important;}
 </style>
+
+<!-- MESHO: named project save/load, including mixer runtime state and editable controls. -->
+
+
+<div id="meshoRemoteModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:18px"><div style="width:min(560px,96vw);background:#111c2b;border:1px solid #64748b;border-radius:16px;padding:20px;color:#fff;text-align:center;box-shadow:0 20px 60px #000"><h2 style="margin:0 0 10px;color:#c4b5fd">📱 MESHO Remote</h2><div id="meshoRemoteStatus" style="font-size:13px;line-height:1.8;color:#cbd5e1">اضغط بدء الاتصال لإنشاء رابط آمن ورمز QR.</div><img id="meshoRemoteQR" alt="رمز اقتران MESHO Remote" style="display:none;width:230px;height:230px;background:#fff;padding:8px;border-radius:10px;margin:14px auto"/><div id="meshoRemoteUrl" style="font-size:11px;word-break:break-all;color:#93c5fd"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button onclick="startMeshoRemote()" style="background:#16a34a;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:900">بدء الاتصال</button><button onclick="stopMeshoRemote()" style="background:#b91c1c;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:900">إيقاف وإلغاء الاقتران</button><button onclick="closeMeshoRemote()" style="background:#334155;color:#fff;border:0;border-radius:8px;padding:10px 18px">إغلاق</button></div></div></div>
+<script>
+async function openMeshoRemote(){document.getElementById('meshoRemoteModal').style.display='flex';}
+function closeMeshoRemote(){document.getElementById('meshoRemoteModal').style.display='none';}
+async function startMeshoRemote(){var st=document.getElementById('meshoRemoteStatus'),qr=document.getElementById('meshoRemoteQR'),u=document.getElementById('meshoRemoteUrl');st.textContent='جاري تشغيل اتصال الريموت على شبكة Wi-Fi...';qr.style.display='none';u.textContent='';try{var remoteApi=window.meshoRemoteBridge||window.meshoRemote;if(!remoteApi||typeof remoteApi.start!=='function')throw new Error('جسر الريموت غير محمّل. أغلق البرنامج وافتح النسخة المثبتة الجديدة.');var r=await remoteApi.start();if(!r.ok){st.textContent=r.error==='cloudflared_missing'?'لم يتم العثور على cloudflared. ضع cloudflared.exe بجوار MESHO LIVE MIXER.exe أو ثبّته في Windows PATH.':'تعذر بدء النفق: '+(r.error||'unknown');return;}qr.src=r.qr;qr.style.display='block';u.textContent=r.url;st.textContent='تم إنشاء اتصال محلي. امسح QR بكاميرا الموبايل لفتح MESHO Remote تلقائياً. يجب أن يكون الهاتف والكمبيوتر على نفس شبكة Wi-Fi.';}catch(e){st.textContent='خطأ: '+e.message;}}
+async function stopMeshoRemote(){try{var remoteApi=window.meshoRemoteBridge||window.meshoRemote;if(remoteApi&&remoteApi.stop)await remoteApi.stop();}catch(_){}document.getElementById('meshoRemoteQR').style.display='none';document.getElementById('meshoRemoteUrl').textContent='';document.getElementById('meshoRemoteStatus').textContent='تم إيقاف الاتصال وإلغاء رمز الاقتران.';}
+</script>
+
+
 </body></html>

@@ -1,6 +1,5 @@
 {
-  "version": "1.0.12",
-  "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
-  "sha256": "ea53edd241980c770c0b5f99881d60a411895bb36c2f3d24ec1160a663330135",
-  "notes": "MESHO LIVE MIXER 1.0.12: remove mixer startup password; preserve MIC IN/USB, OBS and offline activation; improve OUT window background rendering and HDMI display selection; reposition effect speed control."
+  "version": "1.0.34",
+  "name": "MESHO LIVE MIXER",
+  "notes": "15-day first-install trial; signed device-bound license keys; unified YouTube/OBS broadcast flow retained."
 }
