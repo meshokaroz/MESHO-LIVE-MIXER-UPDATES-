@@ -2,9 +2,6 @@
   "version": "1.0.34",
   "name": "MESHO LIVE MIXER",
   "notes": "15-day first-install trial; signed device-bound license keys; unified YouTube/OBS broadcast flow retained.",
-  "fingerprint": {
-    "algorithm": "SHA-256",
-    "file": "index.html",
-    "value": "6671a12acede96262d18ed1cfb253e7cd0cefbb4eb38ab7f626f9b8c0e87fa06"
-  }
+  "htmlUrl": "https://raw.githubusercontent.com/meshokaroz/MESHO-LIVE-MIXER-UPDATES-/main/index.html",
+  "sha256": "6671a12acede96262d18ed1cfb253e7cd0cefbb4eb38ab7f626f9b8c0e87fa06"
 }
